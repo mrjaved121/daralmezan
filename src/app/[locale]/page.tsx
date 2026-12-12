@@ -8,8 +8,8 @@ import { homeFaq } from "@/data/faq";
 import { serviceDetails } from "@/data/serviceDetails";
 import { getFeaturedServices } from "@/data/services";
 import { routing } from "@/i18n/routing";
-import { brandName, href, languagesList, pick, tagline } from "@/lib/format";
-import { businessJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { brandName, href, languagesList, pick } from "@/lib/format";
+import { faqJsonLd, pageMetadata, serviceCatalogJsonLd, webPageJsonLd } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import AllServices from "@/components/AllServices";
 import AskBox from "@/components/AskBox";
@@ -67,9 +67,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const languages = languagesList(locale);
   const licensedBy = pick(locale, contact.licensedBy, contact.licensedByAr);
 
+  // Fills in the tokens used in src/data/faq.ts
+  const fill = (text: string) =>
+    text.replaceAll("{languages}", languages).replaceAll("{brand}", brandName(locale));
   const faqItems = homeFaq.map((item) => ({
-    question: pick(locale, item.qEn, item.qAr),
-    answer: pick(locale, item.aEn, item.aAr).replace("{languages}", languages),
+    question: fill(pick(locale, item.qEn, item.qAr)),
+    answer: fill(pick(locale, item.aEn, item.aAr)),
   }));
 
   const trust = [
@@ -101,10 +104,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       <section className="bg-white" aria-labelledby="hero-title">
         <div className="grid lg:grid-cols-2">
           <div className="split-start flex flex-col justify-center py-12 lg:py-14">
-            <p className="eyebrow">{tagline(locale)}</p>
-            <h1 id="hero-title" className="h-hero mt-4">
-              <HeroTitle title={t("h1")} mark={t("h1Mark")} />
+            {/* The H1 says what we do and where. The big friendly question comes after it. */}
+            <h1 id="hero-title" className="eyebrow">
+              {t("h1Keyword")}
             </h1>
+            <p className="h-hero mt-4">
+              <HeroTitle title={t("h1")} mark={t("h1Mark")} />
+            </p>
             <p className="mt-6 text-xl font-bold text-green-ink sm:text-2xl">{t("heroLine")}</p>
             <p className="lead mt-5">{t("sub")}</p>
             <div className="mt-8 flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -376,7 +382,15 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      <JsonLd data={businessJsonLd(locale, tm("homeDescription"))} />
+      <JsonLd
+        data={webPageJsonLd({
+          locale,
+          path: "/",
+          name: tm("homeTitle"),
+          description: tm("homeDescription"),
+        })}
+      />
+      <JsonLd data={serviceCatalogJsonLd(locale, t("catalogName"))} />
       <JsonLd data={faqJsonLd(faqItems)} />
     </>
   );

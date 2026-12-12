@@ -52,6 +52,16 @@ export function languagesList(locale: Locale): string {
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }
 
+/** "2026-12-13" -> "13 December 2026" / "13 ديسمبر 2026" (Western digits in both). */
+export function formatDate(locale: Locale, isoDate: string): string {
+  return new Intl.DateTimeFormat(locale === "ar" ? "ar-AE-u-nu-latn" : "en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${isoDate}T00:00:00Z`));
+}
+
 /** Picks the English or Arabic value. */
 export function pick<T>(locale: Locale, en: T, ar: T): T {
   return locale === "ar" ? ar : en;

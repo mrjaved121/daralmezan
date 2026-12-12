@@ -1,9 +1,12 @@
 import type { MetadataRoute } from "next";
+import { contact } from "@/config/site";
 import { services } from "@/data/services";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl } from "@/lib/seo";
 
 // Every page, in both languages, with hreflang links between them.
+// "Last changed" is the `lastUpdated` date in src/config/site.ts: a date the
+// owner sets, not the time of the build, so search engines can trust it.
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; priority: number }[] = [
     { path: "/", priority: 1 },
@@ -20,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return pages.flatMap((page) =>
     routing.locales.map((locale) => ({
       url: absoluteUrl(locale, page.path),
+      ...(contact.lastUpdated ? { lastModified: contact.lastUpdated } : {}),
       changeFrequency: "monthly" as const,
       priority: page.priority,
       alternates: {

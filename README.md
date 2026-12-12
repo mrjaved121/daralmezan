@@ -28,6 +28,7 @@ Other commands:
 | `npm run build` | Builds the final site and checks for errors |
 | `npm run start` | Runs the built site (run `npm run build` first) |
 | `npm run lint` | Checks the code style |
+| `npm run indexnow` | Tells Bing and other search engines about your pages (run it after the site is live) |
 
 ## Change the business details
 
@@ -109,6 +110,75 @@ The site never shows made-up reviews. When you have real Google reviews:
 The home page then shows a "Google reviews" section with a button to that link.
 Set `showReviews` back to `false` to hide it.
 
+## Search engines and AI assistants
+
+The site is prepared for Google, Bing and other search engines, and for AI
+assistants such as ChatGPT, Claude, Perplexity, Gemini and Copilot.
+
+**Already built in. You do not need to do anything:**
+
+- Every page has its own title, description, canonical link and links between
+  the English and Arabic versions.
+- `/sitemap.xml` lists every page in both languages.
+- `/robots.txt` lets every search engine read the site and names the AI
+  crawlers, so it is clear they are welcome.
+- Every page carries structured data (JSON-LD): the business, the website, each
+  service, the questions and answers, and the page path.
+- `/llms.txt` and `/llms-full.txt` give AI assistants a short, clean summary of
+  the business and every service. `/llms-ar.txt` and `/llms-full-ar.txt` are the
+  Arabic versions. They are built from the same data as the pages. Google does
+  not use these files. Some other AI tools read them.
+- Security headers are sent with every page (`next.config.ts`).
+
+**Values to fill in.** They are in `src/config/site.ts`, under "Search engines
+and AI assistants". All of them are optional. Empty values are left out.
+
+| Value | What it is |
+| --- | --- |
+| `legalName` | Company name exactly as on the trade licence |
+| `foundedYear` | The year the company started, e.g. `2019` |
+| `areasServed` | Places you serve, e.g. `["Dubai", "Sharjah"]` |
+| `latitude`, `longitude` | Office position. In Google Maps, right-click the office and copy the two numbers |
+| `profiles` | Links to your Google Business Profile, Facebook, Instagram, LinkedIn and others |
+| `googleSiteVerification` | Code from Google Search Console ("HTML tag" method) |
+| `bingSiteVerification` | Code from Bing Webmaster Tools ("HTML meta tag" method) |
+| `yandexSiteVerification` | Code from Yandex Webmaster (optional) |
+| `lastUpdated` | The date you last checked the service information, as `year-month-day` |
+
+Change `lastUpdated` only when you have really checked or changed the text. It
+is shown on service pages ("Information last checked") and in the sitemap.
+
+**Other files:**
+
+- `src/data/serviceSeo.ts`: the title and description Google shows for each
+  service page. Keep a title under 45 characters (the business name is added)
+  and a description between 140 and 160 characters.
+- `src/data/glossary.ts`: the "Words you will hear" list on the "How it works"
+  page. Read it once a year, because offices are sometimes renamed.
+- `src/data/faq.ts`: start each answer with the answer itself. Search engines
+  and AI assistants often quote the first sentence.
+
+**After the site is live on your domain:**
+
+1. **Google Search Console** (https://search.google.com/search-console): add
+   the website. The file `public/googlef2f6a9f3844a6772.html` proves the site is
+   yours once it is online. Then open "Sitemaps" and submit
+   `https://your-domain/sitemap.xml`.
+2. **Bing Webmaster Tools** (https://www.bing.com/webmasters): add the website.
+   You can import it from Google Search Console. Submit the same sitemap.
+   ChatGPT and Copilot use Bing's results, so do not skip this.
+3. Run `npm run indexnow`. Run it again after each update that is live.
+4. **Google Business Profile** (https://business.google.com): create or claim
+   your profile. Use exactly the same name, address and phone number as on the
+   site. Paste the profile link into `profiles.googleBusiness`.
+5. Test one service page at https://search.google.com/test/rich-results.
+6. Ask happy clients for Google reviews, then turn on the reviews section (see
+   above). Never write reviews yourself.
+
+No setup can promise a place in Google. These steps make sure search engines
+and AI assistants can read the site correctly. Real reviews, a complete Google
+Business Profile and useful, true content do the rest.
+
 ## Put it online with Vercel
 
 1. Push this project to GitHub.
@@ -122,6 +192,10 @@ Set `showReviews` back to `false` to hide it.
 `siteUrl` is used for the sitemap, the links Google reads and the picture shown
 when a page is shared, so set it before you go live.
 
+Use one address only. If your site opens at both `yourdomain.ae` and
+`www.yourdomain.ae`, choose one in **Settings > Domains** and let the other
+redirect to it. `siteUrl` must be the one you chose.
+
 ## Before you go live
 
 - Fill in every `// TODO owner` line in `src/config/site.ts`.
@@ -130,6 +204,8 @@ when a page is shared, so set it before you go live.
 - Check the answers in `src/data/faq.ts` and the lines marked `TODO owner` in
   `src/data/serviceDetails.ts`.
 - Ask a lawyer to read `src/data/legal.ts` (privacy and terms).
+- Fill in the "Search engines and AI assistants" values in `src/config/site.ts`
+  (see above). Real contact details matter most: name, address and phone.
 - Run `npm run lint` and `npm run build`. Both must finish with no errors.
 
 ## Where things are
@@ -140,13 +216,19 @@ src/
                      contact, privacy, terms) and the shared layout
   app/sitemap.ts     sitemap.xml
   app/robots.ts      robots.txt
+  app/llms*.txt/     text files for AI assistants (built in lib/llms.ts)
+  app/indexnow.txt/  key file for "npm run indexnow"
   components/        header, footer, cards, forms, buttons
   config/site.ts     business details (edit this first)
-  data/              services, service page text, questions, legal text
+  data/              services, service page text, questions, legal text,
+                     service titles for Google (serviceSeo.ts), glossary
   i18n/              language settings
+  lib/seo.ts         page tags and structured data for search engines
   lib/whatsapp.ts    builds the WhatsApp links
   messages/          all page text in English (en.json) and Arabic (ar.json)
   proxy.ts           sends visitors to /en or /ar
+public/              files served as they are (Google verification file)
+scripts/indexnow.mjs sends the page list to Bing and other search engines
 ```
 
 Note for developers: this project uses Next.js 16, which differs from older

@@ -2,6 +2,10 @@
  * Questions shown on the home page.
  *
  * `{languages}` is replaced with the languages from `src/config/site.ts`.
+ * `{brand}` is replaced with the business name.
+ *
+ * Each answer starts with the answer itself, in one or two short sentences.
+ * Search engines and AI assistants often quote exactly that first part.
  * Answers marked "TODO owner" are sensible general answers. Please check
  * that they are true for your business before the site goes live.
  */
@@ -9,6 +13,24 @@
 export type FaqItem = { qEn: string; aEn: string; qAr: string; aAr: string };
 
 export const homeFaq: FaqItem[] = [
+  {
+    qEn: "What is a PRO service in Dubai?",
+    aEn: "PRO stands for Public Relations Officer. A PRO service handles government paperwork for you or your company: visas, labour and immigration files, licence renewals and approvals. We prepare the papers, submit them to the right office and follow up until they are done.",
+    qAr: "ما هي خدمة تعقيب المعاملات (PRO) في دبي؟",
+    aAr: "PRO اختصار لمندوب العلاقات العامة. خدمة تعقيب المعاملات تنجز الأوراق الحكومية عنك أو عن شركتك: التأشيرات وملفات العمل والإقامة وتجديد الرخص والموافقات. نجهّز الأوراق ونقدّمها إلى الجهة المختصة ونتابعها حتى تكتمل.",
+  },
+  {
+    qEn: "What does document clearing mean?",
+    aEn: "Document clearing means getting your application accepted by a government office. We type the application, check that your documents are complete, submit them and follow up, so you do not have to visit each office yourself.",
+    qAr: "ما المقصود بتخليص المعاملات؟",
+    aAr: "تخليص المعاملات يعني إنجاز طلبك لدى الجهة الحكومية حتى قبوله. نطبع الطلب ونتأكد من اكتمال مستنداتك ونقدّمها ونتابعها، فلا تحتاج إلى مراجعة كل جهة بنفسك.",
+  },
+  {
+    qEn: "Is {brand} a government office?",
+    aEn: "No. {brand} is a private business services company in Dubai. We prepare your applications and submit them to the government offices for you. The government offices make the decisions and set their own fees.",
+    qAr: "هل {brand} جهة حكومية؟",
+    aAr: "لا. {brand} شركة خاصة لخدمات الأعمال في دبي. نجهّز طلباتك ونقدّمها إلى الجهات الحكومية عنك. الجهات الحكومية هي التي تتخذ القرار وتحدّد رسومها.",
+  },
   {
     // TODO owner: confirm clients can do most services without visiting, and how they pay remotely
     qEn: "Do I need to visit your office?",

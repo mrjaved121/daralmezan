@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { categories, getServicesByCategory } from "@/data/services";
+import { categories, getServicesByCategory, services } from "@/data/services";
 import { routing } from "@/i18n/routing";
 import { pick } from "@/lib/format";
-import { pageMetadata } from "@/lib/seo";
+import { absoluteUrl, itemListJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
 import CtaBand from "@/components/CtaBand";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import ServiceCard from "@/components/ServiceCard";
 import ServiceFilter from "@/components/ServiceFilter";
@@ -32,6 +33,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
   const t = await getTranslations("ServicesPage");
   const tn = await getTranslations("Nav");
   const th = await getTranslations("Home");
+  const tm = await getTranslations("Meta");
 
   const sections = categories.map((category) => ({
     id: category.id,
@@ -76,6 +78,25 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
       </section>
 
       <CtaBand joined locale={locale} title={th("ctaTitle")} text={th("ctaText")} />
+
+      <JsonLd
+        data={webPageJsonLd({
+          locale,
+          path: "/services",
+          name: tm("servicesTitle"),
+          description: tm("servicesDescription"),
+          type: "CollectionPage",
+        })}
+      />
+      <JsonLd
+        data={itemListJsonLd(
+          t("h1"),
+          services.map((service) => ({
+            name: pick(locale, service.titleEn, service.titleAr),
+            url: absoluteUrl(locale, `/services/${service.slug}`),
+          })),
+        )}
+      />
     </>
   );
 }

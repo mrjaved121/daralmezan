@@ -4,9 +4,10 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { contact } from "@/config/site";
 import { routing } from "@/i18n/routing";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import ContactDetails from "@/components/ContactDetails";
 import EnquiryCard from "@/components/EnquiryCard";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
@@ -38,6 +39,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   const t = await getTranslations("ContactPage");
   const tn = await getTranslations("Nav");
   const th = await getTranslations("Home");
+  const tm = await getTranslations("Meta");
 
   const embedUrl = contact.googleMapsUrl ? mapEmbedUrl(contact.googleMapsUrl, contact.addressLine) : "";
 
@@ -85,6 +87,16 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           )}
         </div>
       </section>
+
+      <JsonLd
+        data={webPageJsonLd({
+          locale,
+          path: "/contact",
+          name: tm("contactTitle"),
+          description: tm("contactDescription"),
+          type: "ContactPage",
+        })}
+      />
     </>
   );
 }

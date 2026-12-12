@@ -8,8 +8,10 @@ import { getTranslations } from "next-intl/server";
 import { contact } from "@/config/site";
 import { isRtl, routing } from "@/i18n/routing";
 import { brandName } from "@/lib/format";
+import { siteJsonLd } from "@/lib/seo";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
 import MobileChatBar from "@/components/MobileChatBar";
 
 // English text
@@ -53,7 +55,40 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     },
     description: t("homeDescription"),
     applicationName: brand,
+    publisher: brand,
+    category: "business",
     formatDetection: { telephone: false, email: false, address: false },
+    // Let search engines show full text snippets and large image previews.
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+        "max-video-preview": -1,
+      },
+    },
+    // Ownership codes from src/config/site.ts. Empty codes add nothing.
+    verification: {
+      ...(contact.googleSiteVerification ? { google: contact.googleSiteVerification } : {}),
+      ...(contact.yandexSiteVerification ? { yandex: contact.yandexSiteVerification } : {}),
+      ...(contact.bingSiteVerification
+        ? { other: { "msvalidate.01": contact.bingSiteVerification } }
+        : {}),
+    },
+    // Place tags read by Bing and some other search engines.
+    other: {
+      "geo.region": "AE-DU",
+      "geo.placename": "Dubai",
+      ...(contact.geo
+        ? {
+            "geo.position": `${contact.geo.latitude};${contact.geo.longitude}`,
+            ICBM: `${contact.geo.latitude}, ${contact.geo.longitude}`,
+          }
+        : {}),
+    },
   };
 }
 
@@ -68,6 +103,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
   if (!hasLocale(routing.locales, locale)) notFound();
 
   const t = await getTranslations("Common");
+  const tm = await getTranslations("Meta");
 
   return (
     <html
@@ -84,6 +120,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <main id="main">{children}</main>
         <Footer locale={locale} />
         <MobileChatBar locale={locale} />
+        {/* Who runs this site and where, for search engines and AI assistants */}
+        <JsonLd data={siteJsonLd(locale, tm("homeDescription"))} />
       </body>
     </html>
   );

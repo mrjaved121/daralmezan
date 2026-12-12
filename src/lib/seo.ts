@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { contact, site } from "@/config/site";
+import { categories, getServicesByCategory, services } from "@/data/services";
 import { routing, type Locale } from "@/i18n/routing";
-import { brandName, href } from "@/lib/format";
+import { brandName, href, pick } from "@/lib/format";
 
 /** Full URL for a path in a language: absoluteUrl("ar", "/prices"). */
 export function absoluteUrl(locale: Locale, path = "/"): string {
@@ -70,45 +71,165 @@ export function pageMetadata({
 }
 
 /* ---------------------------------------------------------------------------
- * JSON-LD builders
+ * JSON-LD builders (structured data for search engines and AI assistants)
+ *
+ * The business and the website each have one fixed id. Every page points to
+ * them, so a reader of any single page knows who runs the site and where.
  * ------------------------------------------------------------------------ */
 
 type Json = Record<string, unknown>;
 
-/** ProfessionalService / LocalBusiness, built from src/config/site.ts. */
-export function businessJsonLd(locale: Locale, description: string): Json {
+const BUSINESS_ID = `${contact.siteUrl}/#business`;
+const WEBSITE_ID = `${contact.siteUrl}/#website`;
+const BUSINESS_TYPE = ["ProfessionalService", "LocalBusiness"];
+
+/** Places served, from `areasServed` in src/config/site.ts. Dubai when the list is empty. */
+function areasServed(): Json[] {
+  const names = contact.areasServed.length > 0 ? contact.areasServed : ["Dubai"];
+  return names.map((name) =>
+    name.toLowerCase() === "dubai"
+      ? { "@type": "City", name: "Dubai", sameAs: "https://en.wikipedia.org/wiki/Dubai" }
+      : { "@type": "AdministrativeArea", name },
+  );
+}
+
+function businessNode(locale: Locale, description: string): Json {
   const address = locale === "ar" ? contact.addressLineAr : contact.addressLine;
-  const data: Json = {
-    "@context": "https://schema.org",
-    "@type": ["ProfessionalService", "LocalBusiness"],
-    "@id": `${contact.siteUrl}/#business`,
+  const node: Json = {
+    "@type": BUSINESS_TYPE,
+    "@id": BUSINESS_ID,
     name: brandName(locale),
     alternateName: locale === "ar" ? site.brandName : site.brandNameAr,
     description,
     url: absoluteUrl(locale, "/"),
+    logo: `${contact.siteUrl}/icon.svg`,
     image: `${contact.siteUrl}/${locale}/opengraph-image`,
-    areaServed: { "@type": "City", name: "Dubai" },
-    knowsLanguage: site.languages,
     address: {
       "@type": "PostalAddress",
       ...(address ? { streetAddress: address } : {}),
       addressLocality: "Dubai",
+      addressRegion: "Dubai",
       addressCountry: "AE",
     },
+    areaServed: areasServed(),
+    knowsLanguage: site.languages,
+    knowsAbout: services.map((service) => pick(locale, service.titleEn, service.titleAr)),
   };
-  if (contact.phoneHref) data.telephone = contact.phoneHref;
-  if (contact.email) data.email = contact.email;
-  if (contact.hoursSchema) data.openingHours = contact.hoursSchema;
-  if (contact.googleMapsUrl) data.hasMap = contact.googleMapsUrl;
+  if (contact.legalName) node.legalName = contact.legalName;
+  if (contact.foundedYear) node.foundingDate = contact.foundedYear;
+  if (contact.phoneHref) node.telephone = contact.phoneHref;
+  if (contact.email) node.email = contact.email;
+  if (contact.hoursSchema) node.openingHours = contact.hoursSchema;
+  if (contact.googleMapsUrl) node.hasMap = contact.googleMapsUrl;
+  if (contact.geo) node.geo = { "@type": "GeoCoordinates", ...contact.geo };
+  if (contact.profiles.length > 0) node.sameAs = contact.profiles;
   if (contact.whatsappNumber) {
-    data.contactPoint = {
+    node.contactPoint = {
       "@type": "ContactPoint",
       contactType: "customer service",
       url: `https://wa.me/${contact.whatsappNumber}`,
       availableLanguage: site.languages,
+      areaServed: "AE",
     };
   }
-  return data;
+  return node;
+}
+
+/**
+ * The business and the website. Added to every page by the layout.
+ * Built from src/config/site.ts.
+ */
+export function siteJsonLd(locale: Locale, description: string): Json {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      businessNode(locale, description),
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: `${contact.siteUrl}/`,
+        name: brandName(locale),
+        alternateName: locale === "ar" ? site.brandName : site.brandNameAr,
+        inLanguage: [...routing.locales],
+        publisher: { "@id": BUSINESS_ID },
+      },
+    ],
+  };
+}
+
+/** Home page: the full list of services the business offers, grouped by type. */
+export function serviceCatalogJsonLd(locale: Locale, name: string): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": BUSINESS_TYPE,
+    "@id": BUSINESS_ID,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name,
+      itemListElement: categories.map((category) => ({
+        "@type": "OfferCatalog",
+        name: pick(locale, category.titleEn, category.titleAr),
+        itemListElement: getServicesByCategory(category.id).map((service) => {
+          const url = absoluteUrl(locale, `/services/${service.slug}`);
+          return {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              "@id": `${url}#service`,
+              name: pick(locale, service.titleEn, service.titleAr),
+              url,
+            },
+          };
+        }),
+      })),
+    },
+  };
+}
+
+/** Describes one page and links it to the website and the business. */
+export function webPageJsonLd(input: {
+  locale: Locale;
+  /** Path without the language, e.g. "/about". */
+  path: string;
+  name: string;
+  description: string;
+  type?: "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+  /** Id of the main thing the page is about. Defaults to the business on About and Contact. */
+  mainEntityId?: string;
+}): Json {
+  const url = absoluteUrl(input.locale, input.path);
+  const type = input.type ?? "WebPage";
+  const mainEntityId =
+    input.mainEntityId ?? (type === "AboutPage" || type === "ContactPage" ? BUSINESS_ID : "");
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name: input.name,
+    description: input.description,
+    inLanguage: input.locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": BUSINESS_ID },
+    ...(mainEntityId ? { mainEntity: { "@id": mainEntityId } } : {}),
+    ...(contact.lastUpdated ? { dateModified: contact.lastUpdated } : {}),
+  };
+}
+
+/** A numbered list of links, e.g. every service on the services page. */
+export function itemListJsonLd(name: string, items: { name: string; url: string }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: item.url,
+    })),
+  };
 }
 
 export function faqJsonLd(items: { question: string; answer: string }[]): Json {
@@ -136,26 +257,41 @@ export function breadcrumbJsonLd(items: { name: string; url: string }[]): Json {
   };
 }
 
+/** Id used for a service, so the page and the service catalogue point to the same thing. */
+export function serviceId(locale: Locale, slug: string): string {
+  return `${absoluteUrl(locale, `/services/${slug}`)}#service`;
+}
+
 export function serviceJsonLd(input: {
   locale: Locale;
+  slug: string;
   name: string;
   description: string;
-  url: string;
+  /** Name of the service group, e.g. "Visa & Immigration". */
+  category?: string;
   priceFrom: number | null;
 }): Json {
+  const url = absoluteUrl(input.locale, `/services/${input.slug}`);
   const data: Json = {
     "@context": "https://schema.org",
     "@type": "Service",
+    "@id": serviceId(input.locale, input.slug),
     name: input.name,
     description: input.description,
-    url: input.url,
+    url,
     serviceType: input.name,
-    areaServed: { "@type": "City", name: "Dubai" },
+    ...(input.category ? { category: input.category } : {}),
+    areaServed: areasServed(),
     provider: {
-      "@type": "ProfessionalService",
-      "@id": `${contact.siteUrl}/#business`,
+      "@type": BUSINESS_TYPE,
+      "@id": BUSINESS_ID,
       name: brandName(input.locale),
       url: absoluteUrl(input.locale, "/"),
+    },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: url,
+      availableLanguage: site.languages,
     },
   };
   if (input.priceFrom !== null) {

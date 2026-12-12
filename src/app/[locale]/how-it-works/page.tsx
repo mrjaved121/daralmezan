@@ -3,11 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { glossary } from "@/data/glossary";
+import { getService } from "@/data/services";
 import { routing } from "@/i18n/routing";
-import { href } from "@/lib/format";
-import { pageMetadata } from "@/lib/seo";
+import { href, pick } from "@/lib/format";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import CtaBand from "@/components/CtaBand";
 import Icon, { type IconKey } from "@/components/Icon";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Steps from "@/components/Steps";
 
@@ -31,6 +34,7 @@ export default async function HowItWorksPage({ params }: PageProps<"/[locale]/ho
 
   const t = await getTranslations("HowPage");
   const th = await getTranslations("Home");
+  const tm = await getTranslations("Meta");
 
   const goodToKnow: { title: string; text: string; icon: IconKey }[] = [
     { title: t("good1Title"), text: t("good1Text"), icon: "receipt" },
@@ -89,7 +93,58 @@ export default async function HowItWorksPage({ params }: PageProps<"/[locale]/ho
         </div>
       </section>
 
-      <CtaBand joined locale={locale} title={th("ctaTitle")} text={th("ctaText")} />
+      {/* Words you will hear: the list is in src/data/glossary.ts */}
+      <section id="terms" className="section" aria-labelledby="terms-title">
+        <div className="wrap">
+          <h2 id="terms-title" className="section-title text-center">
+            {t("termsTitle")}
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted">{t("termsIntro")}</p>
+          <dl className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {glossary.map((term) => {
+              const name = pick(locale, term.nameEn, term.nameAr);
+              const service = term.service ? getService(term.service) : undefined;
+              return (
+                <div key={term.id} id={`term-${term.id}`} className="card p-6 shadow-card">
+                  <dt className="text-xl leading-snug font-bold text-navy">
+                    {pick(locale, term.termEn, term.termAr)}
+                    {name ? (
+                      <span className="mt-1 block text-sm leading-snug font-semibold text-green-ink">
+                        {name}
+                      </span>
+                    ) : null}
+                  </dt>
+                  <dd className="mt-3 leading-relaxed text-muted">
+                    {pick(locale, term.textEn, term.textAr)}
+                    {service ? (
+                      <span className="mt-2 block text-sm">
+                        {t("termsService")}{" "}
+                        <Link
+                          href={href(locale, `/services/${service.slug}`)}
+                          className="link inline-flex min-h-11 items-center"
+                        >
+                          {pick(locale, service.titleEn, service.titleAr)}
+                        </Link>
+                      </span>
+                    ) : null}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </div>
+      </section>
+
+      <CtaBand locale={locale} title={th("ctaTitle")} text={th("ctaText")} />
+
+      <JsonLd
+        data={webPageJsonLd({
+          locale,
+          path: "/how-it-works",
+          name: tm("howTitle"),
+          description: tm("howDescription"),
+        })}
+      />
     </>
   );
 }

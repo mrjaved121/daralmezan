@@ -6,9 +6,10 @@ import { getTranslations } from "next-intl/server";
 import { contact } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { brandName, href, languagesList, pick } from "@/lib/format";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import CtaBand from "@/components/CtaBand";
 import Icon, { type IconKey } from "@/components/Icon";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
@@ -30,6 +31,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
   const t = await getTranslations("AboutPage");
   const tn = await getTranslations("Nav");
   const th = await getTranslations("Home");
+  const tm = await getTranslations("Meta");
 
   const brand = brandName(locale);
   const licensedBy = pick(locale, contact.licensedBy, contact.licensedByAr);
@@ -125,6 +127,16 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
       </section>
 
       <CtaBand locale={locale} title={th("ctaTitle")} text={th("ctaText")} />
+
+      <JsonLd
+        data={webPageJsonLd({
+          locale,
+          path: "/about",
+          name: tm("aboutTitle"),
+          description: tm("aboutDescription"),
+          type: "AboutPage",
+        })}
+      />
     </>
   );
 }

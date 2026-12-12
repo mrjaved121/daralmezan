@@ -1,23 +1,23 @@
 {
   "Meta": {
-    "homeTitle": "Business Setup, PRO Services & Document Clearing in Dubai",
+    "homeTitle": "Business Setup, PRO & Document Clearing Dubai",
     "homeDescription": "Start a company in Dubai, get visas, Emirates ID, attestation and typing done. Message us on WhatsApp for the documents needed and the full price.",
-    "servicesTitle": "Services: Business Setup, Visas, PRO & Document Clearing Dubai",
+    "servicesTitle": "PRO, Visa & Business Setup Services in Dubai",
     "servicesDescription": "See all our services in Dubai: business setup, PRO services, family visa, Golden Visa, certificate attestation, legal translation, WPS payroll and more.",
     "serviceTitle": "{title} in Dubai",
     "serviceDescription": "{short} Message us on WhatsApp for the documents needed and the price.",
-    "pricesTitle": "Prices for Business Setup, Visa & PRO Services in Dubai",
+    "pricesTitle": "Dubai Business Setup, Visa & PRO Service Prices",
     "pricesDescription": "Starting prices and usual times for business setup, visas, PRO services and document clearing in Dubai. Our fee and government fees are shown separately.",
-    "howTitle": "How It Works: Document Clearing & PRO Services on WhatsApp",
+    "howTitle": "How It Works: PRO & Document Clearing in Dubai",
     "howDescription": "Three simple steps: message us, send photos of your documents, and we finish the work. Business setup and PRO services in Dubai made simple.",
     "aboutTitle": "About Us: Business Services Company in Dubai",
     "aboutDescription": "We are a private business services company in Dubai. We help with company licences, visas, Emirates ID, attestation, translation and typing.",
     "contactTitle": "Contact Us: Business Setup & PRO Services Dubai",
-    "contactDescription": "Chat with us on WhatsApp, call or visit our office in Dubai for business setup, visas, PRO services and document clearing.",
+    "contactDescription": "Chat with us on WhatsApp, call or visit our office in Dubai for business setup, visas, PRO services and document clearing. We reply with a full quote.",
     "privacyTitle": "Privacy Policy",
-    "privacyDescription": "How we collect, use and protect your personal details and documents.",
+    "privacyDescription": "How we collect, use and protect your personal details and documents when you use our business setup, visa and PRO services in Dubai.",
     "termsTitle": "Terms of Service",
-    "termsDescription": "The terms that apply when you use our website and our business services in Dubai.",
+    "termsDescription": "The terms that apply when you use our website and our business setup, visa, PRO and document clearing services in Dubai.",
     "notFoundTitle": "Page not found"
   },
   "Common": {
@@ -35,7 +35,8 @@
     "breadcrumb": "Breadcrumb",
     "newTab": "opens in a new tab",
     "defaultWhatsApp": "Hello, I need help with a service. Please send me the price and the documents needed.",
-    "step": "Step {number}"
+    "step": "Step {number}",
+    "lastChecked": "Information last checked:"
   },
   "Nav": {
     "main": "Main menu",
@@ -130,7 +131,9 @@
     "howEyebrow": "3 simple steps",
     "popularEyebrow": "Service guide",
     "faqEyebrow": "FAQ",
-    "faqMore": "Couldn’t find your answer?"
+    "faqMore": "Couldn’t find your answer?",
+    "h1Keyword": "Business setup, PRO services & document clearing in Dubai",
+    "catalogName": "Business services in Dubai"
   },
   "Footer": {
     "line": "Business setup, PRO services and document clearing in Dubai. Simple steps, clear prices.",
@@ -151,30 +154,31 @@
     "hours": "Hours"
   },
   "ServicesPage": {
-    "h1": "Our services",
+    "h1": "Our services in Dubai",
     "sub": "Pick a service to see the documents you need, the steps and the price. Or just ask us on WhatsApp.",
     "filterLabel": "Show services by type",
     "filterAll": "All services"
   },
   "ServicePage": {
-    "whatTitle": "What it is",
-    "whoTitle": "Who it is for",
-    "docsTitle": "Documents you need",
+    "whatTitle": "{title}: what it is",
+    "whoTitle": "{title}: who it is for",
+    "docsTitle": "Documents needed for {title}",
     "docsNote": "Your case may need more or fewer papers. We confirm the exact list on WhatsApp.",
-    "stepsTitle": "Steps",
-    "priceTitle": "Price and time",
+    "stepsTitle": "Steps for {title}",
+    "priceTitle": "{title}: price and time",
     "priceFrom": "Our fee starts from AED {price}.",
     "priceAsk": "Message us for the price. We reply with our fee and the government fees, shown separately.",
     "timeAbout": "Usual time: about {days} working days.",
     "timeAsk": "The time depends on your case and on the government office. We tell you the expected time before you pay.",
     "feesNote": "Government fees are extra. They are shown separately in your quote and can change.",
-    "faqTitle": "Questions about this service",
+    "faqTitle": "Questions about {title}",
     "ctaTitle": "Ready to start?",
     "ctaText": "Message us on WhatsApp. We reply with the document list and the full price.",
-    "relatedTitle": "Related services"
+    "relatedTitle": "Related services",
+    "h1": "{title} in Dubai"
   },
   "PricesPage": {
-    "h1": "Prices",
+    "h1": "Service prices in Dubai",
     "sub": "Our starting fee and the usual time for each service.",
     "note": "Our fee and government fees are shown separately in your quote. Government fees can change.",
     "tableCaption": "Starting prices and usual times",
@@ -206,7 +210,10 @@
     "good3Text": "We use your documents only for your application. We share them only with the offices that process it.",
     "good4Title": "How long it takes",
     "good4Text": "Each service takes a different time. It also depends on the government office. We give you the expected time before you pay.",
-    "faqLink": "Read common questions"
+    "faqLink": "Read common questions",
+    "termsTitle": "Words you will hear",
+    "termsIntro": "Short, plain meanings of the offices and systems behind most paperwork in Dubai.",
+    "termsService": "Related service:"
   },
   "AboutPage": {
     "h1": "About {brand}",
@@ -233,7 +240,7 @@
     "contactLink": "Contact details"
   },
   "ContactPage": {
-    "h1": "Contact us",
+    "h1": "Contact us in Dubai",
     "sub": "The fastest way to reach us is WhatsApp. Send a message and we reply with the documents you need and the full price.",
     "detailsTitle": "Our details",
     "whatsapp": "WhatsApp",

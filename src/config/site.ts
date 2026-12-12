@@ -34,6 +34,45 @@ export const site = {
   googleReviewsUrl: "", // TODO owner: link to your Google reviews
 
   siteUrl: "https://daralmezan.com", // website address, no slash at the end
+
+  /* -----------------------------------------------------------------------
+   * Search engines and AI assistants. Everything here is optional.
+   * These values are not shown as text on the pages. They go into the data
+   * that Google, Bing, ChatGPT and other tools read about your business.
+   * -------------------------------------------------------------------- */
+
+  legalName: "", // TODO owner: company name exactly as written on the trade licence
+  foundedYear: "", // TODO owner: the year the company started, e.g. "2019"
+
+  // Places you serve.
+  areasServed: ["Dubai"], // TODO owner: add other emirates if you serve them, e.g. "Sharjah"
+
+  // Office position on the map. In Google Maps, right-click your office and copy the two numbers.
+  latitude: "", // TODO owner: e.g. "25.2697"
+  longitude: "", // TODO owner: e.g. "55.3095"
+
+  // Your public profiles. Paste the full link. Empty ones are skipped.
+  profiles: {
+    googleBusiness: "", // TODO owner: link to your Google Business Profile
+    facebook: "",
+    instagram: "",
+    linkedin: "",
+    tiktok: "",
+    youtube: "",
+    x: "",
+  },
+
+  // Codes that prove the site is yours. Each tool gives you one when you add the site.
+  googleSiteVerification: "", // TODO owner: from Google Search Console ("HTML tag" method)
+  bingSiteVerification: "", // TODO owner: from Bing Webmaster Tools ("HTML meta tag" method)
+  yandexSiteVerification: "", // optional: from Yandex Webmaster
+
+  // Key for IndexNow, which tells Bing, Yandex and others about new pages. Leave it as it is.
+  indexNowKey: "04e5fc1acf8f2581e4dc6fda793f0cc2",
+
+  // The date you last checked that the service information is correct (year-month-day).
+  // It is shown on service pages and sent to search engines. Change it when you update the text.
+  lastUpdated: "2026-12-13",
 };
 
 export type Site = typeof site;
@@ -56,6 +95,16 @@ function isPlaceholder(value: string): boolean {
 /** Returns the value, or "" when it is empty or a placeholder. */
 function clean(value: string): string {
   return isPlaceholder(value) ? "" : value.trim();
+}
+
+/** Turns the two map numbers into a position. null when either is missing or not a number. */
+function toGeo(latitude: string, longitude: string): { latitude: number; longitude: number } | null {
+  const lat = Number.parseFloat(latitude);
+  const lng = Number.parseFloat(longitude);
+  if (latitude.trim() === "" || longitude.trim() === "") return null;
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  if (Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { latitude: lat, longitude: lng };
 }
 
 const whatsappDigits = site.whatsappNumber.replace(/[^\dxX]/g, "");
@@ -85,4 +134,20 @@ export const contact = {
   /** Reviews show only when switched on AND a real link exists. */
   showReviews: site.showReviews && clean(site.googleReviewsUrl) !== "",
   siteUrl: site.siteUrl.replace(/\/+$/, ""),
+
+  legalName: clean(site.legalName),
+  foundedYear: /^\d{4}$/.test(site.foundedYear.trim()) ? site.foundedYear.trim() : "",
+  areasServed: site.areasServed.map(clean).filter((area) => area !== ""),
+  /** Map position, or null when it is not set. */
+  geo: toGeo(site.latitude, site.longitude),
+  /** Public profile links that are filled in. */
+  profiles: Object.values(site.profiles)
+    .map(clean)
+    .filter((link) => /^https?:\/\//.test(link)),
+  googleSiteVerification: clean(site.googleSiteVerification),
+  bingSiteVerification: clean(site.bingSiteVerification),
+  yandexSiteVerification: clean(site.yandexSiteVerification),
+  indexNowKey: /^[a-zA-Z0-9-]{8,128}$/.test(site.indexNowKey) ? site.indexNowKey : "",
+  /** "2026-12-13", or "" when the date is not written as year-month-day. */
+  lastUpdated: /^\d{4}-\d{2}-\d{2}$/.test(site.lastUpdated.trim()) ? site.lastUpdated.trim() : "",
 };

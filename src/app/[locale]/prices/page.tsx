@@ -6,9 +6,11 @@ import { getTranslations } from "next-intl/server";
 import { categories, getServicesByCategory } from "@/data/services";
 import { routing } from "@/i18n/routing";
 import { formatPrice, href, pick } from "@/lib/format";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import CtaBand from "@/components/CtaBand";
+import JsonLd from "@/components/JsonLd";
+import LastChecked from "@/components/LastChecked";
 import PageHero from "@/components/PageHero";
 
 export async function generateMetadata({
@@ -31,6 +33,7 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/prices
 
   const t = await getTranslations("PricesPage");
   const tn = await getTranslations("Nav");
+  const tm = await getTranslations("Meta");
 
   return (
     <>
@@ -120,10 +123,20 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/prices
               ))}
             </table>
           </div>
+          <LastChecked locale={locale} className="mt-4 text-sm text-muted" />
         </div>
       </section>
 
       <CtaBand locale={locale} title={t("ctaTitle")} text={t("ctaText")} />
+
+      <JsonLd
+        data={webPageJsonLd({
+          locale,
+          path: "/prices",
+          name: tm("pricesTitle"),
+          description: tm("pricesDescription"),
+        })}
+      />
     </>
   );
 }

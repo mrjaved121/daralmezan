@@ -162,7 +162,10 @@
 
   .h-hero {
     font-size: clamp(2.125rem, 1.45rem + 3.2vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     line-height: 1.1;
+    text-wrap: balance;
   }
 
   @media (min-width: 1024px) {
