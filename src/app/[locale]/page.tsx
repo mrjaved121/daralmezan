@@ -6,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { contact } from "@/config/site";
 import { homeFaq } from "@/data/faq";
 import { serviceDetails } from "@/data/serviceDetails";
-import { getService } from "@/data/services";
+import { getFeaturedServices } from "@/data/services";
 import { routing } from "@/i18n/routing";
 import { brandName, href, languagesList, pick, tagline } from "@/lib/format";
 import { businessJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
@@ -25,9 +25,6 @@ import SectionHeading from "@/components/SectionHeading";
 import SkylinePanel from "@/components/SkylinePanel";
 import Steps from "@/components/Steps";
 import WhatsAppButton from "@/components/WhatsAppButton";
-
-/** Services explained in more detail on the home page. */
-const guideSlugs = ["pro-services", "business-setup", "family-visa", "certificate-attestation"];
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -97,12 +94,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     { title: tHow("good3Title"), text: tHow("good3Text") },
     { title: tHow("good4Title"), text: tHow("good4Text") },
   ];
-
-  const guides = guideSlugs.flatMap((slug) => {
-    const service = getService(slug);
-    const detail = serviceDetails[slug];
-    return service && detail ? [{ service, detail }] : [];
-  });
 
   return (
     <>
@@ -248,7 +239,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* 6. Service guide */}
+      {/* 6. Service guide: services with `featured: true` in src/data/services.ts */}
       <section className="section bg-surface" aria-labelledby="guide-title">
         <div className="wrap">
           <SectionHeading
@@ -258,7 +249,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             subtitle={t("popularSub")}
           />
           <div className="mt-12 grid gap-5 md:grid-cols-2">
-            {guides.map(({ service, detail }) => {
+            {getFeaturedServices().map((service) => {
+              const detail = serviceDetails[service.slug];
               const title = pick(locale, service.titleEn, service.titleAr);
               return (
                 <article key={service.slug} className="card flex flex-col p-6 shadow-card sm:p-8">
@@ -267,10 +259,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   </span>
                   <h3 className="mt-5 text-xl">{title}</h3>
                   <p className="mt-3 leading-relaxed text-muted">
-                    {pick(locale, detail.aboutEn, detail.aboutAr)}
+                    {detail
+                      ? pick(locale, detail.aboutEn, detail.aboutAr)
+                      : pick(locale, service.shortEn, service.shortAr)}
                   </p>
                   <CheckList
-                    items={pick(locale, detail.whoForEn, detail.whoForAr)}
+                    items={detail ? pick(locale, detail.whoForEn, detail.whoForAr) : []}
                     className="mt-4 mb-5"
                   />
                   <Link
