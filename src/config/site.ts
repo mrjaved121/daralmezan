@@ -14,7 +14,7 @@ export const site = {
 
   whatsappNumber: "971589867555", // digits only, used for wa.me links
   phoneDisplay: "", // phone number for calls. Empty = call buttons are hidden (WhatsApp only)
-  email: "info@example.ae", // TODO owner: real email address
+  email: "info@daralmezan.com", // contact email
 
   addressLine: "Office XXX, Building, Area, Dubai, UAE", // TODO owner: real office address
   addressLineAr: "", // Arabic address. If empty, the English address is used.
