@@ -1,4 +1,5 @@
 import "../globals.css";
+import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic, Manrope } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -25,6 +26,10 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   variable: "--font-plex-arabic",
   display: "swap",
 });
+
+// The bare Manrope family name, without its metric fallback. Arabic pages put it
+// first so digits and Latin letters use Manrope and Arabic letters use IBM Plex.
+const latinFontName = manrope.style.fontFamily.split(",")[0].trim();
 
 // Every page is built ahead of time as static HTML.
 export const ensureStatic = "navigation";
@@ -69,6 +74,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       lang={locale}
       dir={isRtl(locale) ? "rtl" : "ltr"}
       className={`${manrope.variable} ${plexArabic.variable}`}
+      style={{ "--font-latin": latinFontName } as CSSProperties}
     >
       <body className="has-chat-bar">
         <a href="#main" className="skip-link">

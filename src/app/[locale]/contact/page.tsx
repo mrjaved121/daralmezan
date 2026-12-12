@@ -36,17 +36,17 @@ function mapEmbedUrl(mapsUrl: string, address: string): string {
 
 function DetailRow({ icon, label, children }: { icon: IconKey; label: string; children: ReactNode }) {
   return (
-    <div className="flex items-start gap-4">
-      <span
-        aria-hidden="true"
-        className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border-2 border-line bg-white text-navy"
-      >
-        <Icon name={icon} />
-      </span>
-      <div>
-        <dt className="font-bold text-navy">{label}</dt>
-        <dd>{children}</dd>
-      </div>
+    <div className="relative min-h-11 ps-[60px]">
+      <dt className="font-bold text-navy">
+        <span
+          aria-hidden="true"
+          className="absolute start-0 top-0 flex h-11 w-11 items-center justify-center rounded-[12px] border-2 border-line bg-white text-navy"
+        >
+          <Icon name={icon} />
+        </span>
+        {label}
+      </dt>
+      <dd>{children}</dd>
     </div>
   );
 }
@@ -90,26 +90,26 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           <div>
             <h2 className="h2">{t("detailsTitle")}</h2>
             <dl className="card card-cream mt-6 space-y-5 p-6">
-              <div className="flex items-start gap-4">
-                <span
-                  aria-hidden="true"
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-wa text-white"
-                >
-                  <WhatsAppIcon />
-                </span>
-                <div>
-                  <dt className="font-bold text-navy">{t("whatsapp")}</dt>
-                  <dd>
-                    <a
-                      href={buildWhatsAppLink(tc("defaultWhatsApp"), locale)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link inline-flex min-h-[44px] items-center"
-                    >
-                      {t("whatsappText")}
-                    </a>
-                  </dd>
-                </div>
+              <div className="relative min-h-11 ps-[60px]">
+                <dt className="font-bold text-navy">
+                  <span
+                    aria-hidden="true"
+                    className="absolute start-0 top-0 flex h-11 w-11 items-center justify-center rounded-[12px] bg-wa text-white"
+                  >
+                    <WhatsAppIcon />
+                  </span>
+                  {t("whatsapp")}
+                </dt>
+                <dd>
+                  <a
+                    href={buildWhatsAppLink(tc("defaultWhatsApp"), locale)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link inline-flex min-h-[44px] items-center"
+                  >
+                    {t("whatsappText")}
+                  </a>
+                </dd>
               </div>
 
               {contact.phoneHref ? (

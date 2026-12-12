@@ -15,9 +15,14 @@
   --color-body: #374151;
   --color-muted: #4b5563;
 
-  --font-sans:
-    var(--font-manrope), var(--font-plex-arabic), ui-sans-serif, system-ui, "Segoe UI", Tahoma,
-    sans-serif;
+  /* English: Manrope. */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+  /* Arabic: IBM Plex Sans Arabic for Arabic letters, Manrope for digits and Latin letters.
+     --font-latin is the bare Manrope name (set in the layout). It must come without its
+     metric fallback, because that fallback is Arial and would draw the Arabic letters. */
+  --font-arabic:
+    var(--font-latin, "Manrope"), var(--font-plex-arabic), ui-sans-serif, system-ui, "Segoe UI",
+    Tahoma, sans-serif;
 
   --radius-card: 18px;
   --radius-btn: 14px;
@@ -53,6 +58,12 @@
     body {
       font-size: 18px;
     }
+  }
+
+  /* Arabic pages, and Arabic words on English pages (the language switch) */
+  html[lang="ar"] body,
+  [lang="ar"] {
+    font-family: var(--font-arabic);
   }
 
   h1,

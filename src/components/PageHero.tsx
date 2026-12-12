@@ -46,7 +46,7 @@ export default async function PageHero({ locale, title, sub, crumbs, children }:
                     <>
                       <Link
                         href={href(locale, crumb.path)}
-                        className="inline-flex min-h-[44px] items-center underline underline-offset-4 hover:text-navy"
+                        className="inline-flex min-h-[44px] min-w-[44px] items-center underline underline-offset-4 hover:text-navy"
                       >
                         {crumb.label}
                       </Link>

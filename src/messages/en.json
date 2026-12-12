@@ -46,7 +46,7 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "menuTitle": "Menu",
-    "homeLink": "{brand} home page"
+    "homeLink": "home page"
   },
   "Home": {
     "pill": "Real people, not a robot",
@@ -170,7 +170,7 @@
     "colPrice": "From (AED)",
     "colTime": "Time",
     "askPrice": "Ask for price",
-    "askPriceFor": "Ask on WhatsApp for the price of {title}",
+    "askPriceFor": "Ask for price: {title}, on WhatsApp",
     "days": "About {days} days",
     "timeDepends": "Depends on your case",
     "ctaTitle": "Want an exact price?",

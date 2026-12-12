@@ -4,7 +4,7 @@ import { brandName, href, tagline } from "@/lib/format";
 
 type Props = {
   locale: Locale;
-  /** Accessible name for the link, e.g. "Sanad home page". */
+  /** Extra words for screen readers, added after the brand name, e.g. "home page". */
   label: string;
 };
 
@@ -17,7 +17,6 @@ export default function Logo({ locale, label }: Props) {
   return (
     <Link
       href={href(locale)}
-      aria-label={label}
       className="flex min-h-[44px] shrink-0 items-center gap-3 rounded-[12px]"
     >
       <span
@@ -34,6 +33,7 @@ export default function Logo({ locale, label }: Props) {
           </span>
         ) : null}
       </span>
+      <span className="sr-only">, {label}</span>
     </Link>
   );
 }

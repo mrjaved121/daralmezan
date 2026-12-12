@@ -9,7 +9,7 @@ import Icon, { WhatsAppIcon } from "@/components/Icon";
 import Logo from "@/components/Logo";
 
 const footerLink =
-  "inline-flex min-h-[44px] items-center text-body underline-offset-4 hover:text-navy hover:underline";
+  "inline-flex min-h-[44px] min-w-[44px] items-center text-body underline-offset-4 hover:text-navy hover:underline";
 
 export default async function Footer({ locale }: { locale: Locale }) {
   const t = await getTranslations("Footer");
@@ -35,7 +35,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
     <footer className="border-t-2 border-line bg-cream">
       <div className="wrap grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Logo locale={locale} label={tn("homeLink", { brand })} />
+          <Logo locale={locale} label={tn("homeLink")} />
           <p className="mt-4 max-w-[38ch]">{t("line")}</p>
           <p className="mt-3 max-w-[38ch] text-[16px] text-muted">{t("notGovernment", { brand })}</p>
         </div>

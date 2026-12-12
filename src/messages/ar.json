@@ -46,7 +46,7 @@
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة",
     "menuTitle": "القائمة",
-    "homeLink": "الصفحة الرئيسية لـ{brand}"
+    "homeLink": "الصفحة الرئيسية"
   },
   "Home": {
     "pill": "أشخاص حقيقيون، لا روبوت",
@@ -170,7 +170,7 @@
     "colPrice": "من (درهم)",
     "colTime": "المدة",
     "askPrice": "اسأل عن السعر",
-    "askPriceFor": "اسأل عبر واتساب عن سعر {title}",
+    "askPriceFor": "اسأل عن السعر: {title}، عبر واتساب",
     "days": "نحو {days} أيام",
     "timeDepends": "حسب حالتك",
     "ctaTitle": "تريد سعراً دقيقاً؟",

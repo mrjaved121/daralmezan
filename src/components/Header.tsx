@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { contact } from "@/config/site";
 import type { Locale } from "@/i18n/routing";
-import { brandName, href } from "@/lib/format";
+import { href } from "@/lib/format";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/Icon";
 import LanguageSwitch from "@/components/LanguageSwitch";
@@ -25,7 +25,7 @@ export default async function Header({ locale }: { locale: Locale }) {
   return (
     <header className="sticky top-0 z-40 border-b-2 border-line bg-white">
       <div className="wrap flex h-[72px] items-center gap-2 sm:gap-3">
-        <Logo locale={locale} label={t("homeLink", { brand: brandName(locale) })} />
+        <Logo locale={locale} label={t("homeLink")} />
 
         <nav aria-label={t("main")} className="ms-auto hidden lg:block">
           <ul className="flex items-center gap-1">
