@@ -12,8 +12,8 @@ export const site = {
   tagline: "Business Services · Dubai",
   taglineAr: "خدمات الأعمال · دبي",
 
-  whatsappNumber: "9715XXXXXXXX", // TODO owner: digits only, used for wa.me links
-  phoneDisplay: "+971 5X XXX XXXX", // TODO owner: phone number as visitors should read it
+  whatsappNumber: "971589867555", // digits only, used for wa.me links
+  phoneDisplay: "", // phone number for calls. Empty = call buttons are hidden (WhatsApp only)
   email: "info@example.ae", // TODO owner: real email address
 
   addressLine: "Office XXX, Building, Area, Dubai, UAE", // TODO owner: real office address
