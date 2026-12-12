@@ -1,53 +1,55 @@
-type Step = { title: string; text?: string };
+import { getTranslations } from "next-intl/server";
+import Icon, { type IconKey } from "@/components/Icon";
+
+type Step = { title: string; text?: string; icon?: IconKey };
 
 type Props = {
   steps: Step[];
-  /** "cards": boxes side by side. "list": one under the other. */
+  /** "cards": a row of cards. "list": one under the other, for short lines. */
   layout?: "cards" | "list";
-  /** Heading level for step titles in the "cards" layout. */
+  /** Heading level for step titles. Not used in "list". */
   as?: "h2" | "h3";
-  /** Use cream cards (for white sections). Default is white cards. */
-  cream?: boolean;
 };
 
-function StepNumber({ value }: { value: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] bg-navy text-[20px] leading-none font-extrabold text-gold"
-    >
-      {value}
-    </span>
-  );
-}
+/** Numbered steps. */
+export default async function Steps({ steps, layout = "cards", as: Heading = "h3" }: Props) {
+  const t = await getTranslations("Common");
 
-/** Numbered steps. Used for "How it works", "Why people choose us" and service steps. */
-export default function Steps({ steps, layout = "cards", as: Heading = "h3", cream = false }: Props) {
   if (layout === "list") {
     return (
       <ol className="space-y-4">
         {steps.map((step, index) => (
-          <li key={step.title} className="flex items-start gap-4">
-            <StepNumber value={index + 1} />
-            <div className="pt-1.5">
-              <p className={step.text ? "font-bold text-navy" : ""}>{step.title}</p>
-              {step.text ? <p className="mt-1">{step.text}</p> : null}
-            </div>
+          <li key={step.title} className="flex items-start gap-3.5">
+            <span
+              aria-hidden="true"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-navy text-sm font-bold text-white"
+            >
+              {index + 1}
+            </span>
+            <p className="pt-0.5 leading-relaxed text-muted">{step.title}</p>
           </li>
         ))}
       </ol>
     );
   }
 
-  const columns = steps.length === 4 ? "md:grid-cols-2" : "md:grid-cols-3";
-
   return (
-    <ol className={`grid gap-4 md:gap-5 ${columns}`}>
+    <ol className="grid gap-5 md:grid-cols-3">
       {steps.map((step, index) => (
-        <li key={step.title} className={`card p-6 ${cream ? "card-cream" : ""}`}>
-          <StepNumber value={index + 1} />
-          <Heading className="card-title mt-4">{step.title}</Heading>
-          {step.text ? <p className="mt-2">{step.text}</p> : null}
+        <li key={step.title} className="card p-6">
+          <div className="flex items-center justify-between">
+            <span className="eyebrow">{t("step", { number: index + 1 })}</span>
+            {step.icon ? (
+              <span
+                aria-hidden="true"
+                className="grid size-11 place-items-center rounded-full bg-navy text-white"
+              >
+                <Icon name={step.icon} size={20} />
+              </span>
+            ) : null}
+          </div>
+          <Heading className="mt-4 text-xl">{step.title}</Heading>
+          {step.text ? <p className="mt-3 leading-relaxed text-muted">{step.text}</p> : null}
         </li>
       ))}
     </ol>

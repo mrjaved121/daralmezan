@@ -34,7 +34,8 @@
     "home": "Home",
     "breadcrumb": "Breadcrumb",
     "newTab": "opens in a new tab",
-    "defaultWhatsApp": "Hello, I need help with a service. Please send me the price and the documents needed."
+    "defaultWhatsApp": "Hello, I need help with a service. Please send me the price and the documents needed.",
+    "step": "Step {number}"
   },
   "Nav": {
     "main": "Main menu",
@@ -46,11 +47,12 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "menuTitle": "Menu",
-    "homeLink": "{brand} home page"
+    "homeLink": "home page"
   },
   "Home": {
     "pill": "Real people, not a robot",
     "h1": "Hi! What do you need help with today?",
+    "h1Mark": "help with today?",
     "sub": "Pick one below. We will reply on WhatsApp with the documents you need and the full price.",
     "choicesLabel": "Choose what you need",
     "choices": {
@@ -118,7 +120,17 @@
     "reviewsLink": "Read our Google reviews",
     "faqTitle": "Questions people ask",
     "ctaTitle": "Not sure what you need?",
-    "ctaText": "Send us a message. We will guide you, free."
+    "ctaText": "Send us a message. We will guide you, free.",
+    "heroLine": "Simple steps. Clear prices.",
+    "servicesEyebrow": "What we do",
+    "whyEyebrow": "Why us",
+    "choicesEyebrow": "Start on WhatsApp",
+    "choicesSub": "Tap a card. WhatsApp opens with your message ready to send.",
+    "notListed": "Is your service not listed?",
+    "howEyebrow": "3 simple steps",
+    "popularEyebrow": "Service guide",
+    "faqEyebrow": "FAQ",
+    "faqMore": "Couldn’t find your answer?"
   },
   "Footer": {
     "line": "Business setup, PRO services and document clearing in Dubai. Simple steps, clear prices.",
@@ -170,7 +182,7 @@
     "colPrice": "From (AED)",
     "colTime": "Time",
     "askPrice": "Ask for price",
-    "askPriceFor": "Ask on WhatsApp for the price of {title}",
+    "askPriceFor": "Ask for price: {title}, on WhatsApp",
     "days": "About {days} days",
     "timeDepends": "Depends on your case",
     "ctaTitle": "Want an exact price?",

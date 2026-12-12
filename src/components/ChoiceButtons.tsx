@@ -1,55 +1,53 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
-import Icon, { type IconKey } from "@/components/Icon";
+import Icon, { WhatsAppIcon, type IconKey } from "@/components/Icon";
 
 type ChoiceKey = "startCompany" | "visaId" | "familyVisa" | "attestation" | "typingPro" | "wps";
 
-/** The six big choices in the hero. Each has its own soft colour tile. */
-const choices: { key: ChoiceKey; icon: IconKey; tile: string }[] = [
-  { key: "startCompany", icon: "building", tile: "bg-[#FCEFC7] text-[#0E2A47]" },
-  { key: "visaId", icon: "idCard", tile: "bg-[#DCEFEC] text-[#0B5F55]" },
-  { key: "familyVisa", icon: "users", tile: "bg-[#FBE3D9] text-[#8F3718]" },
-  { key: "attestation", icon: "certificate", tile: "bg-[#DDE7F3] text-[#0E2A47]" },
-  { key: "typingPro", icon: "fileText", tile: "bg-[#ECE6D2] text-[#5A4A14]" },
-  { key: "wps", icon: "wallet", tile: "bg-[#DFF0E1] text-[#1C6230]" },
+const choices: { key: ChoiceKey; icon: IconKey }[] = [
+  { key: "typingPro", icon: "briefcase" },
+  { key: "startCompany", icon: "building" },
+  { key: "visaId", icon: "idCard" },
+  { key: "familyVisa", icon: "users" },
+  { key: "attestation", icon: "certificate" },
+  { key: "wps", icon: "wallet" },
 ];
 
-/**
- * Six large buttons. Each one opens WhatsApp with a ready message
- * in the current language.
- */
+/** Tiles that each open WhatsApp with a ready message in the current language. */
 export default async function ChoiceButtons({ locale }: { locale: Locale }) {
   const t = await getTranslations("Home");
+  const tc = await getTranslations("Common");
 
   return (
-    <ul aria-label={t("choicesLabel")} className="grid gap-3 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
-      {choices.map((choice) => (
-        <li key={choice.key}>
-          <a
-            href={buildWhatsAppLink(t(`choices.${choice.key}.message`), locale)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="card card-hover flex h-full min-h-[92px] items-center gap-4 p-4 text-start md:p-5"
-          >
-            <span
-              aria-hidden="true"
-              className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-[14px] ${choice.tile}`}
+    <ul className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-3">
+      {choices.map((choice) => {
+        const title = t(`choices.${choice.key}.title`);
+        return (
+          <li key={choice.key}>
+            <a
+              href={buildWhatsAppLink(t(`choices.${choice.key}.message`), locale)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="card group flex h-full flex-col items-start p-4 transition-colors hover:border-green-ink sm:p-5"
             >
-              <Icon name={choice.icon} size={28} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-[20px] leading-snug font-extrabold text-navy">
-                {t(`choices.${choice.key}.title`)}
+              <span aria-hidden="true" className="flex w-full items-start justify-between">
+                <span className="icon-tile">
+                  <Icon name={choice.icon} size={22} />
+                </span>
+                <WhatsAppIcon size={22} className="text-green-ink" />
               </span>
-              <span className="mt-0.5 block text-[16px] leading-snug text-muted">
+              <span className="mt-3 leading-snug font-bold underline-offset-4 group-hover:underline">
+                {title}
+              </span>
+              <span className="mt-1.5 text-sm leading-relaxed text-muted">
                 {t(`choices.${choice.key}.line`)}
               </span>
-            </span>
-            <Icon name="arrowRight" className="shrink-0 text-navy rtl:rotate-180" />
-          </a>
-        </li>
-      ))}
+              <span className="sr-only"> ({tc("newTab")})</span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
 }

@@ -1,6 +1,7 @@
 import "../globals.css";
+import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic, Manrope } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Montserrat } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -12,19 +13,23 @@ import Header from "@/components/Header";
 import MobileChatBar from "@/components/MobileChatBar";
 
 // English text
-const manrope = Manrope({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-montserrat",
   display: "swap",
 });
 
 // Arabic text
 const plexArabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
-  weight: ["400", "700"],
+  weight: ["400", "600", "700"],
   variable: "--font-plex-arabic",
   display: "swap",
 });
+
+// The bare Montserrat family name, without its metric fallback. Arabic pages put it
+// first so digits and Latin letters use Montserrat and Arabic letters use IBM Plex.
+const latinFontName = montserrat.style.fontFamily.split(",")[0].trim();
 
 // Every page is built ahead of time as static HTML.
 export const ensureStatic = "navigation";
@@ -55,7 +60,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0E2A47",
+  themeColor: "#0f1730",
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
@@ -68,9 +73,10 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
     <html
       lang={locale}
       dir={isRtl(locale) ? "rtl" : "ltr"}
-      className={`${manrope.variable} ${plexArabic.variable}`}
+      className={`${montserrat.variable} ${plexArabic.variable}`}
+      style={{ "--font-latin": latinFontName } as CSSProperties}
     >
-      <body className="has-chat-bar">
+      <body>
         <a href="#main" className="skip-link">
           {t("skipToContent")}
         </a>

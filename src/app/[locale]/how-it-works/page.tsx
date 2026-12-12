@@ -7,7 +7,7 @@ import { routing } from "@/i18n/routing";
 import { href } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import CtaBand from "@/components/CtaBand";
-import Icon from "@/components/Icon";
+import Icon, { type IconKey } from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 import Steps from "@/components/Steps";
 
@@ -32,11 +32,11 @@ export default async function HowItWorksPage({ params }: PageProps<"/[locale]/ho
   const t = await getTranslations("HowPage");
   const th = await getTranslations("Home");
 
-  const goodToKnow = [
-    { title: t("good1Title"), text: t("good1Text") },
-    { title: t("good2Title"), text: t("good2Text") },
-    { title: t("good3Title"), text: t("good3Text") },
-    { title: t("good4Title"), text: t("good4Text") },
+  const goodToKnow: { title: string; text: string; icon: IconKey }[] = [
+    { title: t("good1Title"), text: t("good1Text"), icon: "receipt" },
+    { title: t("good2Title"), text: t("good2Text"), icon: "user" },
+    { title: t("good3Title"), text: t("good3Text"), icon: "shield" },
+    { title: t("good4Title"), text: t("good4Text"), icon: "clock" },
   ];
 
   return (
@@ -48,46 +48,48 @@ export default async function HowItWorksPage({ params }: PageProps<"/[locale]/ho
         crumbs={[{ label: t("h1"), path: "/how-it-works" }]}
       />
 
-      <section className="section bg-white">
+      <section className="section">
         <div className="wrap">
           <Steps
             as="h2"
-            cream
             steps={[
-              { title: t("step1Title"), text: t("step1Text") },
-              { title: t("step2Title"), text: t("step2Text") },
-              { title: t("step3Title"), text: t("step3Text") },
+              { title: t("step1Title"), text: t("step1Text"), icon: "chat" },
+              { title: t("step2Title"), text: t("step2Text"), icon: "fileText" },
+              { title: t("step3Title"), text: t("step3Text"), icon: "send" },
             ]}
           />
         </div>
       </section>
 
-      <section className="section border-y-2 border-line bg-cream" aria-labelledby="good-title">
+      <section className="section bg-surface" aria-labelledby="good-title">
         <div className="wrap">
-          <h2 id="good-title" className="h2">
+          <h2 id="good-title" className="section-title text-center">
             {t("goodTitle")}
           </h2>
-          <ul className="mt-8 grid gap-4 md:grid-cols-2 md:gap-5">
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {goodToKnow.map((item) => (
-              <li key={item.title} className="card p-6">
-                <h3 className="card-title">{item.title}</h3>
-                <p className="mt-2">{item.text}</p>
+              <li key={item.title} className="card p-6 shadow-card">
+                <span aria-hidden="true" className="icon-tile">
+                  <Icon name={item.icon} size={24} />
+                </span>
+                <h3 className="mt-5 text-xl leading-snug">{item.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{item.text}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-6">
+          <p className="mt-8 text-center">
             <Link
               href={`${href(locale)}#faq`}
-              className="link inline-flex min-h-[48px] items-center gap-2"
+              className="link inline-flex min-h-11 items-center gap-1.5"
             >
               {t("faqLink")}
-              <Icon name="arrowRight" size={20} className="rtl:rotate-180" />
+              <Icon name="arrowRight" size={16} className="rtl:rotate-180" />
             </Link>
           </p>
         </div>
       </section>
 
-      <CtaBand locale={locale} title={th("ctaTitle")} text={th("ctaText")} />
+      <CtaBand joined locale={locale} title={th("ctaTitle")} text={th("ctaText")} />
     </>
   );
 }

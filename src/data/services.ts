@@ -98,6 +98,35 @@ export const services: Service[] = [
    * 1. Company Services
    * ------------------------------------------------------------------ */
   {
+    slug: "pro-services",
+    category: "company",
+    titleEn: "PRO Services & Government Approvals",
+    titleAr: "تعقيب المعاملات الحكومية",
+    shortEn: "We do your government paperwork, so you do not have to stand in line.",
+    shortAr: "ننجز معاملاتك الحكومية بدلاً منك، فلا تحتاج إلى الانتظار في الطوابير.",
+    icon: "briefcase",
+    priceFrom: null, // TODO owner: set starting fee in AED
+    durationDays: null, // TODO owner: set usual time
+    documentsNeeded: {
+      en: [
+        "Trade licence copy",
+        "Establishment card copy",
+        "Passport and Emirates ID copy of the owner or manager",
+        "Details of the work you need done",
+      ],
+      ar: [
+        "صورة الرخصة التجارية",
+        "صورة بطاقة المنشأة",
+        "صورة جواز السفر والهوية الإماراتية للمالك أو المدير",
+        "تفاصيل المعاملة المطلوبة",
+      ],
+    },
+    featured: true,
+    whatsappMessageEn:
+      "Hello, I need PRO services for my company. Please send me the price and the documents needed.",
+    whatsappMessageAr: "مرحباً، أحتاج خدمات تعقيب المعاملات لشركتي. أرجو إرسال السعر والمستندات المطلوبة.",
+  },
+  {
     slug: "business-setup",
     category: "company",
     titleEn: "Business Setup",
@@ -129,35 +158,6 @@ export const services: Service[] = [
     whatsappMessageEn:
       "Hello, I want to start a company in Dubai. Please send me the price and the documents needed.",
     whatsappMessageAr: "مرحباً، أريد تأسيس شركة في دبي. أرجو إرسال السعر والمستندات المطلوبة.",
-  },
-  {
-    slug: "pro-services",
-    category: "company",
-    titleEn: "PRO Services & Government Approvals",
-    titleAr: "تعقيب المعاملات الحكومية",
-    shortEn: "We do your government paperwork, so you do not have to stand in line.",
-    shortAr: "ننجز معاملاتك الحكومية بدلاً منك، فلا تحتاج إلى الانتظار في الطوابير.",
-    icon: "briefcase",
-    priceFrom: null, // TODO owner: set starting fee in AED
-    durationDays: null, // TODO owner: set usual time
-    documentsNeeded: {
-      en: [
-        "Trade licence copy",
-        "Establishment card copy",
-        "Passport and Emirates ID copy of the owner or manager",
-        "Details of the work you need done",
-      ],
-      ar: [
-        "صورة الرخصة التجارية",
-        "صورة بطاقة المنشأة",
-        "صورة جواز السفر والهوية الإماراتية للمالك أو المدير",
-        "تفاصيل المعاملة المطلوبة",
-      ],
-    },
-    featured: true,
-    whatsappMessageEn:
-      "Hello, I need PRO services for my company. Please send me the price and the documents needed.",
-    whatsappMessageAr: "مرحباً، أحتاج خدمات تعقيب المعاملات لشركتي. أرجو إرسال السعر والمستندات المطلوبة.",
   },
   {
     slug: "municipality-services",

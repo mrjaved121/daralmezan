@@ -41,33 +41,33 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/prices
         crumbs={[{ label: tn("prices"), path: "/prices" }]}
       />
 
-      <section className="section bg-white">
-        <div className="wrap max-w-[980px]">
-          <p className="card card-cream p-5 font-semibold text-ink md:p-6">{t("note")}</p>
+      <section className="section">
+        <div className="wrap max-w-5xl">
+          <p className="rounded-lg bg-surface p-5 leading-relaxed font-semibold">{t("note")}</p>
 
-          <div className="card mt-8 overflow-hidden">
-            <table className="w-full border-collapse text-start">
+          <div className="card mt-6 overflow-hidden shadow-card">
+            <table className="w-full border-collapse text-start max-[389px]:text-sm">
               <caption className="sr-only">{t("tableCaption")}</caption>
               <thead>
                 <tr className="bg-navy text-white">
-                  <th scope="col" className="px-4 py-4 text-start font-extrabold md:px-6">
+                  <th scope="col" className="px-4 py-4 text-start text-sm font-bold md:px-6">
                     {t("colService")}
                   </th>
-                  <th scope="col" className="px-3 py-4 text-start font-extrabold md:px-6">
+                  <th scope="col" className="px-2 py-4 sm:px-3 text-start text-sm font-bold md:px-6">
                     {t("colPrice")}
                   </th>
-                  <th scope="col" className="px-3 py-4 text-start font-extrabold md:px-6">
+                  <th scope="col" className="px-2 py-4 sm:px-3 text-start text-sm font-bold md:px-6">
                     {t("colTime")}
                   </th>
                 </tr>
               </thead>
               {categories.map((category) => (
                 <tbody key={category.id}>
-                  <tr className="border-t-2 border-line bg-cream">
+                  <tr className="border-t border-line bg-surface">
                     <th
                       scope="colgroup"
                       colSpan={3}
-                      className="px-4 py-3 text-start text-[19px] font-extrabold text-navy md:px-6"
+                      className="px-4 py-3 text-start font-bold text-green-ink md:px-6"
                     >
                       {pick(locale, category.titleEn, category.titleAr)}
                     </th>
@@ -80,18 +80,18 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/prices
                       service.whatsappMessageAr,
                     );
                     return (
-                      <tr key={service.slug} className="border-t-2 border-line align-top">
-                        <th scope="row" className="px-4 py-3 text-start font-bold md:px-6">
+                      <tr key={service.slug} className="border-t border-line">
+                        <th scope="row" className="px-4 py-3 text-start font-semibold md:px-6">
                           <Link
                             href={href(locale, `/services/${service.slug}`)}
-                            className="link inline-flex min-h-[44px] items-center"
+                            className="inline-flex min-h-11 items-center underline-offset-4 hover:text-green-ink hover:underline"
                           >
                             {title}
                           </Link>
                         </th>
-                        <td className="px-3 py-3 md:px-6">
+                        <td className="px-2 py-3 sm:px-3 md:px-6">
                           {service.priceFrom !== null ? (
-                            <span className="inline-flex min-h-[44px] items-center font-extrabold text-ink">
+                            <span className="inline-flex min-h-11 items-center font-bold text-navy">
                               {formatPrice(service.priceFrom)}
                             </span>
                           ) : (
@@ -100,14 +100,14 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/prices
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={t("askPriceFor", { title })}
-                              className="link inline-flex min-h-[44px] items-center text-[#0B5F55]"
+                              className="link inline-flex min-h-11 items-center"
                             >
                               {t("askPrice")}
                             </a>
                           )}
                         </td>
-                        <td className="px-3 py-3 md:px-6">
-                          <span className="inline-flex min-h-[44px] items-center">
+                        <td className="px-2 py-3 sm:px-3 md:px-6">
+                          <span className="inline-flex min-h-11 items-center text-muted">
                             {service.durationDays !== null
                               ? t("days", { days: service.durationDays })
                               : t("timeDepends")}

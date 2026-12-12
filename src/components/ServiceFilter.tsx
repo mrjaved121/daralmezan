@@ -18,7 +18,7 @@ export default function ServiceFilter({ label, allLabel, chips, sections }: Prop
 
   return (
     <div>
-      <div role="group" aria-label={label} className="flex flex-wrap gap-2.5">
+      <div role="group" aria-label={label} className="flex flex-wrap justify-center gap-3">
         {allChips.map((chip) => {
           const selected = active === chip.id;
           return (
@@ -27,10 +27,10 @@ export default function ServiceFilter({ label, allLabel, chips, sections }: Prop
               type="button"
               aria-pressed={selected}
               onClick={() => setActive(chip.id)}
-              className={`inline-flex min-h-[48px] items-center rounded-full border-2 px-5 text-[17px] font-bold transition-colors ${
+              className={`inline-flex min-h-11 items-center rounded-md border px-4 text-sm font-bold transition-colors ${
                 selected
-                  ? "border-navy bg-navy text-white"
-                  : "border-line bg-white text-navy hover:bg-cream"
+                  ? "border-green-ink bg-green-ink text-white"
+                  : "border-line bg-white text-navy hover:text-green-ink"
               }`}
             >
               {chip.label}
@@ -39,7 +39,7 @@ export default function ServiceFilter({ label, allLabel, chips, sections }: Prop
         })}
       </div>
 
-      <div className="mt-10 space-y-14">
+      <div className="mt-12 space-y-16">
         {sections.map((section) => (
           <div key={section.id} hidden={active !== "all" && active !== section.id}>
             {section.content}

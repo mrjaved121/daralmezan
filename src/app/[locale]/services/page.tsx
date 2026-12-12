@@ -37,11 +37,11 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
     id: category.id,
     content: (
       <section aria-labelledby={`cat-${category.id}`}>
-        <h2 id={`cat-${category.id}`} className="h2">
+        <h2 id={`cat-${category.id}`} className="section-title">
           {pick(locale, category.titleEn, category.titleAr)}
         </h2>
-        <p className="lead mt-2">{pick(locale, category.introEn, category.introAr)}</p>
-        <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+        <p className="mt-3 text-lg text-muted">{pick(locale, category.introEn, category.introAr)}</p>
+        <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {getServicesByCategory(category.id).map((service) => (
             <li key={service.slug}>
               <ServiceCard service={service} locale={locale} />
@@ -61,7 +61,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
         crumbs={[{ label: tn("services"), path: "/services" }]}
       />
 
-      <section className="section bg-white">
+      <section className="section bg-surface">
         <div className="wrap">
           <ServiceFilter
             label={t("filterLabel")}
@@ -75,7 +75,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
         </div>
       </section>
 
-      <CtaBand locale={locale} title={th("ctaTitle")} text={th("ctaText")} />
+      <CtaBand joined locale={locale} title={th("ctaTitle")} text={th("ctaText")} />
     </>
   );
 }

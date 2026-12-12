@@ -24,7 +24,7 @@ export async function ServiceBadges({
       ) : null}
       {service.durationDays !== null ? (
         <li className="badge">
-          <Icon name="clock" size={16} />
+          <Icon name="clock" size={14} />
           {t("aboutDays", { days: service.durationDays })}
         </li>
       ) : null}
@@ -32,54 +32,42 @@ export async function ServiceBadges({
   );
 }
 
-type Props = {
-  service: Service;
-  locale: Locale;
-  /** Heading level for the card title. Defaults to h3. */
-  as?: "h2" | "h3" | "h4";
-};
+type Props = { service: Service; locale: Locale };
 
-export default async function ServiceCard({ service, locale, as: Heading = "h3" }: Props) {
+export default async function ServiceCard({ service, locale }: Props) {
   const t = await getTranslations("Common");
   const title = pick(locale, service.titleEn, service.titleAr);
   const short = pick(locale, service.shortEn, service.shortAr);
   const message = pick(locale, service.whatsappMessageEn, service.whatsappMessageAr);
-  const detailsHref = href(locale, `/services/${service.slug}`);
 
   return (
-    <article className="card card-hover flex h-full flex-col p-5 md:p-6">
-      <div className="flex items-start gap-4">
-        <span
-          aria-hidden="true"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] border-2 border-line bg-cream text-navy"
-        >
-          <Icon name={service.icon} size={26} />
-        </span>
-        <Heading className="card-title pt-1.5">{title}</Heading>
-      </div>
-
-      <p className="mt-3">{short}</p>
+    <article className="card flex h-full flex-col p-6 shadow-card">
+      <span aria-hidden="true" className="icon-tile">
+        <Icon name={service.icon} size={24} />
+      </span>
+      <h3 className="mt-5 text-xl leading-snug">{title}</h3>
+      <p className="mt-3 leading-relaxed text-muted">{short}</p>
 
       <ServiceBadges service={service} className="mt-4" />
 
-      <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-5">
+      <div className="mt-auto flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-6">
         <a
           href={buildWhatsAppLink(message, locale)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("askAbout", { title })}
-          className="btn btn-wa min-w-[210px] flex-1 px-4"
+          className="btn btn-green btn-sm"
         >
-          <WhatsAppIcon size={22} />
+          <WhatsAppIcon size={18} />
           {t("askOnWhatsApp")}
         </a>
         <Link
-          href={detailsHref}
+          href={href(locale, `/services/${service.slug}`)}
           aria-label={t("detailsFor", { title })}
-          className="link inline-flex min-h-[48px] items-center gap-1.5 px-1"
+          className="inline-flex min-h-11 items-center gap-1.5 font-bold hover:text-green-ink"
         >
           {t("details")}
-          <Icon name="arrowRight" size={20} className="rtl:rotate-180" />
+          <Icon name="arrowRight" size={16} className="rtl:rotate-180" />
         </Link>
       </div>
     </article>

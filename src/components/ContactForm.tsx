@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import type { Locale } from "@/i18n/routing";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
-import { WhatsAppIcon } from "@/components/Icon";
+import Icon, { WhatsAppIcon } from "@/components/Icon";
 
 type Props = {
   locale: Locale;
@@ -50,7 +50,7 @@ export default function ContactForm({ locale, services, labels }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-5">
+    <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
       <div>
         <label htmlFor="contact-name" className="label">
           {labels.name}
@@ -83,11 +83,11 @@ export default function ContactForm({ locale, services, labels }: Props) {
           dir="ltr"
           value={phone}
           onChange={(event) => setPhone(event.target.value)}
-          className="field text-start"
+          className="field text-start rtl:text-right"
         />
       </div>
 
-      <div>
+      <div className="sm:col-span-2">
         <label htmlFor="contact-service" className="label">
           {labels.service}
         </label>
@@ -108,7 +108,7 @@ export default function ContactForm({ locale, services, labels }: Props) {
         </select>
       </div>
 
-      <div>
+      <div className="sm:col-span-2">
         <label htmlFor="contact-message" className="label">
           {labels.message}
         </label>
@@ -116,21 +116,22 @@ export default function ContactForm({ locale, services, labels }: Props) {
           id="contact-message"
           name="message"
           required
-          rows={4}
+          rows={3}
           maxLength={800}
           value={message}
           onChange={(event) => setMessage(event.target.value)}
           placeholder={labels.messagePlaceholder}
           aria-describedby="contact-note"
-          className="field"
+          className="field resize-y"
         />
       </div>
 
-      <button type="submit" className="btn btn-wa w-full sm:w-auto sm:px-8">
-        <WhatsAppIcon />
+      <button type="submit" className="btn btn-green w-full sm:col-span-2">
+        <WhatsAppIcon size={24} className="shrink-0" />
         {labels.submit}
+        <Icon name="arrowRight" size={20} className="rtl:rotate-180" />
       </button>
-      <p id="contact-note" className="text-[15px] text-muted">
+      <p id="contact-note" className="text-center text-sm text-muted sm:col-span-2">
         {labels.note}
       </p>
     </form>

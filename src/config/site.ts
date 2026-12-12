@@ -7,8 +7,8 @@
  * "example.ae") are also hidden, so visitors never see them.
  */
 export const site = {
-  brandName: "Sanad", // working name, will change
-  brandNameAr: "سند",
+  brandName: "Dar Al Mezan", // TODO owner: confirm the spelling
+  brandNameAr: "دار الميزان", // TODO owner: confirm the Arabic spelling
   tagline: "Business Services · Dubai",
   taglineAr: "خدمات الأعمال · دبي",
 
@@ -33,7 +33,7 @@ export const site = {
   showReviews: false, // keep false until real Google reviews exist
   googleReviewsUrl: "", // TODO owner: link to your Google reviews
 
-  siteUrl: "https://example.ae", // TODO owner: real website address, no slash at the end
+  siteUrl: "https://daralmezan.com", // website address, no slash at the end
 };
 
 export type Site = typeof site;

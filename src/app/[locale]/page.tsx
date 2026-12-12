@@ -5,19 +5,29 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { contact } from "@/config/site";
 import { homeFaq } from "@/data/faq";
-import { getFeaturedServices } from "@/data/services";
+import { serviceDetails } from "@/data/serviceDetails";
+import { getService } from "@/data/services";
 import { routing } from "@/i18n/routing";
-import { href, languagesList, pick } from "@/lib/format";
+import { brandName, href, languagesList, pick, tagline } from "@/lib/format";
 import { businessJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import AllServices from "@/components/AllServices";
 import AskBox from "@/components/AskBox";
+import CheckList from "@/components/CheckList";
 import ChoiceButtons from "@/components/ChoiceButtons";
+import ContactDetails from "@/components/ContactDetails";
 import CtaBand from "@/components/CtaBand";
+import EnquiryCard from "@/components/EnquiryCard";
 import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
-import ServiceCard from "@/components/ServiceCard";
+import SectionHeading from "@/components/SectionHeading";
+import SkylinePanel from "@/components/SkylinePanel";
 import Steps from "@/components/Steps";
-import TrustStrip from "@/components/TrustStrip";
+import WhatsAppButton from "@/components/WhatsAppButton";
+
+/** Services explained in more detail on the home page. */
+const guideSlugs = ["pro-services", "business-setup", "family-visa", "certificate-attestation"];
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -32,44 +42,119 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   });
 }
 
+/** Page title with a green line under its last words. */
+function HeroTitle({ title, mark }: { title: string; mark: string }) {
+  const start = title.lastIndexOf(mark);
+  if (start === -1) return title;
+  return (
+    <>
+      {title.slice(0, start)}
+      <span className="underline-green">{mark}</span>
+    </>
+  );
+}
+
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
 
   const t = await getTranslations("Home");
   const tm = await getTranslations("Meta");
+  const tc = await getTranslations("Common");
+  const tn = await getTranslations("Nav");
+  const tf = await getTranslations("Footer");
+  const ts = await getTranslations("ServicesPage");
+  const tHow = await getTranslations("HowPage");
+  const tAbout = await getTranslations("AboutPage");
+  const tContact = await getTranslations("ContactPage");
   const languages = languagesList(locale);
+  const licensedBy = pick(locale, contact.licensedBy, contact.licensedByAr);
 
   const faqItems = homeFaq.map((item) => ({
     question: pick(locale, item.qEn, item.qAr),
     answer: pick(locale, item.aEn, item.aAr).replace("{languages}", languages),
   }));
 
+  const trust = [
+    t("trustFees"),
+    t("trustUpdates"),
+    t("pill"),
+    t("trustOffice"),
+    // Hidden until `licensedBy` is filled in src/config/site.ts
+    ...(licensedBy ? [t("trustLicensed", { name: licensedBy })] : []),
+  ];
+
+  const reasons = [
+    { title: t("why1Title"), text: t("why1Text") },
+    { title: t("why2Title"), text: t("why2Text") },
+    { title: t("why3Title"), text: t("why3Text", { languages }) },
+    { title: tAbout("how4Title"), text: tAbout("how4Text") },
+  ];
+
+  const goodToKnow = [
+    { title: tHow("good1Title"), text: tHow("good1Text") },
+    { title: tHow("good2Title"), text: tHow("good2Text") },
+    { title: tHow("good3Title"), text: tHow("good3Text") },
+    { title: tHow("good4Title"), text: tHow("good4Text") },
+  ];
+
+  const guides = guideSlugs.flatMap((slug) => {
+    const service = getService(slug);
+    const detail = serviceDetails[slug];
+    return service && detail ? [{ service, detail }] : [];
+  });
+
   return (
     <>
-      {/* 1. Hero */}
-      <section className="border-b-2 border-line bg-cream">
-        <div className="wrap py-10 md:py-16">
-          <div className="flex flex-col items-center text-center">
-            <p className="pill">
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-gold"
+      {/* 1. Hero: text on one side, enquiry form on the Dubai photo */}
+      <section className="bg-white" aria-labelledby="hero-title">
+        <div className="grid lg:grid-cols-2">
+          <div className="split-start flex flex-col justify-center py-12 lg:py-14">
+            <p className="eyebrow">{tagline(locale)}</p>
+            <h1 id="hero-title" className="h-hero mt-4">
+              <HeroTitle title={t("h1")} mark={t("h1Mark")} />
+            </h1>
+            <p className="mt-6 text-xl font-bold text-green-ink sm:text-2xl">{t("heroLine")}</p>
+            <p className="lead mt-5">{t("sub")}</p>
+            <div className="mt-8 flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <WhatsAppButton locale={locale} />
+              <a
+                href="#services"
+                className="inline-flex min-h-11 items-center justify-center gap-2 px-1 font-bold hover:text-green-ink"
               >
-                <Icon name="user" size={18} strokeWidth={2.4} />
-              </span>
-              {t("pill")}
-            </p>
-
-            <h1 className="h1 mt-5 max-w-[900px]">{t("h1")}</h1>
-            <p className="lead mt-4 max-w-[640px]">{t("sub")}</p>
+                {t("seeAll")}
+                <Icon name="arrowRight" size={18} className="rtl:rotate-180" />
+              </a>
+            </div>
+            <ul
+              aria-label={t("trustLabel")}
+              className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold"
+            >
+              {trust.map((item) => (
+                <li key={item} className="flex items-center gap-2">
+                  <Icon name="check" size={18} strokeWidth={3} className="shrink-0 text-green-ink" />
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
+          <SkylinePanel>
+            <EnquiryCard locale={locale} />
+          </SkylinePanel>
+        </div>
+      </section>
 
-          <div className="mt-8 md:mt-10">
-            <ChoiceButtons locale={locale} />
-          </div>
-
-          <div className="mt-4 md:mt-5">
+      {/* 2. Every service */}
+      <section id="services" className="section bg-surface" aria-labelledby="services-title">
+        <div className="wrap">
+          <SectionHeading
+            id="services-title"
+            eyebrow={t("servicesEyebrow")}
+            title={ts("h1")}
+            subtitle={ts("sub")}
+          />
+          <AllServices locale={locale} />
+          <div className="mt-12">
             <AskBox
               locale={locale}
               labels={{
@@ -83,128 +168,219 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         </div>
       </section>
 
-      {/* 2. Trust strip */}
-      <TrustStrip locale={locale} />
-
-      {/* 3. Popular services */}
-      <section className="section bg-white" aria-labelledby="popular-title">
-        <div className="wrap">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h2 id="popular-title" className="h2">
-                {t("popularTitle")}
-              </h2>
-              <p className="lead mt-3">{t("popularSub")}</p>
-            </div>
-            <Link
-              href={href(locale, "/services")}
-              className="link inline-flex min-h-[48px] items-center gap-2 text-[19px]"
-            >
-              {t("seeAll")}
-              <Icon name="arrowRight" className="rtl:rotate-180" />
-            </Link>
+      {/* 3. Why people choose us */}
+      <section className="bg-white" aria-labelledby="why-title">
+        <div className="grid lg:grid-cols-2">
+          <div className="split-start flex flex-col justify-center bg-navy py-14 text-white lg:py-24">
+            <p className="eyebrow eyebrow-dark">{t("whyEyebrow")}</p>
+            <h2 id="why-title" className="section-title mt-3">
+              {t("whyTitle")}
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-on-navy">{tf("line")}</p>
+            <p className="mt-4 leading-relaxed text-on-navy">
+              {tf("notGovernment", { brand: brandName(locale) })}
+            </p>
+            <WhatsAppButton
+              locale={locale}
+              variant="bright"
+              className="mt-8 w-full sm:w-auto sm:self-start"
+            />
           </div>
-
-          <ul className="mt-8 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
-            {getFeaturedServices().map((service) => (
-              <li key={service.slug}>
-                <ServiceCard service={service} locale={locale} />
+          <ul className="split-end grid content-center gap-4 py-14 sm:grid-cols-2 lg:py-24">
+            {reasons.map((reason) => (
+              <li key={reason.title} className="card flex items-start gap-3 p-5">
+                <span
+                  aria-hidden="true"
+                  className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-green-ink text-white"
+                >
+                  <Icon name="check" size={16} strokeWidth={3.5} />
+                </span>
+                <div>
+                  <h3 className="text-base leading-snug">{reason.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{reason.text}</p>
+                </div>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* 4. How it works */}
-      <section className="section border-y-2 border-line bg-cream" aria-labelledby="how-title">
+      {/* 4. Quick choices: each tile opens WhatsApp with a ready message */}
+      <section className="section bg-surface" aria-labelledby="choices-title">
         <div className="wrap">
-          <h2 id="how-title" className="h2">
-            {t("howTitle")}
-          </h2>
-          <p className="lead mt-3">{t("howSub")}</p>
-          <div className="mt-8">
+          <SectionHeading
+            id="choices-title"
+            eyebrow={t("choicesEyebrow")}
+            title={t("choicesLabel")}
+            subtitle={t("choicesSub")}
+          />
+          <ChoiceButtons locale={locale} />
+        </div>
+      </section>
+
+      {/* 5. How it works */}
+      <section className="section" aria-labelledby="how-title">
+        <div className="wrap">
+          <SectionHeading
+            id="how-title"
+            eyebrow={t("howEyebrow")}
+            title={t("howTitle")}
+            subtitle={t("howSub")}
+          />
+          <div className="mt-12">
             <Steps
               steps={[
-                { title: t("how1Title"), text: t("how1Text") },
-                { title: t("how2Title"), text: t("how2Text") },
-                { title: t("how3Title"), text: t("how3Text") },
+                { title: t("how1Title"), text: t("how1Text"), icon: "chat" },
+                { title: t("how2Title"), text: t("how2Text"), icon: "fileText" },
+                { title: t("how3Title"), text: t("how3Text"), icon: "send" },
               ]}
             />
           </div>
-          <p className="mt-6">
+          <p className="mt-8 text-center">
             <Link
               href={href(locale, "/how-it-works")}
-              className="link inline-flex min-h-[48px] items-center gap-2"
+              className="link inline-flex min-h-11 items-center gap-1.5"
             >
               {t("howMore")}
-              <Icon name="arrowRight" size={20} className="rtl:rotate-180" />
+              <Icon name="arrowRight" size={16} className="rtl:rotate-180" />
             </Link>
           </p>
         </div>
       </section>
 
-      {/* 5. Why people choose us */}
-      <section className="section bg-white" aria-labelledby="why-title">
+      {/* 6. Service guide */}
+      <section className="section bg-surface" aria-labelledby="guide-title">
         <div className="wrap">
-          <h2 id="why-title" className="h2">
-            {t("whyTitle")}
-          </h2>
-          <div className="mt-8">
-            <Steps
-              cream
-              steps={[
-                { title: t("why1Title"), text: t("why1Text") },
-                { title: t("why2Title"), text: t("why2Text") },
-                { title: t("why3Title"), text: t("why3Text", { languages }) },
-              ]}
-            />
+          <SectionHeading
+            id="guide-title"
+            eyebrow={t("popularEyebrow")}
+            title={t("popularTitle")}
+            subtitle={t("popularSub")}
+          />
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {guides.map(({ service, detail }) => {
+              const title = pick(locale, service.titleEn, service.titleAr);
+              return (
+                <article key={service.slug} className="card flex flex-col p-6 shadow-card sm:p-8">
+                  <span aria-hidden="true" className="icon-tile">
+                    <Icon name={service.icon} size={24} />
+                  </span>
+                  <h3 className="mt-5 text-xl">{title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted">
+                    {pick(locale, detail.aboutEn, detail.aboutAr)}
+                  </p>
+                  <CheckList
+                    items={pick(locale, detail.whoForEn, detail.whoForAr)}
+                    className="mt-4 mb-5"
+                  />
+                  <Link
+                    href={href(locale, `/services/${service.slug}`)}
+                    aria-label={tc("detailsFor", { title })}
+                    className="link mt-auto inline-flex min-h-11 items-center gap-1.5 self-start"
+                  >
+                    {tc("details")}
+                    <Icon name="arrowRight" size={16} className="rtl:rotate-180" />
+                  </Link>
+                </article>
+              );
+            })}
           </div>
+
+          <article className="card mt-5 p-6 shadow-card sm:p-8">
+            <div className="flex items-center gap-4">
+              <span
+                aria-hidden="true"
+                className="grid size-12 shrink-0 place-items-center rounded-lg bg-navy text-white"
+              >
+                <Icon name="receipt" size={24} />
+              </span>
+              <h3 className="text-2xl">{tHow("goodTitle")}</h3>
+            </div>
+            <dl className="mt-6 grid gap-4 md:grid-cols-2">
+              {goodToKnow.map((item) => (
+                <div key={item.title} className="rounded-lg bg-surface p-5">
+                  <dt className="font-bold text-green-ink">{item.title}</dt>
+                  <dd className="mt-2 leading-relaxed">{item.text}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
         </div>
       </section>
 
-      {/* 6. Google reviews: only when switched on in src/config/site.ts. Never invented. */}
+      {/* 7. Call to action */}
+      <CtaBand variant="navy" locale={locale} title={t("ctaTitle")} text={t("ctaText")} />
+
+      {/* 8. FAQ */}
+      <section id="faq" className="section bg-surface" aria-labelledby="faq-title">
+        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+          <div>
+            <p className="eyebrow">{t("faqEyebrow")}</p>
+            <h2 id="faq-title" className="section-title mt-3">
+              {t("faqTitle")}
+            </h2>
+            <p className="mt-4 text-lg text-muted">
+              {t("faqMore")}{" "}
+              <a
+                href={buildWhatsAppLink(tc("defaultWhatsApp"), locale)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link inline-block"
+              >
+                {tc("askOnWhatsApp")}
+              </a>
+            </p>
+          </div>
+          <Faq items={faqItems} openFirst />
+        </div>
+      </section>
+
+      {/* 9. Google reviews: only when switched on in src/config/site.ts. Never invented. */}
       {contact.showReviews ? (
-        <section className="section border-t-2 border-line bg-white" aria-labelledby="reviews-title">
+        <section className="pt-16 lg:pt-24" aria-labelledby="reviews-title">
           <div className="wrap">
-            <div className="card card-cream flex flex-col items-start gap-5 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+            <div className="card flex flex-col items-start gap-5 p-6 shadow-card md:flex-row md:items-center md:justify-between md:p-8">
               <div>
-                <h2 id="reviews-title" className="h2">
+                <h2 id="reviews-title" className="text-2xl">
                   {t("reviewsTitle")}
                 </h2>
-                <p className="lead mt-2">{t("reviewsText")}</p>
+                <p className="mt-1.5 text-muted">{t("reviewsText")}</p>
               </div>
               <a
                 href={contact.googleReviewsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-navy shrink-0"
+                className="btn btn-green shrink-0"
               >
                 {t("reviewsLink")}
-                <Icon name="arrowRight" className="rtl:rotate-180" />
+                <Icon name="arrowRight" size={18} className="rtl:rotate-180" />
               </a>
             </div>
           </div>
         </section>
       ) : null}
 
-      {/* 7. FAQ */}
-      <section
-        id="faq"
-        className="section border-y-2 border-line bg-cream"
-        aria-labelledby="faq-title"
-      >
-        <div className="wrap max-w-[900px]">
-          <h2 id="faq-title" className="h2">
-            {t("faqTitle")}
-          </h2>
-          <div className="mt-8">
-            <Faq items={faqItems} />
+      {/* 10. Contact */}
+      <section id="contact" className="section" aria-labelledby="contact-title">
+        <div className="wrap grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="eyebrow">{tn("contact")}</p>
+            <h2 id="contact-title" className="section-title mt-3 mb-8">
+              {tContact("detailsTitle")}
+            </h2>
+            <ContactDetails locale={locale} />
+          </div>
+          <div className="flex flex-col justify-center rounded-lg bg-navy p-8 text-white sm:p-10">
+            <h3 className="text-2xl sm:text-3xl">{tContact("formTitle")}</h3>
+            <p className="mt-4 text-lg leading-relaxed text-on-navy">{tContact("sub")}</p>
+            <WhatsAppButton
+              locale={locale}
+              variant="bright"
+              className="mt-7 w-full sm:w-auto sm:self-start"
+            />
           </div>
         </div>
       </section>
-
-      {/* 8. CTA band */}
-      <CtaBand locale={locale} title={t("ctaTitle")} text={t("ctaText")} />
 
       <JsonLd data={businessJsonLd(locale, tm("homeDescription"))} />
       <JsonLd data={faqJsonLd(faqItems)} />

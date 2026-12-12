@@ -7,14 +7,15 @@ import { categories, getRelatedServices, getService, services } from "@/data/ser
 import { routing } from "@/i18n/routing";
 import { formatPrice, pick } from "@/lib/format";
 import { absoluteUrl, faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
+import CheckList from "@/components/CheckList";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
-import Icon, { WhatsAppIcon } from "@/components/Icon";
+import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import ServiceCard, { ServiceBadges } from "@/components/ServiceCard";
 import Steps from "@/components/Steps";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 type Props = PageProps<"/[locale]/services/[slug]">;
 
@@ -49,6 +50,7 @@ export default async function ServicePage({ params }: Props) {
   const t = await getTranslations("ServicePage");
   const tc = await getTranslations("Common");
   const tn = await getTranslations("Nav");
+  const th = await getTranslations("Home");
 
   const title = pick(locale, service.titleEn, service.titleAr);
   const short = pick(locale, service.shortEn, service.shortAr);
@@ -76,148 +78,116 @@ export default async function ServicePage({ params }: Props) {
         locale={locale}
         title={title}
         sub={short}
+        eyebrow={category ? pick(locale, category.titleEn, category.titleAr) : undefined}
         crumbs={[
           { label: tn("services"), path: "/services" },
           { label: title, path },
         ]}
-      >
-        {category ? (
-          <p className="mt-5">
-            <span className="badge bg-white">
-              {pick(locale, category.titleEn, category.titleAr)}
-            </span>
-          </p>
-        ) : null}
-        <ServiceBadges service={service} className="mt-3" />
-        <p className="mt-7">
-          <a
-            href={buildWhatsAppLink(message, locale)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-wa w-full sm:w-auto sm:px-8"
+        panel={
+          <section
+            aria-labelledby="price-title"
+            className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl sm:p-8"
           >
-            <WhatsAppIcon />
-            {tc("askOnWhatsApp")}
-          </a>
-        </p>
+            <h2 id="price-title" className="text-2xl">
+              {t("priceTitle")}
+            </h2>
+            <p className="mt-4 leading-relaxed font-semibold">
+              {service.priceFrom !== null
+                ? t("priceFrom", { price: formatPrice(service.priceFrom) })
+                : t("priceAsk")}
+            </p>
+            <p className="mt-3 leading-relaxed text-muted">
+              {service.durationDays !== null
+                ? t("timeAbout", { days: service.durationDays })
+                : t("timeAsk")}
+            </p>
+            <WhatsAppButton locale={locale} message={message} className="mt-6 w-full">
+              {tc("askOnWhatsApp")}
+            </WhatsAppButton>
+            <p className="mt-4 text-sm leading-relaxed text-muted">{t("feesNote")}</p>
+          </section>
+        }
+      >
+        <ServiceBadges service={service} className="mt-5" />
       </PageHero>
 
-      <div className="section bg-white">
-        <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-14">
-          <div className="space-y-12">
-            {/* What it is */}
-            <section aria-labelledby="what-title">
-              <h2 id="what-title" className="h2">
-                {t("whatTitle")}
+      <div className="section bg-surface">
+        <div className="wrap grid gap-5 md:grid-cols-2">
+          {/* What it is */}
+          <section
+            aria-labelledby="what-title"
+            className={`card p-6 shadow-card sm:p-8 ${whoFor.length > 0 ? "" : "md:col-span-2"}`}
+          >
+            <span aria-hidden="true" className="icon-tile">
+              <Icon name={service.icon} size={24} />
+            </span>
+            <h2 id="what-title" className="mt-5 text-2xl">
+              {t("whatTitle")}
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted">{about}</p>
+          </section>
+
+          {/* Who it is for */}
+          {whoFor.length > 0 ? (
+            <section aria-labelledby="who-title" className="card p-6 shadow-card sm:p-8">
+              <span aria-hidden="true" className="icon-tile">
+                <Icon name="user" size={24} />
+              </span>
+              <h2 id="who-title" className="mt-5 text-2xl">
+                {t("whoTitle")}
               </h2>
-              <p className="mt-4 max-w-[70ch]">{about}</p>
+              <CheckList items={whoFor} className="mt-3" />
             </section>
+          ) : null}
 
-            {/* Who it is for */}
-            {whoFor.length > 0 ? (
-              <section aria-labelledby="who-title">
-                <h2 id="who-title" className="h2">
-                  {t("whoTitle")}
-                </h2>
-                <ul className="mt-5 space-y-3">
-                  {whoFor.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cream text-navy"
-                      >
-                        <Icon name="arrowRight" size={16} strokeWidth={2.6} className="rtl:rotate-180" />
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
+          {/* Documents needed */}
+          <section aria-labelledby="docs-title" className="card p-6 shadow-card sm:p-8">
+            <span aria-hidden="true" className="icon-tile">
+              <Icon name="fileText" size={24} />
+            </span>
+            <h2 id="docs-title" className="mt-5 text-2xl">
+              {t("docsTitle")}
+            </h2>
+            <CheckList items={documents} className="mt-3" />
+            <p className="mt-5 rounded-lg bg-surface p-4 text-sm leading-relaxed">{t("docsNote")}</p>
+          </section>
 
-            {/* Documents needed */}
-            <section aria-labelledby="docs-title">
-              <h2 id="docs-title" className="h2">
-                {t("docsTitle")}
-              </h2>
-              <ul className="card card-cream mt-5 space-y-3 p-5 md:p-6">
-                {documents.map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy text-gold"
-                    >
-                      <Icon name="check" size={18} strokeWidth={3} />
-                    </span>
-                    <span className="font-semibold text-ink">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-3 text-[16px] text-muted">{t("docsNote")}</p>
-            </section>
-
-            {/* Steps */}
-            <section aria-labelledby="steps-title">
-              <h2 id="steps-title" className="h2">
-                {t("stepsTitle")}
-              </h2>
-              <div className="mt-5">
-                <Steps layout="list" steps={steps.map((step) => ({ title: step }))} />
-              </div>
-            </section>
-
-            {/* FAQ */}
-            {faqItems.length > 0 ? (
-              <section aria-labelledby="service-faq-title">
-                <h2 id="service-faq-title" className="h2">
-                  {t("faqTitle")}
-                </h2>
-                <div className="mt-5">
-                  <Faq items={faqItems} />
-                </div>
-              </section>
-            ) : null}
-          </div>
-
-          {/* Price and time */}
-          <aside aria-labelledby="price-title" className="lg:sticky lg:top-[104px] lg:self-start">
-            <div className="card card-cream p-6">
-              <h2 id="price-title" className="text-[24px]">
-                {t("priceTitle")}
-              </h2>
-              <p className="mt-4 font-bold text-ink">
-                {service.priceFrom !== null
-                  ? t("priceFrom", { price: formatPrice(service.priceFrom) })
-                  : t("priceAsk")}
-              </p>
-              <p className="mt-3">
-                {service.durationDays !== null
-                  ? t("timeAbout", { days: service.durationDays })
-                  : t("timeAsk")}
-              </p>
-              <p className="mt-3 text-[16px] text-muted">{t("feesNote")}</p>
-              <a
-                href={buildWhatsAppLink(message, locale)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-wa mt-6 w-full"
-              >
-                <WhatsAppIcon />
-                {tc("askOnWhatsApp")}
-              </a>
-            </div>
-          </aside>
+          {/* Steps */}
+          <section aria-labelledby="steps-title" className="card p-6 shadow-card sm:p-8">
+            <span aria-hidden="true" className="icon-tile">
+              <Icon name="check" size={24} />
+            </span>
+            <h2 id="steps-title" className="mt-5 mb-4 text-2xl">
+              {t("stepsTitle")}
+            </h2>
+            <Steps layout="list" steps={steps.map((step) => ({ title: step }))} />
+          </section>
         </div>
       </div>
 
+      {/* FAQ */}
+      {faqItems.length > 0 ? (
+        <section className="section" aria-labelledby="service-faq-title">
+          <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+            <div>
+              <p className="eyebrow">{th("faqEyebrow")}</p>
+              <h2 id="service-faq-title" className="section-title mt-3">
+                {t("faqTitle")}
+              </h2>
+            </div>
+            <Faq items={faqItems} openFirst />
+          </div>
+        </section>
+      ) : null}
+
       {/* Related services */}
       {related.length > 0 ? (
-        <section className="section border-y-2 border-line bg-cream" aria-labelledby="related-title">
+        <section className="section bg-surface" aria-labelledby="related-title">
           <div className="wrap">
-            <h2 id="related-title" className="h2">
+            <h2 id="related-title" className="section-title">
               {t("relatedTitle")}
             </h2>
-            <ul className="mt-8 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+            <ul className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {related.map((item) => (
                 <li key={item.slug}>
                   <ServiceCard service={item} locale={locale} />
@@ -228,7 +198,13 @@ export default async function ServicePage({ params }: Props) {
         </section>
       ) : null}
 
-      <CtaBand locale={locale} title={t("ctaTitle")} text={t("ctaText")} message={message} />
+      <CtaBand
+        joined={related.length > 0}
+        locale={locale}
+        title={t("ctaTitle")}
+        text={t("ctaText")}
+        message={message}
+      />
 
       <JsonLd
         data={serviceJsonLd({

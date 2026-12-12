@@ -33,8 +33,8 @@ export default async function LegalPage({ locale, title, path, doc }: Props) {
         crumbs={[{ label: title, path }]}
       />
 
-      <section className="section bg-white">
-        <div className="wrap prose-simple max-w-[820px]">
+      <section className="section">
+        <div className="wrap prose-simple max-w-3xl">
           <p className="lead">{fill(doc.intro)}</p>
           {doc.sections.map((section) => (
             <section key={section.title} className="prose-simple">
@@ -45,7 +45,7 @@ export default async function LegalPage({ locale, title, path, doc }: Props) {
             </section>
           ))}
           <p className="!mt-10">
-            <Link href={href(locale, "/contact")} className="link inline-flex min-h-[48px] items-center">
+            <Link href={href(locale, "/contact")} className="link inline-flex min-h-11 items-center">
               {t("questions")}
             </Link>
           </p>

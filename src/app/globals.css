@@ -1,30 +1,30 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
- * Design tokens
+ * Design tokens: white, navy and green, the same theme as smartguru.site.
+ * Use these names everywhere (bg-navy, text-green-ink, border-line ...).
+ * Every text/background pair used is 4.5:1 or better.
  * ------------------------------------------------------------------------ */
 @theme {
-  --color-navy: #0e2a47;
-  --color-navy-dark: #0a1e33;
-  --color-gold: #f2c14e;
-  --color-wa: #128c7e;
-  --color-wa-dark: #0d6f64;
-  --color-cream: #f6f3ee;
-  --color-line: #e7e2d8;
-  --color-ink: #111827;
-  --color-body: #374151;
-  --color-muted: #4b5563;
+  --color-navy: #0f1730; /* headings, body text, dark panels */
+  --color-green: #1faa4f; /* buttons with navy text, underlines and icons on navy */
+  --color-green-bright: #3ccb6c; /* small green text on navy */
+  --color-green-ink: #117a36; /* buttons with white text, small green text on white */
+  --color-green-hover: #0c5f29;
+  --color-green-soft: #e2f5e9; /* tint behind icons */
+  --color-surface: #f0f3f8; /* grey-blue section background */
+  --color-muted: #47526a; /* secondary text */
+  --color-line: #d5dde9; /* borders */
+  --color-on-navy: #cdd5e6; /* secondary text on navy */
 
   --font-sans:
-    var(--font-manrope), var(--font-plex-arabic), ui-sans-serif, system-ui, "Segoe UI", Tahoma,
-    sans-serif;
+    var(--font-montserrat), ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+  /* Montserrat without its Arial-based fallback first, so Arabic letters reach IBM Plex. */
+  --font-arabic:
+    var(--font-latin, "Montserrat"), var(--font-plex-arabic), ui-sans-serif, system-ui,
+    "Segoe UI", Tahoma, sans-serif;
 
-  --radius-card: 18px;
-  --radius-btn: 14px;
-  --radius-tile: 12px;
-
-  --shadow-card: 0 2px 0 #e7e2d8;
-  --shadow-card-hover: 0 6px 0 #e7e2d8;
+  --shadow-card: 0 1px 2px rgb(15 23 48 / 0.05), 0 10px 28px rgb(15 23 48 / 0.07);
 }
 
 /* ---------------------------------------------------------------------------
@@ -33,70 +33,65 @@
 @layer base {
   html {
     color-scheme: light;
-    scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    /* Keep section headings clear of the sticky header. */
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
 
-  body {
-    background: #ffffff;
-    color: var(--color-body);
-    font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: clip;
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
-  @media (min-width: 768px) {
-    body {
-      font-size: 18px;
-    }
+  body {
+    background: #ffffff;
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    color: var(--color-navy);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.015em;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
-  /* Arabic letters need more room between lines and no tight tracking */
-  html[lang="ar"] h1,
-  html[lang="ar"] h2,
-  html[lang="ar"] h3,
-  html[lang="ar"] h4 {
-    letter-spacing: 0;
-    line-height: 1.45;
+  html[lang="ar"] body {
+    line-height: 1.75;
   }
 
-  html[lang="ar"] body {
-    line-height: 1.8;
+  html[lang="ar"] body,
+  [lang="ar"] {
+    font-family: var(--font-arabic);
+  }
+
+  [lang="en"] {
+    font-family: var(--font-sans);
   }
 
   p {
     text-wrap: pretty;
   }
 
-  /* Visible focus ring for keyboard users */
-  :focus-visible {
-    outline: 3px solid var(--color-navy);
-    outline-offset: 3px;
-    border-radius: 6px;
+  button,
+  summary {
+    cursor: pointer;
   }
 
-  .on-navy :focus-visible {
-    outline-color: var(--color-gold);
+  /* Visible focus ring for keyboard users */
+  :focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: 3px;
   }
 
   summary {
     list-style: none;
-    cursor: pointer;
   }
 
   summary::-webkit-details-marker {
@@ -104,15 +99,12 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-
     *,
     *::before,
     *::after {
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
     }
   }
 }
@@ -121,244 +113,294 @@
  * Components
  * ------------------------------------------------------------------------ */
 @layer components {
-  /* Page width: max 1200px of content */
+  /* Page width: 72rem including the side padding */
   .wrap {
     width: 100%;
-    max-width: 1240px;
+    max-width: 72rem;
     margin-inline: auto;
-    padding-inline: 20px;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
   }
 
   .section {
-    padding-block: 56px;
+    padding-block: 4rem;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .section {
-      padding-block: 76px;
+      padding-block: 6rem;
+    }
+  }
+
+  /* Two halves that touch the screen edges, with their text lined up with .wrap */
+  .split-start,
+  .split-end {
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .split-start,
+    .split-end {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .split-start {
+      padding-inline: max(2rem, calc(100% - 34rem)) 1.5rem;
+    }
+
+    .split-end {
+      padding-inline: 3.5rem max(2rem, calc(100% - 34rem));
+    }
+  }
+
+  .h-hero {
+    font-size: clamp(2.125rem, 1.45rem + 3.2vw, 3rem);
+    line-height: 1.1;
+  }
+
+  @media (min-width: 1024px) {
+    .h-hero {
+      font-size: 3.25rem;
     }
   }
 
   .h1 {
-    font-size: 32px;
-    line-height: 1.15;
+    font-size: 2.125rem;
+    line-height: 1.12;
   }
 
-  .h2 {
-    font-size: 28px;
-  }
-
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .h1 {
-      font-size: 56px;
-      line-height: 1.08;
-    }
-
-    .h2 {
-      font-size: 38px;
+      font-size: 3rem;
     }
   }
 
-  html[lang="ar"] .h1 {
-    line-height: 1.4;
+  .section-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
   }
 
-  .card-title {
-    font-size: 20px;
-    line-height: 1.3;
+  @media (min-width: 640px) {
+    .section-title {
+      font-size: 2.25rem;
+    }
+  }
+
+  /* Green marker under the key words of the main heading */
+  .underline-green {
+    text-decoration: underline;
+    text-decoration-color: var(--color-green);
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.16em;
+  }
+
+  html[lang="ar"] .underline-green {
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.4em;
   }
 
   .lead {
-    font-size: 18px;
-    color: var(--color-body);
+    color: var(--color-muted);
+    font-size: 1.125rem;
+    line-height: 1.625;
   }
 
-  @media (min-width: 768px) {
-    .lead {
-      font-size: 20px;
-    }
+  /* Small capital line above a heading */
+  .eyebrow {
+    color: var(--color-green-ink);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.45;
+    text-transform: uppercase;
   }
 
-  /* Cards: 2px border, flat bottom shadow, gentle lift on hover */
+  .eyebrow-dark {
+    color: var(--color-green-bright);
+  }
+
   .card {
     background: #ffffff;
-    border: 2px solid var(--color-line);
-    border-radius: var(--radius-card);
-    box-shadow: var(--shadow-card);
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
   }
 
-  .card-cream {
-    background: var(--color-cream);
+  .icon-tile {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 0.5rem;
+    background: var(--color-green-soft);
+    color: var(--color-green-ink);
   }
 
-  .card-hover {
-    transition:
-      transform 160ms ease,
-      box-shadow 160ms ease,
-      border-color 160ms ease;
-  }
-
-  .card-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-card-hover);
-    border-color: #d6cfc0;
-  }
-
-  /* Buttons: at least 48px tall, large bold label */
+  /* Buttons */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    min-height: 52px;
-    padding: 12px 22px;
-    border-radius: var(--radius-btn);
-    font-size: 19px;
-    font-weight: 800;
-    line-height: 1.25;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.875rem 1.5rem;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.3;
     text-align: center;
-    text-decoration: none;
-    cursor: pointer;
     transition:
-      background-color 160ms ease,
-      transform 160ms ease;
+      background-color 150ms ease,
+      color 150ms ease;
   }
 
-  .btn:active {
-    transform: translateY(1px);
+  @media (min-width: 640px) {
+    .btn {
+      font-size: 1.125rem;
+    }
   }
 
-  /* All chat buttons use WhatsApp green. The label is large bold text. */
-  .btn-wa {
-    background: var(--color-wa);
+  .btn-sm {
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+
+  /* White text on dark green: for white and grey backgrounds */
+  .btn-green {
+    background: var(--color-green-ink);
     color: #ffffff;
   }
 
-  .btn-wa:hover {
-    background: var(--color-wa-dark);
+  .btn-green:hover {
+    background: var(--color-green-hover);
   }
 
-  .btn-navy {
-    background: var(--color-navy);
-    color: #ffffff;
+  /* Navy text on bright green: for navy backgrounds */
+  .btn-bright {
+    background: var(--color-green);
+    color: var(--color-navy);
   }
 
-  .btn-navy:hover {
-    background: var(--color-navy-dark);
+  .btn-bright:hover {
+    background: var(--color-green-bright);
   }
 
   .btn-outline {
+    border: 1px solid var(--color-line);
     background: #ffffff;
     color: var(--color-navy);
-    border: 2px solid var(--color-navy);
   }
 
   .btn-outline:hover {
-    background: var(--color-cream);
-  }
-
-  .pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 16px 6px 6px;
-    border-radius: 9999px;
-    border: 2px solid var(--color-line);
-    background: #ffffff;
-    color: var(--color-navy);
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  [dir="rtl"] .pill {
-    padding: 6px 6px 6px 16px;
+    color: var(--color-green-ink);
   }
 
   .badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 4px 12px;
-    border-radius: 9999px;
-    border: 2px solid var(--color-line);
-    background: var(--color-cream);
-    color: var(--color-navy);
-    font-size: 15px;
+    gap: 0.375rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    background: var(--color-navy);
+    color: #ffffff;
+    font-size: 0.875rem;
     font-weight: 700;
-    line-height: 1.4;
     white-space: nowrap;
   }
 
   .link {
-    color: var(--color-navy);
+    color: var(--color-green-ink);
     font-weight: 700;
     text-decoration: underline;
-    text-decoration-thickness: 2px;
     text-underline-offset: 4px;
   }
 
   .link:hover {
-    color: var(--color-navy-dark);
-    text-decoration-color: var(--color-gold);
+    color: var(--color-green-hover);
+  }
+
+  .nav-link {
+    color: var(--color-navy);
+    font-weight: 600;
+    text-underline-offset: 8px;
+  }
+
+  .nav-link:hover,
+  .nav-link[aria-current="page"],
+  .nav-link.is-active {
+    color: var(--color-green-ink);
+    text-decoration: underline;
   }
 
   /* Form fields */
   .field {
+    display: block;
     width: 100%;
-    min-height: 52px;
-    padding: 12px 16px;
-    border: 2px solid #6b7785;
-    border-radius: var(--radius-tile);
+    min-height: 3.125rem;
+    padding: 0.6875rem 0.875rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.375rem;
     background: #ffffff;
-    color: var(--color-ink);
-    font: inherit;
+    color: var(--color-navy);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  select.field {
+    appearance: none;
+    padding-inline-end: 2.75rem;
+    background: #ffffff
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2347526a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 14px center;
+  }
+
+  [dir="rtl"] select.field {
+    background-position: left 14px center;
   }
 
   .field::placeholder {
     color: var(--color-muted);
+    font-weight: 400;
     opacity: 1;
   }
 
-  .field:focus-visible {
-    outline: 3px solid var(--color-navy);
-    outline-offset: 2px;
-    border-color: var(--color-navy);
+  .field:focus {
+    border-color: var(--color-green-ink);
+    outline: 2px solid rgb(31 170 79 / 0.4);
+    outline-offset: 0;
   }
 
   .label {
     display: block;
-    margin-bottom: 6px;
-    color: var(--color-navy);
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
     font-weight: 700;
   }
 
   /* "Skip to main content" link, shown when focused */
   .skip-link {
     position: absolute;
-    inset-inline-start: 12px;
+    inset-inline-start: 0.5rem;
     top: -100px;
     z-index: 100;
-    padding: 12px 18px;
-    border-radius: var(--radius-tile);
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
     background: var(--color-navy);
     color: #ffffff;
-    font-weight: 800;
+    font-weight: 600;
   }
 
   .skip-link:focus {
-    top: 12px;
-  }
-
-  /* Room at the bottom on mobile so the chat bar never hides content */
-  .has-chat-bar {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
-  }
-
-  @media (min-width: 768px) {
-    .has-chat-bar {
-      padding-bottom: 0;
-    }
+    top: 0.5rem;
   }
 
   /* Full-screen mobile menu (a native <dialog>) */
@@ -371,26 +413,41 @@
     padding: 0;
     border: 0;
     background: #ffffff;
-    color: var(--color-body);
+    color: var(--color-navy);
   }
 
   .menu-dialog::backdrop {
     background: #ffffff;
   }
 
-  /* Long text pages (privacy, terms, service details) */
+  /* Long text pages (privacy, terms) */
   .prose-simple > * + * {
-    margin-top: 14px;
+    margin-top: 0.75rem;
   }
 
   .prose-simple h2 {
-    margin-top: 40px;
-    font-size: 24px;
+    margin-top: 2.5rem;
+    font-size: 1.5rem;
+    line-height: 1.33;
   }
 
-  @media (min-width: 768px) {
-    .prose-simple h2 {
-      font-size: 28px;
-    }
+  .prose-simple p {
+    color: var(--color-muted);
+    font-size: 1.125rem;
+    line-height: 1.625;
   }
+}
+
+/* Arabic letters join up, so they need no letter spacing and more line height.
+   Not in a layer, so this wins over the sizes above. */
+html[lang="ar"] :is(h1, h2, h3, h4, p, span, a, button, dt, th) {
+  letter-spacing: 0;
+}
+
+html[lang="ar"] :is(h1, h2, h3, h4) {
+  line-height: 1.45;
+}
+
+html[lang="ar"] .h-hero {
+  line-height: 1.6;
 }

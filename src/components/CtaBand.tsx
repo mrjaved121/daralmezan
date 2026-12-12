@@ -1,7 +1,5 @@
-import { getTranslations } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
-import { WhatsAppIcon } from "@/components/Icon";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 type Props = {
   locale: Locale;
@@ -9,29 +7,51 @@ type Props = {
   text: string;
   /** Ready WhatsApp message. Uses the general greeting when not set. */
   message?: string;
+  /** "bar": white bar on grey (inner pages). "navy": full-width navy band (home). */
+  variant?: "bar" | "navy";
+  /** The section above is grey too, so no space is needed on top. */
+  joined?: boolean;
 };
 
-/** Navy band with a short line and a green WhatsApp button. */
-export default async function CtaBand({ locale, title, text, message }: Props) {
-  const t = await getTranslations("Common");
+/** Call to action with a WhatsApp button. */
+export default function CtaBand({
+  locale,
+  title,
+  text,
+  message,
+  variant = "bar",
+  joined = false,
+}: Props) {
+  if (variant === "navy") {
+    return (
+      <section className="bg-navy text-white">
+        <div className="wrap section flex flex-col items-center text-center">
+          <h2 className="section-title max-w-3xl">{title}</h2>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-on-navy">{text}</p>
+          <WhatsAppButton
+            locale={locale}
+            message={message}
+            variant="bright"
+            className="mt-8 w-full sm:w-auto"
+          />
+        </div>
+      </section>
+    );
+  }
 
   return (
-    <section className="section bg-white">
+    <section className={`bg-surface pb-16 lg:pb-24 ${joined ? "" : "pt-16 lg:pt-24"}`}>
       <div className="wrap">
-        <div className="on-navy flex flex-col items-start gap-6 rounded-[18px] bg-navy px-6 py-10 md:flex-row md:items-center md:justify-between md:gap-10 md:px-12 md:py-14">
-          <div className="max-w-[640px]">
-            <h2 className="h2 text-white">{title}</h2>
-            <p className="mt-3 text-[19px] text-[#F6F3EE] md:text-[20px]">{text}</p>
+        <div className="flex flex-col items-center gap-5 rounded-lg bg-white p-6 text-center shadow-card md:flex-row md:justify-between md:p-8 md:text-start">
+          <div>
+            <h2 className="text-2xl">{title}</h2>
+            <p className="mt-1.5 text-muted">{text}</p>
           </div>
-          <a
-            href={buildWhatsAppLink(message ?? t("defaultWhatsApp"), locale)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-wa min-h-[60px] w-full shrink-0 px-8 text-[20px] md:w-auto"
-          >
-            <WhatsAppIcon size={26} />
-            {t("chatOnWhatsApp")}
-          </a>
+          <WhatsAppButton
+            locale={locale}
+            message={message}
+            className="w-full shrink-0 md:w-auto"
+          />
         </div>
       </div>
     </section>

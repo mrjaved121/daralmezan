@@ -68,7 +68,6 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
   const t = await getTranslations({ locale, namespace: "Home" });
   const name = brandName(locale);
   const line = tagline(locale);
-  const letter = Array.from(name)[0] ?? "";
 
   return new ImageResponse(
     (
@@ -82,8 +81,8 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
           justifyContent: "space-between",
           alignItems: rtl ? "flex-end" : "flex-start",
           padding: "64px 72px",
-          background: "#F6F3EE",
-          borderBottom: "18px solid #0E2A47",
+          background: "#0f1730",
+          color: "#FFFFFF",
           fontFamily: "Manrope, Plex Arabic",
         }}
       >
@@ -99,17 +98,20 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
             style={{
               width: 96,
               height: 96,
-              borderRadius: 24,
-              background: "#0E2A47",
-              color: "#F2C14E",
+              borderRadius: 19,
+              background: "#1faa4f",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 56,
-              fontWeight: 800,
             }}
           >
-            {letter}
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0f1730" strokeWidth="2">
+              <path
+                d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </div>
           <div
             style={{
@@ -118,8 +120,8 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
               alignItems: rtl ? "flex-end" : "flex-start",
             }}
           >
-            <div style={{ fontSize: 48, fontWeight: 800, color: "#0E2A47" }}>{name}</div>
-            <div style={{ display: "flex", fontSize: 28, fontWeight: 600, color: "#4B5563" }}>
+            <div style={{ fontSize: 48, fontWeight: 800 }}>{name}</div>
+            <div style={{ display: "flex", fontSize: 28, fontWeight: 600, color: "#cdd5e6" }}>
               <Words text={line} rtl={rtl} gap={8} />
             </div>
           </div>
@@ -131,14 +133,13 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
             fontSize: 76,
             fontWeight: 800,
             lineHeight: rtl ? 1.4 : 1.12,
-            color: "#0E2A47",
             maxWidth: 980,
           }}
         >
           <Words text={t("h1")} rtl={rtl} gap={22} />
         </div>
 
-        <div style={{ display: "flex", width: 140, height: 10, borderRadius: 5, background: "#F2C14E" }} />
+        <div style={{ display: "flex", width: 300, height: 12, borderRadius: 6, background: "#1faa4f" }} />
       </div>
     ),
     {

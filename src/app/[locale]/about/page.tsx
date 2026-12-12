@@ -8,7 +8,7 @@ import { routing } from "@/i18n/routing";
 import { brandName, href, languagesList, pick } from "@/lib/format";
 import { pageMetadata } from "@/lib/seo";
 import CtaBand from "@/components/CtaBand";
-import Icon from "@/components/Icon";
+import Icon, { type IconKey } from "@/components/Icon";
 import PageHero from "@/components/PageHero";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
@@ -35,11 +35,11 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
   const licensedBy = pick(locale, contact.licensedBy, contact.licensedByAr);
 
   // No invented numbers, years or client counts on this page.
-  const howWeWork = [
-    { title: t("how1Title"), text: t("how1Text") },
-    { title: t("how2Title"), text: t("how2Text") },
-    { title: t("how3Title"), text: t("how3Text") },
-    { title: t("how4Title"), text: t("how4Text") },
+  const howWeWork: { title: string; text: string; icon: IconKey }[] = [
+    { title: t("how1Title"), text: t("how1Text"), icon: "receipt" },
+    { title: t("how2Title"), text: t("how2Text"), icon: "user" },
+    { title: t("how3Title"), text: t("how3Text"), icon: "chat" },
+    { title: t("how4Title"), text: t("how4Text"), icon: "shield" },
   ];
 
   return (
@@ -51,17 +51,17 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         crumbs={[{ label: tn("about"), path: "/about" }]}
       />
 
-      <section className="section bg-white" aria-labelledby="who-title">
-        <div className="wrap max-w-[900px]">
-          <h2 id="who-title" className="h2">
+      <section className="section" aria-labelledby="who-title">
+        <div className="wrap max-w-3xl">
+          <h2 id="who-title" className="section-title">
             {t("whoTitle")}
           </h2>
-          <p className="mt-4">{t("who1")}</p>
-          <p className="mt-4">{t("who2")}</p>
+          <p className="lead mt-4">{t("who1")}</p>
+          <p className="lead mt-4">{t("who2")}</p>
 
           {licensedBy || contact.licenceNumber ? (
-            <div className="card card-cream mt-8 p-6">
-              <h3 className="card-title">{t("licenceTitle")}</h3>
+            <div className="mt-8 rounded-lg bg-surface p-6">
+              <h3 className="text-xl">{t("licenceTitle")}</h3>
               {licensedBy ? <p className="mt-2">{t("licensedBy", { name: licensedBy })}</p> : null}
               {contact.licenceNumber ? (
                 <p className="mt-1">{t("licenceNo", { number: contact.licenceNumber })}</p>
@@ -71,46 +71,53 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </div>
       </section>
 
-      <section className="section border-y-2 border-line bg-cream" aria-labelledby="work-title">
+      <section className="section bg-surface" aria-labelledby="work-title">
         <div className="wrap">
-          <h2 id="work-title" className="h2">
+          <h2 id="work-title" className="section-title text-center">
             {t("howTitle")}
           </h2>
-          <ul className="mt-8 grid gap-4 md:grid-cols-2 md:gap-5">
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {howWeWork.map((item) => (
-              <li key={item.title} className="card flex items-start gap-4 p-6">
-                <span
-                  aria-hidden="true"
-                  className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-navy text-gold"
-                >
-                  <Icon name="check" size={20} strokeWidth={3} />
+              <li key={item.title} className="card p-6 shadow-card">
+                <span aria-hidden="true" className="icon-tile">
+                  <Icon name={item.icon} size={24} />
                 </span>
-                <div>
-                  <h3 className="card-title">{item.title}</h3>
-                  <p className="mt-2">{item.text}</p>
-                </div>
+                <h3 className="mt-5 text-xl leading-snug">{item.title}</h3>
+                <p className="mt-3 leading-relaxed text-muted">{item.text}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="section bg-white">
-        <div className="wrap grid gap-5 md:grid-cols-2">
-          <div className="card card-cream p-6 md:p-8">
-            <h2 className="text-[24px] md:text-[28px]">{t("langTitle")}</h2>
-            <p className="mt-3">{t("langText", { languages: languagesList(locale) })}</p>
+      <section className="section">
+        <div className="wrap grid gap-6 md:grid-cols-2">
+          <div className="card p-6 sm:p-8">
+            <span
+              aria-hidden="true"
+              className="icon-tile mb-5"
+            >
+              <Icon name="languages" size={24} />
+            </span>
+            <h2 className="text-2xl">{t("langTitle")}</h2>
+            <p className="mt-3 leading-relaxed text-muted">{t("langText", { languages: languagesList(locale) })}</p>
           </div>
-          <div className="card card-cream p-6 md:p-8">
-            <h2 className="text-[24px] md:text-[28px]">{t("visitTitle")}</h2>
-            <p className="mt-3">{t("visitText")}</p>
+          <div className="card p-6 sm:p-8">
+            <span
+              aria-hidden="true"
+              className="icon-tile mb-5"
+            >
+              <Icon name="mapPin" size={24} />
+            </span>
+            <h2 className="text-2xl">{t("visitTitle")}</h2>
+            <p className="mt-3 leading-relaxed text-muted">{t("visitText")}</p>
             <p className="mt-3">
               <Link
                 href={href(locale, "/contact")}
-                className="link inline-flex min-h-[48px] items-center gap-2"
+                className="link inline-flex min-h-11 items-center gap-1.5"
               >
                 {t("contactLink")}
-                <Icon name="arrowRight" size={20} className="rtl:rotate-180" />
+                <Icon name="arrowRight" size={16} className="rtl:rotate-180" />
               </Link>
             </p>
           </div>
