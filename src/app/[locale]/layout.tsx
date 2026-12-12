@@ -5,7 +5,8 @@ import { IBM_Plex_Sans_Arabic, Montserrat } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { contact } from "@/config/site";
+import { GoogleTagManager } from "@next/third-parties/google";
+import { contact, site } from "@/config/site";
 import { isRtl, routing } from "@/i18n/routing";
 import { brandName } from "@/lib/format";
 import { siteJsonLd } from "@/lib/seo";
@@ -112,6 +113,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       className={`${montserrat.variable} ${plexArabic.variable}`}
       style={{ "--font-latin": latinFontName } as CSSProperties}
     >
+      {/* Google Tag Manager (loads Google Analytics) */}
+      {site.gtmId ? <GoogleTagManager gtmId={site.gtmId} /> : null}
       <body>
         <a href="#main" className="skip-link">
           {t("skipToContent")}

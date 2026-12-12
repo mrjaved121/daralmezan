@@ -73,6 +73,10 @@ export const site = {
   // The date you last checked that the service information is correct (year-month-day).
   // It is shown on service pages and sent to search engines. Change it when you update the text.
   lastUpdated: "2026-12-13",
+
+  // Google Tag Manager container. Google Analytics (G-D9J43EFKD8) is loaded
+  // through this container, so do not add GA code anywhere else.
+  gtmId: "GTM-KRBMGKNB",
 };
 
 export type Site = typeof site;
