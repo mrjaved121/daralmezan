@@ -1,0 +1,892 @@
+/**
+ * Longer text for each service page: what it is, who it is for, the steps
+ * and a few questions.
+ *
+ * The key (for example "business-setup") must match the `slug` in
+ * `src/data/services.ts`. A service without an entry here still works:
+ * its page uses the short line and the general steps at the bottom.
+ */
+
+export type ServiceFaq = { qEn: string; aEn: string; qAr: string; aAr: string };
+
+export type ServiceDetail = {
+  aboutEn: string;
+  aboutAr: string;
+  whoForEn: string[];
+  whoForAr: string[];
+  stepsEn: string[];
+  stepsAr: string[];
+  faqs: ServiceFaq[];
+};
+
+export const serviceDetails: Record<string, ServiceDetail> = {
+  "business-setup": {
+    aboutEn:
+      "To do business in Dubai you need a trade licence. You can open a company on the mainland or in a free zone. Each choice has its own rules and costs. We help you pick the right one, reserve the name, prepare the papers and get the licence.",
+    aboutAr:
+      "لممارسة العمل التجاري في دبي تحتاج إلى رخصة تجارية. يمكنك تأسيس شركتك في البر الرئيسي أو في إحدى المناطق الحرة، ولكل خيار شروطه وتكاليفه. نساعدك على اختيار الأنسب، ونحجز الاسم التجاري، ونجهّز الأوراق، ونستخرج الرخصة.",
+    whoForEn: [
+      "People starting their first business in Dubai",
+      "Owners abroad who want a company in the UAE",
+      "Freelancers who need a licence to work and send invoices",
+    ],
+    whoForAr: [
+      "من يبدأ مشروعه الأول في دبي",
+      "أصحاب الأعمال في الخارج الراغبون في شركة داخل الإمارات",
+      "المستقلون الذين يحتاجون رخصة للعمل وإصدار الفواتير",
+    ],
+    stepsEn: [
+      "Tell us what your business will do. We suggest mainland or free zone and give you the full price.",
+      "Send us photos of your documents on WhatsApp.",
+      "We reserve the company name and get the first approval.",
+      "We prepare the company agreement and the office or desk contract.",
+      "You pay the government fees and receive your trade licence.",
+    ],
+    stepsAr: [
+      "أخبرنا عن نشاط شركتك. نقترح عليك البر الرئيسي أو المنطقة الحرة ونعطيك السعر الكامل.",
+      "أرسل لنا صور مستنداتك عبر واتساب.",
+      "نحجز الاسم التجاري ونحصل على الموافقة المبدئية.",
+      "نجهّز عقد التأسيس وعقد المكتب أو المكتب المشترك.",
+      "تدفع الرسوم الحكومية وتستلم رخصتك التجارية.",
+    ],
+    faqs: [
+      {
+        qEn: "Mainland or free zone: which one is better?",
+        aEn: "It depends on your work. A mainland company can trade anywhere in the UAE. A free zone company is often simpler and can cost less, but it has limits on trading inside the UAE. Tell us about your business and we will explain the best choice.",
+        qAr: "البر الرئيسي أم المنطقة الحرة: أيهما أفضل؟",
+        aAr: "يعتمد ذلك على طبيعة عملك. شركة البر الرئيسي يمكنها العمل في أي مكان داخل الإمارات. شركة المنطقة الحرة غالباً أبسط وقد تكون أقل تكلفة، لكن عليها قيود في التعامل داخل الدولة. أخبرنا عن نشاطك ونشرح لك الخيار الأنسب.",
+      },
+      {
+        // TODO owner: confirm this matches the current ownership rules for the activities you handle
+        qEn: "Do I need a local partner?",
+        aEn: "For most business activities, a foreign owner can now own 100% of a mainland company. A few activities still have special rules. We check your activity and tell you before you start.",
+        qAr: "هل أحتاج إلى شريك محلي؟",
+        aAr: "في معظم الأنشطة التجارية يمكن للمستثمر الأجنبي الآن تملّك شركة البر الرئيسي بنسبة 100%. تبقى لبعض الأنشطة شروط خاصة. نتحقق من نشاطك ونخبرك قبل أن تبدأ.",
+      },
+    ],
+  },
+
+  "pro-services": {
+    aboutEn:
+      "A PRO (Public Relations Officer) handles a company's government paperwork. This includes visas, labour files, licence renewals and approvals. We act as your PRO. We go to the offices, submit the papers and follow up until the job is done.",
+    aboutAr:
+      "مندوب العلاقات العامة (المعقّب) هو من ينجز معاملات الشركة لدى الجهات الحكومية، مثل التأشيرات وملفات العمل وتجديد الرخص والموافقات. نقوم نحن بهذا الدور عنك: نراجع الجهات، ونقدّم الأوراق، ونتابع حتى تنتهي المعاملة.",
+    whoForEn: [
+      "Small companies with no PRO of their own",
+      "Busy owners who cannot spend days at government offices",
+      "Companies that need one-time help with an approval",
+    ],
+    whoForAr: [
+      "الشركات الصغيرة التي ليس لديها معقّب خاص",
+      "أصحاب الأعمال المشغولون الذين لا يملكون وقتاً لمراجعة الجهات الحكومية",
+      "الشركات التي تحتاج مساعدة لمرة واحدة في موافقة معيّنة",
+    ],
+    stepsEn: [
+      "Tell us what you need done.",
+      "We list the documents and give you our fee and the government fee.",
+      "Send the documents on WhatsApp or hand them to us.",
+      "We submit the work and send you updates.",
+      "You receive the finished papers.",
+    ],
+    stepsAr: [
+      "أخبرنا بالمعاملة المطلوبة.",
+      "نحدّد لك المستندات ونعطيك رسومنا والرسوم الحكومية.",
+      "أرسل المستندات عبر واتساب أو سلّمها لنا.",
+      "نقدّم المعاملة ونرسل لك التحديثات.",
+      "تستلم أوراقك جاهزة.",
+    ],
+    faqs: [
+      {
+        // TODO owner: confirm you offer both pay-per-job and a monthly plan
+        qEn: "Can I pay per job, or do I need a monthly plan?",
+        aEn: "You can do either. Pay for one job when you need it, or ask us about a monthly plan if you have regular work.",
+        qAr: "هل أدفع لكل معاملة أم أحتاج اشتراكاً شهرياً؟",
+        aAr: "كلاهما ممكن. ادفع مقابل معاملة واحدة عند الحاجة، أو اسألنا عن الاشتراك الشهري إذا كانت معاملاتك مستمرة.",
+      },
+      {
+        qEn: "Do I have to come with you to the government office?",
+        aEn: "For most work, no. Some steps need the owner in person, such as a signature or fingerprints. We tell you before we start.",
+        qAr: "هل يجب أن أحضر معكم إلى الجهة الحكومية؟",
+        aAr: "في معظم المعاملات لا. بعض الخطوات تتطلب حضور المالك شخصياً، مثل التوقيع أو البصمة. نخبرك بذلك قبل البدء.",
+      },
+    ],
+  },
+
+  "municipality-services": {
+    aboutEn:
+      "Many businesses need a permit before they can open or change their place. Examples are food shops, salons, signboards and fit-out work. Your tenancy contract must also be registered in Ejari. We prepare these requests, submit them and follow up for you.",
+    aboutAr:
+      "تحتاج أنشطة كثيرة إلى تصريح قبل افتتاح المكان أو تعديله، مثل محلات الأغذية والصالونات واللوحات الإعلانية وأعمال الديكور. كما يجب تسجيل عقد الإيجار في نظام إيجاري. نجهّز هذه الطلبات ونقدّمها ونتابعها عنك.",
+    whoForEn: [
+      "Shops, restaurants, salons and warehouses",
+      "Companies moving to a new office",
+      "Tenants who need an Ejari certificate",
+    ],
+    whoForAr: [
+      "المحلات والمطاعم والصالونات والمستودعات",
+      "الشركات التي تنتقل إلى مكتب جديد",
+      "المستأجرون الذين يحتاجون شهادة إيجاري",
+    ],
+    stepsEn: [
+      "Tell us about your place and what you plan to do there.",
+      "We tell you which permit you need and the cost.",
+      "Send us the documents.",
+      "We submit the request and answer any questions from the office.",
+      "You receive the permit or certificate.",
+    ],
+    stepsAr: [
+      "أخبرنا عن المكان وما تنوي فعله فيه.",
+      "نحدّد لك التصريح المطلوب وتكلفته.",
+      "أرسل لنا المستندات.",
+      "نقدّم الطلب ونردّ على استفسارات الجهة المختصة.",
+      "تستلم التصريح أو الشهادة.",
+    ],
+    faqs: [
+      {
+        qEn: "What is Ejari?",
+        aEn: "Ejari is the system that registers tenancy contracts in Dubai. You need the Ejari certificate for your trade licence, visas and utility connections.",
+        qAr: "ما هو إيجاري؟",
+        aAr: "إيجاري هو نظام تسجيل عقود الإيجار في دبي. تحتاج شهادة إيجاري للرخصة التجارية والتأشيرات وتوصيل الخدمات.",
+      },
+      {
+        qEn: "Which permit does my business need?",
+        aEn: "It depends on your activity and your place. Send us your trade licence and a few photos of the place, and we will tell you.",
+        qAr: "ما التصريح الذي يحتاجه نشاطي؟",
+        aAr: "يعتمد ذلك على نشاطك ومكانك. أرسل لنا الرخصة التجارية وبعض الصور للمكان وسنخبرك.",
+      },
+    ],
+  },
+
+  "vat-corporate-tax": {
+    aboutEn:
+      "Companies in the UAE must follow two main tax rules: VAT and corporate tax. You may need to register, keep records and file returns by fixed dates. Late or wrong filing can lead to fines. We register you, prepare your returns and file them on time.",
+    aboutAr:
+      "على الشركات في الإمارات الالتزام بنظامين ضريبيين رئيسيين: ضريبة القيمة المضافة وضريبة الشركات. قد يلزمك التسجيل وحفظ السجلات وتقديم الإقرارات في مواعيد محددة. التأخير أو الخطأ في التقديم قد يؤدي إلى غرامات. نسجّل شركتك ونعدّ إقراراتك ونقدّمها في موعدها.",
+    whoForEn: [
+      "New companies that need to register for tax",
+      "Businesses that want their VAT returns filed for them",
+      "Owners who got a tax notice and are not sure what to do",
+    ],
+    whoForAr: [
+      "الشركات الجديدة التي تحتاج إلى التسجيل الضريبي",
+      "الأعمال التي تريد من يقدّم إقرارات القيمة المضافة عنها",
+      "أصحاب الأعمال الذين وصلهم إشعار ضريبي ولا يعرفون ما المطلوب",
+    ],
+    stepsEn: [
+      "Send us your trade licence and basic numbers.",
+      "We check which registrations you need.",
+      "We register your company with the Federal Tax Authority.",
+      "We prepare each return and show it to you first.",
+      "After you approve, we file it and send you the receipt.",
+    ],
+    stepsAr: [
+      "أرسل لنا رخصتك التجارية والأرقام الأساسية.",
+      "نتحقق من التسجيلات المطلوبة منك.",
+      "نسجّل شركتك لدى الهيئة الاتحادية للضرائب.",
+      "نعدّ كل إقرار ونعرضه عليك أولاً.",
+      "بعد موافقتك نقدّمه ونرسل لك الإيصال.",
+    ],
+    faqs: [
+      {
+        qEn: "Does every company need to register for VAT?",
+        aEn: "No. It depends on how much you sell in a year. We look at your numbers and tell you if you must register, may register, or do not need to.",
+        qAr: "هل يجب على كل شركة التسجيل في ضريبة القيمة المضافة؟",
+        aAr: "لا. يعتمد ذلك على حجم مبيعاتك السنوية. نراجع أرقامك ونخبرك إن كان التسجيل إلزامياً أو اختيارياً أو غير مطلوب.",
+      },
+      {
+        // TODO owner: confirm this matches the current corporate tax registration rules
+        qEn: "Do small companies need to register for corporate tax?",
+        aEn: "In most cases yes. Companies must register even when no tax is due. We check your case and handle the registration.",
+        qAr: "هل تحتاج الشركات الصغيرة إلى التسجيل في ضريبة الشركات؟",
+        aAr: "في معظم الحالات نعم، يجب التسجيل حتى لو لم تكن هناك ضريبة مستحقة. ندرس حالتك ونتولى التسجيل.",
+      },
+    ],
+  },
+
+  "accounts-auditing": {
+    // TODO owner: confirm whether audits are done in-house or through a partner auditor
+    aboutEn:
+      "Good accounts show you how your business is doing. They are also needed for tax returns, bank requests and some licence renewals. We record your sales and costs, prepare clear reports, and arrange an audit by a licensed auditor when you need one.",
+    aboutAr:
+      "الحسابات المنظمة تبيّن لك وضع عملك الحقيقي، وهي مطلوبة أيضاً للإقرارات الضريبية وطلبات البنوك وبعض تجديدات الرخص. نسجّل مبيعاتك ومصروفاتك، ونعدّ تقارير واضحة، ونرتّب تقرير التدقيق لدى مدقق مرخّص عند الحاجة.",
+    whoForEn: [
+      "Small businesses with no accountant",
+      "Companies that need an audit report for a free zone or a bank",
+      "Owners who want simple monthly numbers",
+    ],
+    whoForAr: [
+      "الأعمال الصغيرة التي ليس لديها محاسب",
+      "الشركات التي تحتاج تقرير تدقيق للمنطقة الحرة أو للبنك",
+      "أصحاب الأعمال الذين يريدون أرقاماً شهرية مبسّطة",
+    ],
+    stepsEn: [
+      "Send us your invoices, receipts and bank statements.",
+      "We record everything and ask about anything unclear.",
+      "We send you a simple report.",
+      "If you need an audit, we prepare the file for the auditor.",
+    ],
+    stepsAr: [
+      "أرسل لنا الفواتير والإيصالات وكشوف الحساب البنكي.",
+      "نسجّل كل شيء ونسألك عما هو غير واضح.",
+      "نرسل لك تقريراً مبسّطاً.",
+      "إذا احتجت إلى تدقيق، نجهّز الملف للمدقق.",
+    ],
+    faqs: [
+      {
+        qEn: "Can I send my papers by WhatsApp?",
+        aEn: "Yes. Clear photos or PDF files are fine. For large files we can agree on email or a shared folder.",
+        qAr: "هل يمكنني إرسال أوراقي عبر واتساب؟",
+        aAr: "نعم. الصور الواضحة أو ملفات PDF كافية. للملفات الكبيرة يمكن أن نتفق على البريد الإلكتروني أو مجلد مشترك.",
+      },
+      {
+        qEn: "How often do you update my accounts?",
+        aEn: "Monthly, every three months or once a year. You choose what fits your business.",
+        qAr: "كم مرة تحدّثون حساباتي؟",
+        aAr: "شهرياً أو كل ثلاثة أشهر أو مرة في السنة. تختار ما يناسب عملك.",
+      },
+    ],
+  },
+
+  "employment-visa": {
+    aboutEn:
+      "A company must sponsor each worker it hires. The process has several steps: work permit, entry permit, medical test, Emirates ID and the residence visa. We handle each step and tell you when the employee needs to be present.",
+    aboutAr:
+      "على الشركة كفالة كل موظف تعيّنه. تمرّ المعاملة بعدة خطوات: تصريح العمل، إذن الدخول، الفحص الطبي، الهوية الإماراتية، ثم الإقامة. نتولى كل خطوة ونخبرك متى يلزم حضور الموظف.",
+    whoForEn: [
+      "Companies hiring staff from outside the UAE",
+      "Companies hiring someone already in the UAE",
+      "New companies getting visas for the owners and first staff",
+    ],
+    whoForAr: [
+      "الشركات التي توظّف من خارج الإمارات",
+      "الشركات التي توظّف شخصاً موجوداً داخل الدولة",
+      "الشركات الجديدة التي تستخرج تأشيرات الملّاك والموظفين الأوائل",
+    ],
+    stepsEn: [
+      "Send us the employee's passport copy and photo.",
+      "We apply for the work permit and the entry permit.",
+      "The employee does the medical test and fingerprints for the Emirates ID.",
+      "We submit the residence visa and the labour contract.",
+      "You receive the visa and the Emirates ID.",
+    ],
+    stepsAr: [
+      "أرسل لنا صورة جواز سفر الموظف وصورته الشخصية.",
+      "نقدّم طلب تصريح العمل وإذن الدخول.",
+      "يُجري الموظف الفحص الطبي وبصمة الهوية الإماراتية.",
+      "نقدّم طلب الإقامة وعقد العمل.",
+      "تستلم الإقامة والهوية الإماراتية.",
+    ],
+    faqs: [
+      {
+        qEn: "Can you do the visa if the person is already in the UAE?",
+        aEn: "Yes. In many cases the visa can be changed without leaving the country. We check the person's current status first.",
+        qAr: "هل يمكن إصدار التأشيرة والشخص موجود داخل الإمارات؟",
+        aAr: "نعم. في حالات كثيرة يمكن تعديل الوضع دون مغادرة الدولة. نتحقق أولاً من وضع الشخص الحالي.",
+      },
+      {
+        qEn: "Does the employee need an attested degree?",
+        aEn: "Only for some job titles. We check the job title and tell you before we apply.",
+        qAr: "هل يحتاج الموظف إلى شهادة مصدّقة؟",
+        aAr: "لبعض المسميات الوظيفية فقط. نتحقق من المسمى الوظيفي ونخبرك قبل التقديم.",
+      },
+    ],
+  },
+
+  "family-visa": {
+    aboutEn:
+      "If you live and work in the UAE, you can sponsor your close family to live here with you. You must meet the salary and housing rules. We check if you qualify, prepare the file and handle each step until the visa is issued.",
+    aboutAr:
+      "إذا كنت تقيم وتعمل في الإمارات، يمكنك كفالة أفراد عائلتك المقرّبين للعيش معك. يجب أن تستوفي شروط الراتب والسكن. نتحقق من أهليتك، ونجهّز الملف، ونتولى كل خطوة حتى صدور الإقامة.",
+    whoForEn: [
+      "Residents who want to bring a wife, husband or children",
+      "Residents who want to sponsor their parents",
+      "Parents of a newborn baby who needs a visa",
+    ],
+    whoForAr: [
+      "المقيمون الراغبون في إحضار الزوجة أو الزوج أو الأبناء",
+      "المقيمون الراغبون في كفالة والديهم",
+      "الآباء الذين يحتاج مولودهم الجديد إلى إقامة",
+    ],
+    stepsEn: [
+      "Send us your documents. We check that you meet the rules.",
+      "We apply for the entry permit, or change the status if your family is already here.",
+      "Adults do the medical test and the Emirates ID fingerprints.",
+      "We submit the residence visa.",
+      "You receive the visa and Emirates ID for each family member.",
+    ],
+    stepsAr: [
+      "أرسل لنا مستنداتك. نتحقق من استيفائك للشروط.",
+      "نقدّم طلب إذن الدخول، أو نعدّل الوضع إذا كانت عائلتك داخل الدولة.",
+      "يُجري البالغون الفحص الطبي وبصمة الهوية الإماراتية.",
+      "نقدّم طلب الإقامة.",
+      "تستلم الإقامة والهوية الإماراتية لكل فرد.",
+    ],
+    faqs: [
+      {
+        // TODO owner: confirm the current minimum salary rule before quoting a number to clients
+        qEn: "What salary do I need to sponsor my family?",
+        aEn: "There is a minimum salary set by the immigration authority, and it can change. Send us your salary certificate and we will tell you if you qualify today.",
+        qAr: "ما الراتب المطلوب لكفالة عائلتي؟",
+        aAr: "هناك حدّ أدنى للراتب تحدّده جهة الإقامة، وقد يتغيّر. أرسل لنا شهادة راتبك وسنخبرك إن كنت مؤهلاً حالياً.",
+      },
+      {
+        qEn: "Do my marriage and birth certificates need attestation?",
+        aEn: "Yes. Certificates from outside the UAE must be attested, and translated into Arabic if they are in another language. We can do both for you.",
+        qAr: "هل يجب تصديق عقد الزواج وشهادات الميلاد؟",
+        aAr: "نعم. الشهادات الصادرة من خارج الإمارات يجب تصديقها، وترجمتها إلى العربية إن كانت بلغة أخرى. يمكننا إنجاز الأمرين لك.",
+      },
+    ],
+  },
+
+  "golden-visa": {
+    aboutEn:
+      "The Golden Visa is a long-term residence visa. It lets you live, work and study in the UAE without a sponsor. It is open to groups such as property investors, business owners, skilled professionals and top students. We check which group fits you and handle the application.",
+    aboutAr:
+      "الإقامة الذهبية إقامة طويلة الأمد تتيح لك العيش والعمل والدراسة في الإمارات دون كفيل. وهي متاحة لفئات مثل المستثمرين العقاريين وأصحاب الأعمال وأصحاب المهارات المتخصصة والطلاب المتفوقين. نحدّد الفئة المناسبة لك ونتولى الطلب.",
+    whoForEn: [
+      "Property owners and investors",
+      "Skilled professionals with a high salary",
+      "Business owners, top students and graduates",
+    ],
+    whoForAr: [
+      "ملّاك العقارات والمستثمرون",
+      "أصحاب المهارات المتخصصة ذوو الرواتب المرتفعة",
+      "أصحاب الأعمال والطلاب والخريجون المتفوقون",
+    ],
+    stepsEn: [
+      "Tell us about your work, property or studies.",
+      "We check if you qualify and under which group.",
+      "Send us the documents for that group.",
+      "We submit the application and follow up.",
+      "You do the medical test and Emirates ID, then receive your visa.",
+    ],
+    stepsAr: [
+      "أخبرنا عن عملك أو عقارك أو دراستك.",
+      "نتحقق من أهليتك ومن الفئة المناسبة.",
+      "أرسل لنا مستندات تلك الفئة.",
+      "نقدّم الطلب ونتابعه.",
+      "تُجري الفحص الطبي وتستخرج الهوية الإماراتية ثم تستلم إقامتك.",
+    ],
+    faqs: [
+      {
+        qEn: "How do I know if I qualify?",
+        aEn: "Each group has its own rules, and they can change. Message us with a few details and we will check for you.",
+        qAr: "كيف أعرف إن كنت مؤهلاً؟",
+        aAr: "لكل فئة شروطها، وقد تتغيّر. راسلنا ببعض التفاصيل وسنتحقق لك.",
+      },
+      {
+        qEn: "Can my family get the Golden Visa too?",
+        aEn: "Yes. A Golden Visa holder can sponsor close family members. We can apply for them together with you or later.",
+        qAr: "هل يمكن لعائلتي الحصول على الإقامة الذهبية أيضاً؟",
+        aAr: "نعم. يمكن لحامل الإقامة الذهبية كفالة أفراد عائلته المقرّبين. نستطيع التقديم لهم معك أو لاحقاً.",
+      },
+    ],
+  },
+
+  "visa-renewal-cancellation": {
+    aboutEn:
+      "A residence visa must be renewed before it ends. If a person leaves a job or leaves the UAE, the visa must be cancelled properly. Doing this late can lead to daily fines. We handle the renewal or the cancellation and tell you the dates to watch.",
+    aboutAr:
+      "يجب تجديد الإقامة قبل انتهائها. وإذا ترك الشخص عمله أو غادر الإمارات، وجب إلغاء الإقامة بالطريقة الصحيحة. التأخير قد يؤدي إلى غرامات يومية. نتولى التجديد أو الإلغاء ونخبرك بالمواعيد المهمة.",
+    whoForEn: [
+      "Companies renewing staff visas",
+      "Residents renewing a family visa",
+      "Employers and staff ending a job",
+    ],
+    whoForAr: [
+      "الشركات التي تجدّد إقامات موظفيها",
+      "المقيمون الذين يجدّدون إقامة العائلة",
+      "أصحاب العمل والموظفون عند انتهاء العمل",
+    ],
+    stepsEn: [
+      "Send us the passport, visa and Emirates ID copies.",
+      "We check the expiry dates and any fines.",
+      "For a renewal: medical test, Emirates ID renewal, then the new visa.",
+      "For a cancellation: we cancel the labour card, then the visa.",
+      "You receive the new visa or the cancellation paper.",
+    ],
+    stepsAr: [
+      "أرسل لنا صور جواز السفر والإقامة والهوية الإماراتية.",
+      "نتحقق من تواريخ الانتهاء ومن وجود أي غرامات.",
+      "للتجديد: الفحص الطبي، ثم تجديد الهوية، ثم الإقامة الجديدة.",
+      "للإلغاء: نلغي بطاقة العمل ثم الإقامة.",
+      "تستلم الإقامة الجديدة أو ورقة الإلغاء.",
+    ],
+    faqs: [
+      {
+        qEn: "When should I start the renewal?",
+        aEn: "Start a few weeks before the visa ends. This leaves time for the medical test and the Emirates ID.",
+        qAr: "متى أبدأ التجديد؟",
+        aAr: "ابدأ قبل انتهاء الإقامة ببضعة أسابيع، ليكفي الوقت للفحص الطبي والهوية الإماراتية.",
+      },
+      {
+        qEn: "How long can a person stay after the visa is cancelled?",
+        aEn: "There is a grace period after cancellation. Its length depends on the visa type. We tell you the exact last day when we cancel the visa.",
+        qAr: "كم يمكن البقاء بعد إلغاء الإقامة؟",
+        aAr: "هناك مهلة بعد الإلغاء تختلف مدتها حسب نوع الإقامة. نخبرك باليوم الأخير بالتحديد عند الإلغاء.",
+      },
+    ],
+  },
+
+  "emirates-id": {
+    aboutEn:
+      "Every UAE resident needs an Emirates ID. You use it for banks, phone lines, tenancy and government services. We type the application, book your fingerprint visit if needed, and follow up until the card is delivered.",
+    aboutAr:
+      "يحتاج كل مقيم في الإمارات إلى الهوية الإماراتية، فهي مطلوبة في البنوك وخطوط الهاتف وعقود الإيجار والخدمات الحكومية. نطبع الطلب، ونحجز موعد البصمة عند الحاجة، ونتابع حتى تصلك البطاقة.",
+    whoForEn: [
+      "New residents getting their first card",
+      "Residents whose card is about to expire",
+      "Anyone with a lost or damaged card",
+    ],
+    whoForAr: [
+      "المقيمون الجدد الذين يستخرجون بطاقتهم الأولى",
+      "المقيمون الذين أوشكت بطاقتهم على الانتهاء",
+      "من فقد بطاقته أو تلفت",
+    ],
+    stepsEn: [
+      "Send us your passport and visa copies.",
+      "We type and submit the application.",
+      "You visit a centre for fingerprints and a photo, if asked.",
+      "The card is printed and delivered to you.",
+    ],
+    stepsAr: [
+      "أرسل لنا صورة جواز السفر والتأشيرة.",
+      "نطبع الطلب ونقدّمه.",
+      "تزور أحد المراكز لأخذ البصمة والصورة عند الطلب.",
+      "تُطبع البطاقة وتُسلَّم إليك.",
+    ],
+    faqs: [
+      {
+        qEn: "I lost my Emirates ID. What should I do?",
+        aEn: "Message us straight away. We apply for a replacement card for you. Keep a copy or the number of the old card if you have it.",
+        qAr: "فقدت هويتي الإماراتية، ماذا أفعل؟",
+        aAr: "راسلنا فوراً. نقدّم لك طلب بدل فاقد. احتفظ بصورة البطاقة القديمة أو رقمها إن وُجد.",
+      },
+      {
+        qEn: "Do I always need to give fingerprints?",
+        aEn: "Not always. First-time applicants usually do. For many renewals the old fingerprints are used again.",
+        qAr: "هل أحتاج دائماً إلى أخذ البصمة؟",
+        aAr: "ليس دائماً. تُطلب غالباً عند الإصدار لأول مرة، وفي كثير من التجديدات تُستخدم البصمة السابقة.",
+      },
+    ],
+  },
+
+  "medical-insurance": {
+    aboutEn:
+      "A medical fitness test is part of every residence visa for adults. Health insurance is also required for a visa in Dubai. We book your test, tell you where and when to go, and arrange an insurance plan that meets the rules.",
+    aboutAr:
+      "فحص اللياقة الطبية جزء من كل معاملة إقامة للبالغين، والتأمين الصحي شرط للإقامة في دبي. نحجز لك موعد الفحص، ونخبرك بالمكان والوقت، ونرتّب لك خطة تأمين توافق الشروط.",
+    whoForEn: [
+      "Anyone applying for or renewing a residence visa",
+      "Companies that need insurance for their staff",
+      "Families who need insurance for dependants",
+    ],
+    whoForAr: [
+      "كل من يتقدّم لإقامة جديدة أو يجدّدها",
+      "الشركات التي تحتاج تأميناً لموظفيها",
+      "العائلات التي تحتاج تأميناً لأفرادها",
+    ],
+    stepsEn: [
+      "Send us the passport and visa copies.",
+      "We type the medical application and book the test.",
+      "You go for the test at the time we give you.",
+      "We collect the result and arrange the insurance.",
+      "We use both to finish your visa.",
+    ],
+    stepsAr: [
+      "أرسل لنا صورة جواز السفر والتأشيرة.",
+      "نطبع طلب الفحص الطبي ونحجز الموعد.",
+      "تذهب إلى الفحص في الموعد الذي نحدّده لك.",
+      "نستلم النتيجة ونرتّب التأمين.",
+      "نستخدم الاثنين لإكمال إقامتك.",
+    ],
+    faqs: [
+      {
+        qEn: "What does the medical test include?",
+        aEn: "Usually a blood test and a chest X-ray. Some jobs need extra tests.",
+        qAr: "ماذا يشمل الفحص الطبي؟",
+        aAr: "يشمل عادةً فحص الدم وصورة أشعة للصدر. بعض المهن تتطلب فحوصاً إضافية.",
+      },
+      {
+        // TODO owner: confirm you arrange insurance plans and through which provider
+        qEn: "Can I choose my insurance plan?",
+        aEn: "Yes. We show you plans at different prices that meet the visa rules, and you choose.",
+        qAr: "هل يمكنني اختيار خطة التأمين؟",
+        aAr: "نعم. نعرض عليك خططاً بأسعار مختلفة توافق شروط الإقامة، وأنت تختار.",
+      },
+    ],
+  },
+
+  "typing-document-clearing": {
+    aboutEn:
+      "Most government services in the UAE start with a typed application. One small mistake can delay your work or cost you a new fee. We type your application correctly, check your papers and submit them to the right office.",
+    aboutAr:
+      "تبدأ معظم الخدمات الحكومية في الإمارات بطلب مطبوع. خطأ صغير واحد قد يؤخّر معاملتك أو يكلّفك رسوماً جديدة. نطبع طلبك بشكل صحيح، ونراجع أوراقك، ونقدّمها إلى الجهة المختصة.",
+    whoForEn: [
+      "People applying for visas, Emirates ID or medical tests",
+      "Companies with labour and immigration forms",
+      "Anyone who is not sure which form to use",
+    ],
+    whoForAr: [
+      "المتقدمون للتأشيرات أو الهوية الإماراتية أو الفحص الطبي",
+      "الشركات التي لديها طلبات تخص العمل والإقامة",
+      "كل من لا يعرف أي طلب يناسب معاملته",
+    ],
+    stepsEn: [
+      "Tell us which service you need.",
+      "Send photos of your documents on WhatsApp.",
+      "We type the application and send it to you to check.",
+      "After you confirm, we submit it and send you the receipt.",
+    ],
+    stepsAr: [
+      "أخبرنا بالخدمة المطلوبة.",
+      "أرسل صور مستنداتك عبر واتساب.",
+      "نطبع الطلب ونرسله إليك للمراجعة.",
+      "بعد تأكيدك نقدّمه ونرسل لك الإيصال.",
+    ],
+    faqs: [
+      {
+        qEn: "Can I send my documents by WhatsApp?",
+        aEn: "Yes. Clear photos are enough for most applications. We tell you if we need an original paper.",
+        qAr: "هل يمكنني إرسال مستنداتي عبر واتساب؟",
+        aAr: "نعم. الصور الواضحة تكفي لمعظم الطلبات. نخبرك إذا احتجنا إلى ورقة أصلية.",
+      },
+      {
+        qEn: "Are you a government office?",
+        aEn: "No. We are a private company. We prepare and submit your applications to the government offices for you.",
+        qAr: "هل أنتم جهة حكومية؟",
+        aAr: "لا. نحن شركة خاصة. نجهّز طلباتك ونقدّمها إلى الجهات الحكومية نيابةً عنك.",
+      },
+    ],
+  },
+
+  "legal-translation": {
+    // TODO owner: confirm whether the licensed translator is in-house or a partner
+    aboutEn:
+      "Courts, ministries and many other offices in the UAE accept papers only in Arabic, or with a legal translation. A legal translation is done by a translator licensed by the UAE Ministry of Justice and carries their stamp. We arrange this for your papers.",
+    aboutAr:
+      "تقبل المحاكم والوزارات وجهات كثيرة في الإمارات المستندات بالعربية فقط، أو مع ترجمة قانونية. الترجمة القانونية يُنجزها مترجم مرخّص من وزارة العدل الإماراتية وتحمل ختمه. نرتّب ذلك لمستنداتك.",
+    whoForEn: [
+      "People with certificates for a visa or a court case",
+      "Companies with contracts and company papers",
+      "Anyone asked for an Arabic copy of a document",
+    ],
+    whoForAr: [
+      "أصحاب الشهادات المطلوبة لتأشيرة أو دعوى قضائية",
+      "الشركات التي لديها عقود ومستندات تأسيس",
+      "كل من طُلبت منه نسخة عربية من مستند",
+    ],
+    stepsEn: [
+      "Send us a clear scan or photo of the document.",
+      "We tell you the price and the time.",
+      "The document is translated and stamped.",
+      "You receive a scan first, then the stamped copy.",
+    ],
+    stepsAr: [
+      "أرسل لنا نسخة أو صورة واضحة من المستند.",
+      "نخبرك بالسعر والمدة.",
+      "يُترجَم المستند ويُختَم.",
+      "تستلم نسخة مصوّرة أولاً، ثم النسخة المختومة.",
+    ],
+    faqs: [
+      {
+        qEn: "What is the difference between a normal and a legal translation?",
+        aEn: "A legal translation has the stamp and signature of a licensed translator. Government offices and courts accept it. A normal translation has no stamp.",
+        qAr: "ما الفرق بين الترجمة العادية والترجمة القانونية؟",
+        aAr: "الترجمة القانونية تحمل ختم وتوقيع مترجم مرخّص، وتقبلها الجهات الحكومية والمحاكم. الترجمة العادية لا تحمل ختماً.",
+      },
+      {
+        qEn: "How will names be spelled?",
+        aEn: "We follow the spelling in your passport. That is why we ask for a passport copy.",
+        qAr: "كيف تُكتب الأسماء؟",
+        aAr: "نعتمد الكتابة الموجودة في جواز سفرك، ولهذا نطلب صورة الجواز.",
+      },
+    ],
+  },
+
+  "certificate-attestation": {
+    aboutEn:
+      "A certificate from another country must be attested before it is accepted in the UAE. It passes through offices in the home country, the UAE embassy there, and then the UAE Ministry of Foreign Affairs (MOFA). We manage the full chain for you.",
+    aboutAr:
+      "الشهادة الصادرة من دولة أخرى يجب تصديقها قبل قبولها في الإمارات. تمرّ الشهادة على جهات في بلد الإصدار، ثم سفارة الإمارات هناك، ثم وزارة الخارجية الإماراتية. نتولى هذه السلسلة كاملة عنك.",
+    whoForEn: [
+      "Workers who need an attested degree for a visa or a job",
+      "Parents who need attested birth certificates for a family visa or school",
+      "Couples who need an attested marriage certificate",
+    ],
+    whoForAr: [
+      "الموظفون الذين يحتاجون شهادة مصدّقة لتأشيرة أو وظيفة",
+      "الآباء الذين يحتاجون شهادات ميلاد مصدّقة لتأشيرة العائلة أو المدرسة",
+      "الأزواج الذين يحتاجون عقد زواج مصدّقاً",
+    ],
+    stepsEn: [
+      "Tell us the type of certificate and the country it is from.",
+      "We give you the steps, the price and the time for that country.",
+      "You hand over or courier the original certificate.",
+      "We take it through each office and send you updates.",
+      "You receive the attested certificate.",
+    ],
+    stepsAr: [
+      "أخبرنا بنوع الشهادة والدولة التي أصدرتها.",
+      "نعطيك الخطوات والسعر والمدة الخاصة بتلك الدولة.",
+      "تسلّمنا الشهادة الأصلية أو ترسلها بالبريد السريع.",
+      "نمرّرها على كل جهة ونرسل لك التحديثات.",
+      "تستلم الشهادة مصدّقة.",
+    ],
+    faqs: [
+      {
+        qEn: "Do you need my original certificate?",
+        aEn: "Yes. The stamps go on the original paper. We give you a receipt when we take it and keep it safe.",
+        qAr: "هل تحتاجون إلى الشهادة الأصلية؟",
+        aAr: "نعم، فالأختام توضع على الورقة الأصلية. نعطيك إيصالاً عند الاستلام ونحفظها بأمان.",
+      },
+      {
+        qEn: "How long does attestation take?",
+        aEn: "It depends on the country and the type of certificate. We give you the expected time before you pay.",
+        qAr: "كم يستغرق التصديق؟",
+        aAr: "يعتمد ذلك على الدولة ونوع الشهادة. نخبرك بالمدة المتوقعة قبل الدفع.",
+      },
+    ],
+  },
+
+  "court-notary": {
+    aboutEn:
+      "Some papers only count when a notary public signs and stamps them. Examples are a power of attorney, a company agreement or a signed statement. We draft the paper in the right form, arrange the notary appointment and guide you through the signing.",
+    aboutAr:
+      "بعض المستندات لا يُعتدّ بها إلا إذا وثّقها الكاتب العدل، مثل الوكالات وعقود الشركات والإقرارات. نصوغ المستند بالصيغة الصحيحة، ونرتّب موعد الكاتب العدل، ونرافقك في خطوات التوقيع.",
+    whoForEn: [
+      "People giving a power of attorney to someone they trust",
+      "Company owners changing partners or managers",
+      "Anyone who must file a paper at a court",
+    ],
+    whoForAr: [
+      "من يمنح وكالة لشخص يثق به",
+      "ملّاك الشركات عند تغيير الشركاء أو المديرين",
+      "كل من عليه تقديم مستند إلى المحكمة",
+    ],
+    stepsEn: [
+      "Tell us what the document is for.",
+      "We draft it in Arabic, or in Arabic and English.",
+      "You read the draft and confirm it.",
+      "We book the notary. You sign in person or by video call, as the notary allows.",
+      "You receive the notarised document.",
+    ],
+    stepsAr: [
+      "أخبرنا بالغرض من المستند.",
+      "نصوغه بالعربية، أو بالعربية والإنجليزية.",
+      "تقرأ المسودة وتؤكدها.",
+      "نحجز موعد الكاتب العدل. توقّع حضورياً أو عبر الاتصال المرئي حسب ما يتيحه الكاتب العدل.",
+      "تستلم المستند موثّقاً.",
+    ],
+    faqs: [
+      {
+        qEn: "Do I need to be there in person?",
+        aEn: "The person who signs must prove who they are. This is done in person or by video call, depending on the document. We tell you which one applies.",
+        qAr: "هل يجب أن أحضر شخصياً؟",
+        aAr: "على الموقّع إثبات هويته، ويتم ذلك حضورياً أو عبر الاتصال المرئي حسب نوع المستند. نخبرك بما ينطبق على حالتك.",
+      },
+      {
+        qEn: "Do you give legal advice?",
+        aEn: "No. We prepare and process documents. If you need legal advice or a lawyer in court, we will tell you so.",
+        qAr: "هل تقدّمون استشارات قانونية؟",
+        aAr: "لا. نحن نجهّز المستندات وننجز إجراءاتها. إذا احتجت إلى استشارة قانونية أو محامٍ أمام المحكمة فسنخبرك بذلك.",
+      },
+    ],
+  },
+
+  "wps-payroll": {
+    aboutEn:
+      "WPS is the Wages Protection System. Companies registered with the labour ministry must pay staff salaries through it. Late or missing payments can block new work permits and bring fines. We set up WPS for you and prepare the salary file each month.",
+    aboutAr:
+      "نظام حماية الأجور هو النظام الذي تدفع الشركات المسجّلة لدى وزارة الموارد البشرية والتوطين رواتب موظفيها من خلاله. التأخر في الدفع أو عدمه قد يوقف تصاريح العمل الجديدة ويؤدي إلى غرامات. نُعدّ لك النظام ونجهّز ملف الرواتب كل شهر.",
+    whoForEn: [
+      "New companies paying staff for the first time",
+      "Companies with a WPS block or fine",
+      "Owners who want payroll done for them each month",
+    ],
+    whoForAr: [
+      "الشركات الجديدة التي تدفع الرواتب لأول مرة",
+      "الشركات التي عليها إيقاف أو غرامة بسبب نظام حماية الأجور",
+      "أصحاب الأعمال الذين يريدون من يتولى الرواتب شهرياً",
+    ],
+    stepsEn: [
+      "Send us your staff list and salaries.",
+      "We set up WPS with a bank or an exchange house.",
+      "Each month you confirm the salaries.",
+      "We prepare the salary file and send it for payment.",
+      "We send you the proof that salaries were paid.",
+    ],
+    stepsAr: [
+      "أرسل لنا قائمة الموظفين ورواتبهم.",
+      "نُعدّ نظام حماية الأجور لدى بنك أو شركة صرافة.",
+      "تؤكد الرواتب كل شهر.",
+      "نجهّز ملف الرواتب ونرسله للدفع.",
+      "نرسل لك ما يثبت دفع الرواتب.",
+    ],
+    faqs: [
+      {
+        qEn: "Do I need a company bank account for WPS?",
+        aEn: "Not always. Salaries can also be paid through an approved exchange house. We explain both ways.",
+        qAr: "هل أحتاج حساباً بنكياً للشركة من أجل نظام حماية الأجور؟",
+        aAr: "ليس دائماً. يمكن دفع الرواتب أيضاً عبر شركة صرافة معتمدة. نشرح لك الطريقتين.",
+      },
+      {
+        qEn: "What happens if salaries are paid late?",
+        aEn: "The labour ministry may stop new work permits for the company and may issue fines. We help you fix the problem and get the block removed.",
+        qAr: "ماذا يحدث إذا تأخر دفع الرواتب؟",
+        aAr: "قد توقف الوزارة إصدار تصاريح عمل جديدة للشركة وقد تفرض غرامات. نساعدك على حل المشكلة ورفع الإيقاف.",
+      },
+    ],
+  },
+
+  "bank-account-opening": {
+    aboutEn:
+      "A company needs a bank account to receive payments and pay bills. Banks in the UAE ask many questions before they open one. A weak file is often the reason for a delay or a refusal. We prepare your file, suggest banks that fit your business, and stay with you through the process.",
+    aboutAr:
+      "تحتاج الشركة إلى حساب بنكي لاستلام المدفوعات وسداد التزاماتها. البنوك في الإمارات تطرح أسئلة كثيرة قبل فتح الحساب، والملف الضعيف سبب شائع للتأخير أو الرفض. نجهّز ملفك، ونقترح البنوك المناسبة لنشاطك، ونبقى معك حتى نهاية الإجراءات.",
+    whoForEn: [
+      "New companies opening their first account",
+      "Free zone companies",
+      "Owners whose bank application was refused",
+    ],
+    whoForAr: [
+      "الشركات الجديدة التي تفتح حسابها الأول",
+      "شركات المناطق الحرة",
+      "أصحاب الأعمال الذين رُفض طلبهم لدى أحد البنوك",
+    ],
+    stepsEn: [
+      "Send us your company papers.",
+      "We suggest banks that fit your business.",
+      "We prepare the file and the forms.",
+      "You meet the bank, in person or by video call.",
+      "The bank reviews the file and opens the account.",
+    ],
+    stepsAr: [
+      "أرسل لنا مستندات شركتك.",
+      "نقترح البنوك المناسبة لنشاطك.",
+      "نجهّز الملف والنماذج.",
+      "تقابل البنك حضورياً أو عبر الاتصال المرئي.",
+      "يراجع البنك الملف ويفتح الحساب.",
+    ],
+    faqs: [
+      {
+        qEn: "Can you promise that the bank will say yes?",
+        aEn: "No one can promise that. The bank makes the final decision. What we do is prepare a complete, clear file, which gives you the best chance.",
+        qAr: "هل تضمنون موافقة البنك؟",
+        aAr: "لا أحد يستطيع ضمان ذلك، فالقرار النهائي للبنك. ما نفعله هو تجهيز ملف كامل وواضح يمنحك أفضل فرصة.",
+      },
+      {
+        qEn: "Do I need to be in the UAE?",
+        aEn: "Most banks want to meet the person who signs for the account. Some accept a video call. We tell you what each bank asks for.",
+        qAr: "هل يجب أن أكون داخل الإمارات؟",
+        aAr: "معظم البنوك تطلب مقابلة المفوّض بالتوقيع، وبعضها يقبل الاتصال المرئي. نخبرك بما يطلبه كل بنك.",
+      },
+    ],
+  },
+
+  "trademark-registration": {
+    aboutEn:
+      "A trademark protects your brand name and logo. Once it is registered, others cannot use it for the same kind of products or services in the UAE. We check if your mark is free, file the application with the Ministry of Economy and follow it until you get the certificate.",
+    aboutAr:
+      "العلامة التجارية تحمي اسم علامتك وشعارها. بعد تسجيلها لا يحقّ لغيرك استخدامها للنوع نفسه من المنتجات أو الخدمات في الإمارات. نتحقق من توفر العلامة، ونقدّم الطلب لدى وزارة الاقتصاد، ونتابعه حتى صدور الشهادة.",
+    whoForEn: [
+      "New brands that want protection from day one",
+      "Shops and restaurants with a known name",
+      "Online sellers and app owners",
+    ],
+    whoForAr: [
+      "العلامات الجديدة التي تريد الحماية من اليوم الأول",
+      "المحلات والمطاعم ذات الاسم المعروف",
+      "أصحاب المتاجر الإلكترونية والتطبيقات",
+    ],
+    stepsEn: [
+      "Send us your logo or brand name.",
+      "We search for marks that are the same or too similar.",
+      "We file the application.",
+      "The ministry checks it and publishes it.",
+      "If no one objects, you receive the registration certificate.",
+    ],
+    stepsAr: [
+      "أرسل لنا الشعار أو اسم العلامة.",
+      "نبحث عن علامات مطابقة أو مشابهة.",
+      "نقدّم الطلب.",
+      "تفحص الوزارة الطلب وتنشره.",
+      "إذا لم يعترض أحد، تستلم شهادة التسجيل.",
+    ],
+    faqs: [
+      {
+        qEn: "How long is a trademark protected?",
+        aEn: "A UAE trademark is protected for 10 years. You can renew it again and again.",
+        qAr: "كم مدة حماية العلامة التجارية؟",
+        aAr: "تُحمى العلامة التجارية في الإمارات لمدة 10 سنوات، ويمكن تجديدها مرة بعد مرة.",
+      },
+      {
+        qEn: "Does my trade name protect my brand?",
+        aEn: "No. A trade name on your licence and a trademark are two different things. Only a registered trademark protects your brand.",
+        qAr: "هل يحمي الاسم التجاري علامتي؟",
+        aAr: "لا. الاسم التجاري في الرخصة والعلامة التجارية أمران مختلفان. العلامة المسجّلة وحدها تحمي علامتك.",
+      },
+    ],
+  },
+
+  "company-liquidation": {
+    aboutEn:
+      "If you stop doing business, you must close the company the right way. A licence that is just left to expire keeps adding fines, and it can cause problems for the owners later. We cancel the visas, get the clearances and cancel the licence.",
+    aboutAr:
+      "إذا توقفت عن العمل التجاري، فعليك إغلاق الشركة بالطريقة الصحيحة. الرخصة التي تُترك حتى تنتهي تتراكم عليها الغرامات، وقد تسبّب مشكلات للملّاك لاحقاً. نلغي التأشيرات، ونستخرج براءات الذمة، ونلغي الرخصة.",
+    whoForEn: [
+      "Owners closing a business",
+      "Partners who want to end a company",
+      "Owners with an expired licence and growing fines",
+    ],
+    whoForAr: [
+      "أصحاب الأعمال الذين يغلقون نشاطهم",
+      "الشركاء الراغبون في إنهاء الشركة",
+      "أصحاب الرخص المنتهية التي تتراكم عليها الغرامات",
+    ],
+    stepsEn: [
+      "Send us your company papers. We check for fines and open files.",
+      "The owners sign the decision to close the company.",
+      "We cancel staff visas and labour files.",
+      "We get clearance from the offices that need to approve.",
+      "We cancel the licence and give you the cancellation paper.",
+    ],
+    stepsAr: [
+      "أرسل لنا مستندات الشركة. نتحقق من الغرامات والملفات المفتوحة.",
+      "يوقّع الملّاك قرار إغلاق الشركة.",
+      "نلغي تأشيرات الموظفين وملفات العمل.",
+      "نستخرج براءات الذمة من الجهات المطلوبة.",
+      "نلغي الرخصة ونسلّمك شهادة الإلغاء.",
+    ],
+    faqs: [
+      {
+        qEn: "Can I just let my licence expire?",
+        aEn: "It is not a good idea. Fines keep adding up, and the open file can block you from new licences or visas. It is safer to cancel it properly.",
+        qAr: "هل يمكنني ترك الرخصة حتى تنتهي؟",
+        aAr: "لا ننصح بذلك. الغرامات تتراكم، والملف المفتوح قد يمنعك من رخص أو تأشيرات جديدة. الأسلم إلغاؤها بالطريقة الصحيحة.",
+      },
+      {
+        qEn: "How long does it take to close a company?",
+        aEn: "It depends on the type of company and how many visas and files are open. We give you a clear plan and time after we check your papers.",
+        qAr: "كم يستغرق إغلاق الشركة؟",
+        aAr: "يعتمد ذلك على نوع الشركة وعدد التأشيرات والملفات المفتوحة. نعطيك خطة واضحة ومدة متوقعة بعد مراجعة أوراقك.",
+      },
+    ],
+  },
+};
+
+/** Used on a service page when the service has no entry above. */
+export const defaultSteps = {
+  en: [
+    "Message us on WhatsApp and tell us what you need.",
+    "We send you the list of documents and the full price.",
+    "Send us photos of your documents.",
+    "We do the work and update you on WhatsApp at every step.",
+  ],
+  ar: [
+    "راسلنا عبر واتساب وأخبرنا بما تحتاجه.",
+    "نرسل لك قائمة المستندات والسعر الكامل.",
+    "أرسل لنا صور مستنداتك.",
+    "ننجز المعاملة ونبلغك عبر واتساب في كل خطوة.",
+  ],
+};

@@ -1,26 +1,396 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+ * Design tokens
+ * ------------------------------------------------------------------------ */
+@theme {
+  --color-navy: #0e2a47;
+  --color-navy-dark: #0a1e33;
+  --color-gold: #f2c14e;
+  --color-wa: #128c7e;
+  --color-wa-dark: #0d6f64;
+  --color-cream: #f6f3ee;
+  --color-line: #e7e2d8;
+  --color-ink: #111827;
+  --color-body: #374151;
+  --color-muted: #4b5563;
+
+  --font-sans:
+    var(--font-manrope), var(--font-plex-arabic), ui-sans-serif, system-ui, "Segoe UI", Tahoma,
+    sans-serif;
+
+  --radius-card: 18px;
+  --radius-btn: 14px;
+  --radius-tile: 12px;
+
+  --shadow-card: 0 2px 0 #e7e2d8;
+  --shadow-card-hover: 0 6px 0 #e7e2d8;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------ */
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background: #ffffff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  @media (min-width: 768px) {
+    body {
+      font-size: 18px;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-navy);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* Arabic letters need more room between lines and no tight tracking */
+  html[lang="ar"] h1,
+  html[lang="ar"] h2,
+  html[lang="ar"] h3,
+  html[lang="ar"] h4 {
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+
+  html[lang="ar"] body {
+    line-height: 1.8;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Visible focus ring for keyboard users */
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .on-navy :focus-visible {
+    outline-color: var(--color-gold);
+  }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------------------------------------------------------------------------
+ * Components
+ * ------------------------------------------------------------------------ */
+@layer components {
+  /* Page width: max 1200px of content */
+  .wrap {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 20px;
+  }
+
+  .section {
+    padding-block: 56px;
+  }
+
+  @media (min-width: 768px) {
+    .section {
+      padding-block: 76px;
+    }
+  }
+
+  .h1 {
+    font-size: 32px;
+    line-height: 1.15;
+  }
+
+  .h2 {
+    font-size: 28px;
+  }
+
+  @media (min-width: 768px) {
+    .h1 {
+      font-size: 56px;
+      line-height: 1.08;
+    }
+
+    .h2 {
+      font-size: 38px;
+    }
+  }
+
+  html[lang="ar"] .h1 {
+    line-height: 1.4;
+  }
+
+  .card-title {
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  .lead {
+    font-size: 18px;
+    color: var(--color-body);
+  }
+
+  @media (min-width: 768px) {
+    .lead {
+      font-size: 20px;
+    }
+  }
+
+  /* Cards: 2px border, flat bottom shadow, gentle lift on hover */
+  .card {
+    background: #ffffff;
+    border: 2px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-cream {
+    background: var(--color-cream);
+  }
+
+  .card-hover {
+    transition:
+      transform 160ms ease,
+      box-shadow 160ms ease,
+      border-color 160ms ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: #d6cfc0;
+  }
+
+  /* Buttons: at least 48px tall, large bold label */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 12px 22px;
+    border-radius: var(--radius-btn);
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  /* All chat buttons use WhatsApp green. The label is large bold text. */
+  .btn-wa {
+    background: var(--color-wa);
+    color: #ffffff;
+  }
+
+  .btn-wa:hover {
+    background: var(--color-wa-dark);
+  }
+
+  .btn-navy {
+    background: var(--color-navy);
+    color: #ffffff;
+  }
+
+  .btn-navy:hover {
+    background: var(--color-navy-dark);
+  }
+
+  .btn-outline {
+    background: #ffffff;
+    color: var(--color-navy);
+    border: 2px solid var(--color-navy);
+  }
+
+  .btn-outline:hover {
+    background: var(--color-cream);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px 6px 6px;
+    border-radius: 9999px;
+    border: 2px solid var(--color-line);
+    background: #ffffff;
+    color: var(--color-navy);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  [dir="rtl"] .pill {
+    padding: 6px 6px 6px 16px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    border: 2px solid var(--color-line);
+    background: var(--color-cream);
+    color: var(--color-navy);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .link {
+    color: var(--color-navy);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+
+  .link:hover {
+    color: var(--color-navy-dark);
+    text-decoration-color: var(--color-gold);
+  }
+
+  /* Form fields */
+  .field {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 16px;
+    border: 2px solid #6b7785;
+    border-radius: var(--radius-tile);
+    background: #ffffff;
+    color: var(--color-ink);
+    font: inherit;
+  }
+
+  .field::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+
+  .field:focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 2px;
+    border-color: var(--color-navy);
+  }
+
+  .label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--color-navy);
+    font-weight: 700;
+  }
+
+  /* "Skip to main content" link, shown when focused */
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 12px;
+    top: -100px;
+    z-index: 100;
+    padding: 12px 18px;
+    border-radius: var(--radius-tile);
+    background: var(--color-navy);
+    color: #ffffff;
+    font-weight: 800;
+  }
+
+  .skip-link:focus {
+    top: 12px;
+  }
+
+  /* Room at the bottom on mobile so the chat bar never hides content */
+  .has-chat-bar {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 768px) {
+    .has-chat-bar {
+      padding-bottom: 0;
+    }
+  }
+
+  /* Full-screen mobile menu (a native <dialog>) */
+  .menu-dialog {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #ffffff;
+    color: var(--color-body);
+  }
+
+  .menu-dialog::backdrop {
+    background: #ffffff;
+  }
+
+  /* Long text pages (privacy, terms, service details) */
+  .prose-simple > * + * {
+    margin-top: 14px;
+  }
+
+  .prose-simple h2 {
+    margin-top: 40px;
+    font-size: 24px;
+  }
+
+  @media (min-width: 768px) {
+    .prose-simple h2 {
+      font-size: 28px;
+    }
+  }
 }

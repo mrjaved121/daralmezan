@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { categories, getServicesByCategory } from "@/data/services";
+import { routing } from "@/i18n/routing";
+import { pick } from "@/lib/format";
+import { pageMetadata } from "@/lib/seo";
+import CtaBand from "@/components/CtaBand";
+import PageHero from "@/components/PageHero";
+import ServiceCard from "@/components/ServiceCard";
+import ServiceFilter from "@/components/ServiceFilter";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/services">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) return {};
+  const t = await getTranslations("Meta");
+  return pageMetadata({
+    locale,
+    path: "/services",
+    title: t("servicesTitle"),
+    description: t("servicesDescription"),
+  });
+}
+
+export default async function ServicesPage({ params }: PageProps<"/[locale]/services">) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+
+  const t = await getTranslations("ServicesPage");
+  const tn = await getTranslations("Nav");
+  const th = await getTranslations("Home");
+
+  const sections = categories.map((category) => ({
+    id: category.id,
+    content: (
+      <section aria-labelledby={`cat-${category.id}`}>
+        <h2 id={`cat-${category.id}`} className="h2">
+          {pick(locale, category.titleEn, category.titleAr)}
+        </h2>
+        <p className="lead mt-2">{pick(locale, category.introEn, category.introAr)}</p>
+        <ul className="mt-6 grid gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+          {getServicesByCategory(category.id).map((service) => (
+            <li key={service.slug}>
+              <ServiceCard service={service} locale={locale} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ),
+  }));
+
+  return (
+    <>
+      <PageHero
+        locale={locale}
+        title={t("h1")}
+        sub={t("sub")}
+        crumbs={[{ label: tn("services"), path: "/services" }]}
+      />
+
+      <section className="section bg-white">
+        <div className="wrap">
+          <ServiceFilter
+            label={t("filterLabel")}
+            allLabel={t("filterAll")}
+            chips={categories.map((category) => ({
+              id: category.id,
+              label: pick(locale, category.titleEn, category.titleAr),
+            }))}
+            sections={sections}
+          />
+        </div>
+      </section>
+
+      <CtaBand locale={locale} title={th("ctaTitle")} text={th("ctaText")} />
+    </>
+  );
+}
