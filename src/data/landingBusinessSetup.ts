@@ -24,52 +24,60 @@ export type LandingCopy = {
   metaTitle: string;
   metaDescription: string;
 
+  /** Name of the page. Used in the footer link, the breadcrumb and for search engines. */
+  pageName: string;
+
   /* Top of the page */
   eyebrow: string;
-  h1: string;
-  /** The last words of `h1`. They get the green underline. */
-  h1Mark: string;
-  heroLine: string;
-  lead: string;
+  /** The main heading (H1). */
+  heroTitle: string;
+  /** The last word or words of `heroTitle`. They are shown in green. */
+  heroMark: string;
+  heroSub: string;
+  /** Three short promises under the text, each with an icon. */
+  heroTrust: { icon: IconKey; text: string }[];
   /** Text on the green WhatsApp buttons. */
   cta: string;
   /** Shorter button text for narrow phone screens. */
   ctaShort: string;
-  secondary: string;
   /** The message that opens in WhatsApp. It tells you the lead came from this page. */
   whatsappMessage: string;
-  trust: string[];
-  /** `{languages}` is replaced with the languages from `src/config/site.ts`. */
-  languagesLine: string;
 
-  /* Quote form */
+  /* Consultation form */
   formTitle: string;
-  formIntro: string;
-  typeLabel: string;
-  typeChoose: string;
-  typeOptions: string[];
-  typeOther: string;
-  messageLabel: string;
-  messagePlaceholder: string;
+  formName: string;
+  formPhone: string;
+  /** First line of the activity list. */
+  formActivity: string;
+  activityOptions: string[];
+  activityOther: string;
+  routeLabel: string;
+  routeOptions: string[];
+  formSubmit: string;
+  formNote: string;
   /** Parts of the WhatsApp message built by the form. */
   msgIntro: string;
   msgPhone: string;
-  msgType: string;
+  msgActivity: string;
+  msgRoute: string;
   /**
    * Line added to a form message when the visitor came from a tagged advert
    * (?utm_campaign=name in the address). `{ref}` is the campaign name.
    */
   msgRef: string;
 
-  /* Company types */
-  typesEyebrow: string;
+  /* Company types. The first two are shown as large cards, the third as a line under them. */
   typesTitle: string;
   typesSub: string;
+  /** Button under the cards. It leads to the quick questions. */
+  routesCta: string;
   /** One short paragraph that says what business setup is. Search engines and AI assistants quote it. */
   about: string;
   types: {
     icon: IconKey;
     title: string;
+    /** One or two sentences under the title. */
+    summary: string;
     bestFor: string;
     points: string[];
     /** Text on the card's WhatsApp button, and the message it opens. */
@@ -85,7 +93,6 @@ export type LandingCopy = {
   compareNote: string;
 
   /* Quick questions. The visitor taps the answers, with no typing. */
-  quickEyebrow: string;
   quickTitle: string;
   quickText: string;
   /** `short` is the word used for the answer in the WhatsApp message. */
@@ -102,10 +109,9 @@ export type LandingCopy = {
   included: { title: string; text: string }[];
 
   /* Steps */
-  stepsEyebrow: string;
   stepsTitle: string;
   stepsSub: string;
-  steps: { title: string; text: string }[];
+  steps: { icon: IconKey; title: string; text: string }[];
 
   /* Documents and cost */
   docsTitle: string;
@@ -117,7 +123,6 @@ export type LandingCopy = {
   costCta: string;
 
   /* Questions */
-  faqEyebrow: string;
   faqTitle: string;
   faq: { question: string; answer: string }[];
 
@@ -126,10 +131,12 @@ export type LandingCopy = {
   notePrivate: string;
   noteDirect: string;
   noteLinkLabel: string;
+  /** Sentence before the link to the official Dubai guide (Invest in Dubai). */
+  noteGuide: string;
+  noteGuideLabel: string;
   noteFees: string;
 
   /* Links to other services */
-  relatedEyebrow: string;
   relatedTitle: string;
   relatedText: string;
   /** Name of the link to the "Business Setup" service page, which is about Dubai. */
@@ -140,6 +147,7 @@ export type LandingCopy = {
   /* Last call to action */
   endTitle: string;
   endText: string;
+  endCta: string;
 };
 
 /** Official UAE Government page about business. Shown in the note near the end. */
@@ -148,53 +156,76 @@ export const officialBusinessUrl = {
   ar: "https://u.ae/ar/information-and-services/business",
 };
 
+/** Official Dubai guide to setting up a business (Department of Economy and Tourism). */
+export const investInDubaiUrl = {
+  en: "https://www.investindubai.gov.ae/en/business-setup",
+  ar: "https://www.investindubai.gov.ae/ar/business-setup",
+};
+
 export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
   en: {
-    metaTitle: "Business Setup in UAE: Mainland & Free Zone",
+    metaTitle: "UAE Business Setup & Dubai Company Formation",
     metaDescription:
-      "Start your company in the UAE: mainland, free zone or offshore. We handle the trade licence from start to finish. Get a full quote on WhatsApp.",
+      "Business setup and company formation in Dubai and across the UAE: mainland or free zone. Free consultation, clear fees and a full quote on WhatsApp.",
 
-    eyebrow: "Mainland · Free zone · Offshore",
-    h1: "Business setup in the UAE",
-    h1Mark: "in the UAE",
-    heroLine: "Your trade licence, from start to finish.",
-    lead: "Tell us what your business will do. We suggest the right company type, prepare the papers and get your trade licence. You see the full price before you pay.",
-    cta: "Get a free quote on WhatsApp",
-    ctaShort: "Get a free quote",
-    secondary: "See the steps",
-    whatsappMessage:
-      "Hello, I saw your UAE business setup page. I want to start a company. Please send me the options and the full price.",
-    trust: [
-      "Full price before you pay",
-      "Government fees shown separately",
-      "One person handles your file",
+    pageName: "Business setup in the UAE",
+
+    eyebrow: "Business setup in UAE",
+    heroTitle: "Start Your Business in the UAE with Confidence",
+    heroMark: "Confidence",
+    heroSub:
+      "Mainland or free zone? Get clear guidance, document support and a transparent quote for your business setup.",
+    // TODO owner: confirm the first consultation is free of charge
+    heroTrust: [
+      { icon: "headset", text: "Free consultation" },
+      { icon: "layers", text: "Clear service fees" },
+      { icon: "fileText", text: "Government fees shown separately" },
     ],
-    languagesLine: "We speak {languages}",
+    cta: "Get a free consultation on WhatsApp",
+    ctaShort: "Get a free consultation",
+    whatsappMessage:
+      "Hello, I saw your UAE business setup page. I would like a free consultation about starting a company.",
 
-    formTitle: "Get your free quote",
-    formIntro: "Tell us a little about your plan. WhatsApp opens with your details ready to send.",
-    typeLabel: "Company type",
-    typeChoose: "Choose a type",
-    typeOptions: ["Mainland company", "Free zone company", "Offshore company"],
-    typeOther: "Not sure. Please advise me",
-    messageLabel: "What will your business do?",
-    messagePlaceholder: "Example: online shop for clothes, two partners",
+    formTitle: "Get Your Free Business Setup Consultation",
+    formName: "Your name",
+    formPhone: "Phone / WhatsApp",
+    formActivity: "Your planned business activity",
+    activityOptions: [
+      "General trading or import and export",
+      "E-commerce or online shop",
+      "Consulting or professional services",
+      "IT and technology",
+      "Restaurant or café",
+      "Construction and contracting",
+      "Real estate",
+      "Beauty salon or spa",
+      "Transport and logistics",
+    ],
+    activityOther: "Another activity or not sure yet",
+    routeLabel: "Preferred setup route",
+    routeOptions: ["Mainland", "Free Zone", "Not sure"],
+    formSubmit: "Get My Free Consultation",
+    formNote:
+      "WhatsApp opens with your details ready to send. We use them only to reply about your business setup.",
     msgIntro:
-      "Hello, my name is {name}. I saw your UAE business setup page and I want to start a company.",
+      "Hello, my name is {name}. I saw your UAE business setup page and I would like a free consultation.",
     msgPhone: "Phone: {phone}",
-    msgType: "Company type: {service}",
+    msgActivity: "Business activity: {activity}",
+    msgRoute: "Preferred route: {route}",
     msgRef: "Advert: {ref}",
 
-    typesEyebrow: "Your options",
-    typesTitle: "Three ways to set up a company in the UAE",
+    typesTitle: "Choose the right setup route",
     typesSub:
-      "Not sure which one fits? Tell us what you plan to do and we explain it in plain words.",
+      "The best option for you depends on your business activity, where your customers are and how you plan to work.",
+    routesCta: "Help me choose",
     about:
-      "Business setup in the UAE has four parts: you choose the company type (mainland, free zone or offshore), reserve a trade name, get the approvals, and receive your trade licence from the licensing authority. {brand} is a private company in Dubai. We prepare this file and submit it for you.",
+      "Business setup, also called company formation, in the UAE has four parts: you choose the company type (mainland, free zone or offshore), reserve a trade name, get the approvals, and receive your trade licence from the licensing authority. {brand} is a private company in Dubai. We prepare this file and submit it for you.",
     types: [
       {
         icon: "building",
         title: "Mainland company",
+        summary:
+          "Ideal if you want to do business across the UAE, work with government and private clients, and have more freedom in how you operate.",
         bestFor: "For shops, restaurants, contracting and any business that sells inside the UAE.",
         points: [
           "Licensed by the economic department of the emirate, such as DET in Dubai",
@@ -207,8 +238,10 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
           "Hello, I saw your UAE business setup page. I want to open a mainland company. Please send me the steps and the full price.",
       },
       {
-        icon: "globe",
+        icon: "city",
         title: "Free zone company",
+        summary:
+          "A popular option for trading, online business and consulting, often with a simpler setup, 100% foreign ownership and a shared desk instead of a full office.",
         bestFor: "For trading, online business, consulting and services for clients abroad.",
         points: [
           "Licensed by the free zone's own authority",
@@ -223,6 +256,8 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       {
         icon: "shield",
         title: "Offshore company",
+        summary:
+          "For holding property, shares or other assets, and for business outside the UAE. It does not give residence visas.",
         bestFor: "For holding property, shares or other assets, and for international business.",
         points: [
           "Registered with an offshore authority, such as JAFZA Offshore or RAK ICC",
@@ -284,8 +319,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     compareNote:
       "This table is a general guide. Rules differ between emirates, free zones and activities, and they change. We check the rules for your activity before you pay.",
 
-    quickEyebrow: "Quick quote",
-    quickTitle: "Not sure which one? Answer 3 quick questions",
+    quickTitle: "Not sure which route? Answer 3 quick questions",
     quickText:
       "Tap your answers. WhatsApp opens with them ready to send. We reply with the company type that fits and the full price.",
     quickQuestions: [
@@ -341,33 +375,37 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       },
     ],
 
-    stepsEyebrow: "5 simple steps",
-    stepsTitle: "How we set up your company",
-    stepsSub: "Most of the work is done on WhatsApp.",
+    stepsTitle: "We guide you through the setup",
+    stepsSub: "A simple, clear process from your first message to your business licence.",
     steps: [
       {
-        title: "Tell us your plan",
-        text: "Message us what your business will do. We suggest mainland, free zone or offshore and send you the full price.",
+        icon: "chat",
+        title: "Discuss your activity",
+        text: "Share your business idea and what you need.",
       },
       {
-        title: "Send your documents",
-        text: "Send photos of your passport and the other papers on WhatsApp.",
+        icon: "scale",
+        title: "Compare setup options",
+        text: "Get the right recommendation: mainland or free zone.",
       },
       {
-        title: "Name and first approval",
-        text: "We reserve the company name and get the first approval.",
+        icon: "fileText",
+        title: "Prepare documents",
+        text: "We guide you on the documents you need.",
       },
       {
-        title: "Company papers and office",
-        text: "We prepare the company agreement and the office or desk contract.",
+        icon: "monitorCheck",
+        title: "Name reservation and initial approval",
+        text: "We reserve your trade name and get the approvals needed.",
       },
       {
-        title: "Receive your licence",
-        text: "You pay the government fees and receive your trade licence. Then we can help with visas and the bank account.",
+        icon: "certificate",
+        title: "Licence and next steps",
+        text: "Receive your licence and our help with what comes next, such as visas and a bank account.",
       },
     ],
 
-    docsTitle: "Documents to start",
+    docsTitle: "Documents to prepare",
     costTitle: "What does it cost?",
     costText:
       "The price depends on your activity, the company type, the number of visas and the office you choose. So there is no single price for everyone.",
@@ -382,13 +420,18 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "You see the full price before you pay. Government fees are set by the authorities and can change.",
     costCta: "Ask for my price",
 
-    faqEyebrow: "FAQ",
-    faqTitle: "Questions about business setup in the UAE",
+    faqTitle: "Frequently asked questions",
     faq: [
       {
-        question: "How much does business setup in the UAE cost?",
+        question: "Mainland or free zone: which one is better?",
         answer:
-          "There is no single price. The cost depends on four things: your activity, the company type, the number of visas and the office you choose. Your quote lists our service fee and the government fees separately, so you see the full price before you pay.",
+          "It depends on your work. A mainland company can trade anywhere in the UAE. A free zone company is often simpler and can cost less, but it has limits on trading inside the UAE. Tell us about your business and we explain the best choice.",
+      },
+      {
+        // TODO owner: confirm the consultation is free and what you send after it
+        question: "What happens during the free consultation?",
+        answer:
+          "You tell us on WhatsApp what your business will do, where your customers will be and how many visas you need. We explain the mainland and free zone options for your activity, list the documents and send a quote with our fee and the government fees shown separately. The consultation is free, and you decide later whether to go ahead.",
       },
       {
         question: "How long does it take to set up a company in the UAE?",
@@ -397,14 +440,20 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       },
       {
         // TODO owner: confirm this matches the current ownership rules for the activities you handle
+        question: "Do I need a local partner?",
+        answer:
+          "For a free zone company, no. For most mainland activities, a foreign owner no longer needs a UAE national partner and can own 100% of the company. A few activities still have special rules. We check your activity and tell you before you start.",
+      },
+      {
+        question: "How much does business setup in the UAE cost?",
+        answer:
+          "There is no single price. The cost depends on four things: your activity, the company type, the number of visas and the office you choose. Your quote lists our service fee and the government fees separately, so you see the full price before you pay.",
+      },
+      {
+        // TODO owner: confirm this matches the current ownership rules for the activities you handle
         question: "Can a foreigner own 100% of a company in the UAE?",
         answer:
           "Yes, in most cases. Free zone companies are 100% foreign owned. For most mainland activities a foreign owner can also hold 100%. A few activities still have special rules. We check your activity and tell you before you start.",
-      },
-      {
-        question: "Mainland or free zone: which one is better?",
-        answer:
-          "It depends on your work. A mainland company can trade anywhere in the UAE. A free zone company is often simpler and can cost less, but it has limits on trading inside the UAE. Tell us about your business and we explain the best choice.",
       },
       {
         question: "What is a trade licence?",
@@ -446,59 +495,81 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     noteDirect:
       "You can apply for a trade licence yourself, directly with the licensing authority. Official information is on the UAE Government website:",
     noteLinkLabel: "u.ae: Business (official platform of the UAE Government)",
+    noteGuide:
+      "For Dubai, the Department of Economy and Tourism explains mainland and free zone setup step by step:",
+    noteGuideLabel: "Invest in Dubai: Business set-up (official guide)",
     noteFees:
       "If you use our service, you pay our service fee in addition to the government fees. We show both separately in your quote before you pay.",
 
-    relatedEyebrow: "After your licence",
     relatedTitle: "Services you may need next",
     relatedText: "The same team can handle these for your new company.",
     relatedDubai: "Business setup in Dubai",
     fromService: "Comparing the whole country? See business setup in the UAE: mainland, free zone and offshore",
 
-    endTitle: "Ready to start your company?",
-    endText: "Send us a message. We reply with your options and the full price.",
+    endTitle: "Ready to Set Up Your Business in the UAE?",
+    endText: "Book your free consultation on WhatsApp and get clear guidance before you start.",
+    endCta: "Get a Free Consultation",
   },
 
   ar: {
-    metaTitle: "تأسيس شركة في الإمارات: بر رئيسي ومناطق حرة",
+    metaTitle: "تأسيس شركة في الإمارات ودبي: بر رئيسي ومناطق حرة",
     metaDescription:
-      "أسّس شركتك في الإمارات: البر الرئيسي أو المنطقة الحرة أو أوفشور. نتولى الرخصة التجارية من البداية إلى النهاية. اطلب عرض سعر كاملاً عبر واتساب.",
+      "تأسيس الشركات في دبي وجميع أنحاء الإمارات: البر الرئيسي أو المنطقة الحرة. استشارة مجانية ورسوم واضحة وعرض سعر كامل عبر واتساب.",
 
-    eyebrow: "البر الرئيسي · المنطقة الحرة · أوفشور",
-    h1: "تأسيس الشركات في الإمارات",
-    h1Mark: "في الإمارات",
-    heroLine: "رخصتك التجارية من البداية إلى النهاية.",
-    lead: "أخبرنا عن نشاط شركتك. نقترح عليك نوع الشركة الأنسب، ونجهّز الأوراق، ونستخرج رخصتك التجارية. وترى السعر الكامل قبل أن تدفع.",
-    cta: "اطلب عرض سعر مجاناً عبر واتساب",
-    ctaShort: "اطلب عرض سعر مجاناً",
-    secondary: "شاهد الخطوات",
+    pageName: "تأسيس الشركات في الإمارات",
+
+    eyebrow: "تأسيس الشركات في الإمارات",
+    heroTitle: "ابدأ عملك في الإمارات بثقة",
+    heroMark: "بثقة",
+    heroSub:
+      "البر الرئيسي أم المنطقة الحرة؟ احصل على إرشاد واضح، ومساعدة في المستندات، وعرض سعر شفاف لتأسيس شركتك.",
+    heroTrust: [
+      { icon: "headset", text: "استشارة مجانية" },
+      { icon: "layers", text: "رسوم خدمة واضحة" },
+      { icon: "fileText", text: "الرسوم الحكومية تُعرض منفصلة" },
+    ],
+    cta: "احصل على استشارة مجانية عبر واتساب",
+    ctaShort: "احصل على استشارة مجانية",
     whatsappMessage:
-      "مرحباً، شاهدت صفحة تأسيس الشركات في الإمارات وأريد تأسيس شركة. أرجو إرسال الخيارات والسعر الكامل.",
-    trust: ["السعر الكامل قبل الدفع", "الرسوم الحكومية تُعرض منفصلة", "شخص واحد يتابع ملفك"],
-    languagesLine: "نتحدث {languages}",
+      "مرحباً، شاهدت صفحة تأسيس الشركات في الإمارات. أرغب في استشارة مجانية حول تأسيس شركة.",
 
-    formTitle: "اطلب عرض السعر مجاناً",
-    formIntro: "أخبرنا قليلاً عن خطتك. سيُفتح واتساب وفيه بياناتك جاهزة للإرسال.",
-    typeLabel: "نوع الشركة",
-    typeChoose: "اختر النوع",
-    typeOptions: ["شركة في البر الرئيسي", "شركة في منطقة حرة", "شركة أوفشور"],
-    typeOther: "لست متأكداً، أرجو النصيحة",
-    messageLabel: "ما نشاط شركتك؟",
-    messagePlaceholder: "مثال: متجر إلكتروني للملابس، شريكان",
-    msgIntro: "مرحباً، اسمي {name}. شاهدت صفحة تأسيس الشركات في الإمارات وأريد تأسيس شركة.",
+    formTitle: "احصل على استشارة مجانية لتأسيس شركتك",
+    formName: "اسمك",
+    formPhone: "الهاتف / واتساب",
+    formActivity: "نشاطك التجاري المخطط له",
+    activityOptions: [
+      "التجارة العامة أو الاستيراد والتصدير",
+      "التجارة الإلكترونية أو متجر إلكتروني",
+      "الاستشارات أو الخدمات المهنية",
+      "تقنية المعلومات والتكنولوجيا",
+      "مطعم أو مقهى",
+      "البناء والمقاولات",
+      "العقارات",
+      "صالون تجميل أو سبا",
+      "النقل والخدمات اللوجستية",
+    ],
+    activityOther: "نشاط آخر أو لم أحدّد بعد",
+    routeLabel: "مسار التأسيس المفضّل",
+    routeOptions: ["البر الرئيسي", "المنطقة الحرة", "لست متأكداً"],
+    formSubmit: "احصل على استشارتك المجانية",
+    formNote: "سيُفتح واتساب وفيه بياناتك جاهزة للإرسال. نستخدمها فقط للرد عليك بشأن تأسيس شركتك.",
+    msgIntro: "مرحباً، اسمي {name}. شاهدت صفحة تأسيس الشركات في الإمارات وأرغب في استشارة مجانية.",
     msgPhone: "الهاتف: {phone}",
-    msgType: "نوع الشركة: {service}",
+    msgActivity: "النشاط التجاري: {activity}",
+    msgRoute: "المسار المفضّل: {route}",
     msgRef: "الإعلان: {ref}",
 
-    typesEyebrow: "خياراتك",
-    typesTitle: "ثلاث طرق لتأسيس شركة في الإمارات",
-    typesSub: "لست متأكداً أيها يناسبك؟ أخبرنا بما تنوي القيام به ونشرح لك الأمر بكلمات بسيطة.",
+    typesTitle: "اختر مسار التأسيس المناسب",
+    typesSub: "يعتمد الخيار الأنسب لك على نشاطك التجاري، ومكان عملائك، وطريقة عملك.",
+    routesCta: "ساعدني في الاختيار",
     about:
       "تأسيس شركة في الإمارات يمرّ بأربع مراحل: تختار نوع الشركة (البر الرئيسي أو المنطقة الحرة أو أوفشور)، ثم تحجز الاسم التجاري، ثم تحصل على الموافقات، ثم تستلم رخصتك التجارية من الجهة المرخِّصة. {brand} شركة خاصة في دبي. نجهّز هذا الملف ونقدّمه عنك.",
     types: [
       {
         icon: "building",
         title: "شركة في البر الرئيسي",
+        summary:
+          "مناسبة إذا أردت العمل في جميع أنحاء الإمارات، والتعامل مع الجهات الحكومية وعملاء القطاع الخاص، ومرونة أكبر في إدارة عملك.",
         bestFor: "للمحلات والمطاعم والمقاولات وكل نشاط يبيع داخل الإمارات.",
         points: [
           "ترخّصها الدائرة الاقتصادية في الإمارة، مثل دائرة الاقتصاد والسياحة في دبي",
@@ -511,8 +582,10 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
           "مرحباً، شاهدت صفحة تأسيس الشركات في الإمارات وأريد تأسيس شركة في البر الرئيسي. أرجو إرسال الخطوات والسعر الكامل.",
       },
       {
-        icon: "globe",
+        icon: "city",
         title: "شركة في منطقة حرة",
+        summary:
+          "خيار شائع للتجارة والأعمال الإلكترونية والاستشارات، وغالباً بإجراءات أبسط وتملّك أجنبي بنسبة 100% ومكتب مشترك بدلاً من مكتب كامل.",
         bestFor: "للتجارة والأعمال الإلكترونية والاستشارات والخدمات لعملاء خارج الدولة.",
         points: [
           "ترخّصها سلطة المنطقة الحرة نفسها",
@@ -527,6 +600,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       {
         icon: "shield",
         title: "شركة أوفشور",
+        summary: "لتملّك العقارات أو الأسهم أو الأصول الأخرى، وللأعمال خارج الإمارات. لا تمنح تأشيرات إقامة.",
         bestFor: "لتملّك العقارات أو الأسهم أو الأصول الأخرى، وللأعمال الدولية.",
         points: [
           "تُسجَّل لدى سلطة أوفشور، مثل جافزا أوفشور أو راك آيسك (RAK\u00A0ICC)",
@@ -584,8 +658,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     compareNote:
       "هذا الجدول دليل عام. تختلف القواعد بين الإمارات والمناطق الحرة والأنشطة، وقد تتغيّر. نتحقق من قواعد نشاطك قبل أن تدفع.",
 
-    quickEyebrow: "عرض سعر سريع",
-    quickTitle: "لست متأكداً من النوع المناسب؟ أجب عن 3 أسئلة سريعة",
+    quickTitle: "لست متأكداً من المسار المناسب؟ أجب عن 3 أسئلة سريعة",
     quickText:
       "اختر إجاباتك بالضغط عليها. سيُفتح واتساب وفيه إجاباتك جاهزة للإرسال. نردّ عليك بنوع الشركة المناسب والسعر الكامل.",
     quickQuestions: [
@@ -641,33 +714,37 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       },
     ],
 
-    stepsEyebrow: "5 خطوات بسيطة",
-    stepsTitle: "كيف نؤسس شركتك",
-    stepsSub: "معظم العمل يتم عبر واتساب.",
+    stepsTitle: "نرافقك في كل خطوة من التأسيس",
+    stepsSub: "إجراءات بسيطة وواضحة من رسالتك الأولى حتى استلام رخصتك التجارية.",
     steps: [
       {
-        title: "أخبرنا بخطتك",
-        text: "راسلنا وأخبرنا عن نشاط شركتك. نقترح عليك البر الرئيسي أو المنطقة الحرة أو الأوفشور ونرسل لك السعر الكامل.",
+        icon: "chat",
+        title: "ناقش نشاطك",
+        text: "أخبرنا بفكرة مشروعك وما تحتاج إليه.",
       },
       {
-        title: "أرسل مستنداتك",
-        text: "أرسل صور جواز سفرك وباقي الأوراق عبر واتساب.",
+        icon: "scale",
+        title: "قارن خيارات التأسيس",
+        text: "احصل على التوصية المناسبة: البر الرئيسي أو المنطقة الحرة.",
       },
       {
-        title: "الاسم والموافقة المبدئية",
-        text: "نحجز الاسم التجاري ونحصل على الموافقة المبدئية.",
+        icon: "fileText",
+        title: "جهّز المستندات",
+        text: "نرشدك إلى المستندات المطلوبة.",
       },
       {
-        title: "أوراق الشركة والمكتب",
-        text: "نجهّز عقد التأسيس وعقد المكتب أو المكتب المشترك.",
+        icon: "monitorCheck",
+        title: "حجز الاسم والموافقة المبدئية",
+        text: "نحجز اسمك التجاري ونحصل على الموافقات اللازمة.",
       },
       {
-        title: "استلم رخصتك",
-        text: "تدفع الرسوم الحكومية وتستلم رخصتك التجارية. بعدها نساعدك في التأشيرات والحساب البنكي.",
+        icon: "certificate",
+        title: "الرخصة والخطوات التالية",
+        text: "تستلم رخصتك ونساعدك فيما بعدها، مثل التأشيرات والحساب البنكي.",
       },
     ],
 
-    docsTitle: "المستندات المطلوبة للبدء",
+    docsTitle: "المستندات المطلوب تجهيزها",
     costTitle: "كم تكلّف؟",
     costText:
       "يعتمد السعر على نشاطك ونوع الشركة وعدد التأشيرات والمكتب الذي تختاره. لذلك لا يوجد سعر واحد للجميع.",
@@ -681,13 +758,17 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     costEnd: "ترى السعر الكامل قبل أن تدفع. الرسوم الحكومية تحدّدها الجهات المختصة وقد تتغيّر.",
     costCta: "اسأل عن سعري",
 
-    faqEyebrow: "أسئلة شائعة",
-    faqTitle: "أسئلة عن تأسيس الشركات في الإمارات",
+    faqTitle: "الأسئلة الشائعة",
     faq: [
       {
-        question: "كم تكلفة تأسيس شركة في الإمارات؟",
+        question: "البر الرئيسي أم المنطقة الحرة: أيهما أفضل؟",
         answer:
-          "لا يوجد سعر واحد. تعتمد التكلفة على أربعة أمور: نشاطك، ونوع الشركة، وعدد التأشيرات، والمكتب الذي تختاره. عرض السعر يبيّن رسوم خدمتنا والرسوم الحكومية منفصلتين، فترى السعر الكامل قبل أن تدفع.",
+          "يعتمد ذلك على طبيعة عملك. شركة البر الرئيسي يمكنها العمل في أي مكان داخل الإمارات. شركة المنطقة الحرة غالباً أبسط وقد تكون أقل تكلفة، لكن عليها قيود في التعامل داخل الدولة. أخبرنا عن نشاطك ونشرح لك الخيار الأنسب.",
+      },
+      {
+        question: "ماذا يحدث خلال الاستشارة المجانية؟",
+        answer:
+          "تخبرنا عبر واتساب عن نشاط شركتك، ومكان عملائك، وعدد التأشيرات التي تحتاج إليها. نشرح لك خيارات البر الرئيسي والمنطقة الحرة المناسبة لنشاطك، ونرسل قائمة المستندات وعرض سعر يبيّن رسوم خدمتنا والرسوم الحكومية منفصلة. الاستشارة مجانية، والقرار بعدها لك.",
       },
       {
         question: "كم يستغرق تأسيس شركة في الإمارات؟",
@@ -695,14 +776,19 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
           "يعتمد ذلك على نوع الشركة ونشاطك. بعض الرخص تصدر سريعاً، وبعضها يحتاج إلى موافقات إضافية ويستغرق وقتاً أطول. نخبرك بالمدة المتوقعة قبل الدفع.",
       },
       {
+        question: "هل أحتاج إلى شريك مواطن؟",
+        answer:
+          "في شركات المنطقة الحرة لا. وفي معظم أنشطة البر الرئيسي لم يعد المستثمر الأجنبي بحاجة إلى شريك مواطن، ويمكنه تملّك الشركة بنسبة 100%. تبقى لبعض الأنشطة شروط خاصة. نتحقق من نشاطك ونخبرك قبل أن تبدأ.",
+      },
+      {
+        question: "كم تكلفة تأسيس شركة في الإمارات؟",
+        answer:
+          "لا يوجد سعر واحد. تعتمد التكلفة على أربعة أمور: نشاطك، ونوع الشركة، وعدد التأشيرات، والمكتب الذي تختاره. عرض السعر يبيّن رسوم خدمتنا والرسوم الحكومية منفصلتين، فترى السعر الكامل قبل أن تدفع.",
+      },
+      {
         question: "هل يمكن للأجنبي تملّك شركة في الإمارات بنسبة 100%؟",
         answer:
           "نعم، في معظم الحالات. شركات المناطق الحرة مملوكة للأجانب بنسبة 100%. وفي معظم أنشطة البر الرئيسي يمكن للمستثمر الأجنبي التملّك بنسبة 100% أيضاً. تبقى لبعض الأنشطة شروط خاصة. نتحقق من نشاطك ونخبرك قبل أن تبدأ.",
-      },
-      {
-        question: "البر الرئيسي أم المنطقة الحرة: أيهما أفضل؟",
-        answer:
-          "يعتمد ذلك على طبيعة عملك. شركة البر الرئيسي يمكنها العمل في أي مكان داخل الإمارات. شركة المنطقة الحرة غالباً أبسط وقد تكون أقل تكلفة، لكن عليها قيود في التعامل داخل الدولة. أخبرنا عن نشاطك ونشرح لك الخيار الأنسب.",
       },
       {
         question: "ما هي الرخصة التجارية؟",
@@ -741,16 +827,18 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     noteDirect:
       "يمكنك التقدّم بطلب الرخصة التجارية بنفسك مباشرةً لدى الجهة المرخِّصة. المعلومات الرسمية متوفرة على موقع حكومة الإمارات:",
     noteLinkLabel: "u.ae: الشركات والأعمال (المنصة الرسمية لحكومة الإمارات)",
+    noteGuide: "وفي دبي، تشرح دائرة الاقتصاد والسياحة خطوات التأسيس في البر الرئيسي والمناطق الحرة:",
+    noteGuideLabel: "استثمر في دبي: تأسيس الشركات (الدليل الرسمي)",
     noteFees:
       "إذا استخدمت خدمتنا، فستدفع رسوم خدمتنا إضافةً إلى الرسوم الحكومية. نعرض الاثنين منفصلين في عرض السعر قبل أن تدفع.",
 
-    relatedEyebrow: "بعد الرخصة",
     relatedTitle: "خدمات قد تحتاج إليها بعد ذلك",
     relatedText: "الفريق نفسه يتولى هذه الخدمات لشركتك الجديدة.",
     relatedDubai: "تأسيس شركة في دبي",
     fromService: "تقارن بين خيارات الدولة كلها؟ اقرأ عن تأسيس الشركات في الإمارات: البر الرئيسي والمنطقة الحرة والأوفشور",
 
-    endTitle: "مستعد لتأسيس شركتك؟",
-    endText: "أرسل لنا رسالة. نردّ عليك بالخيارات والسعر الكامل.",
+    endTitle: "مستعد لتأسيس شركتك في الإمارات؟",
+    endText: "احجز استشارتك المجانية عبر واتساب واحصل على إرشاد واضح قبل أن تبدأ.",
+    endCta: "احصل على استشارة مجانية",
   },
 };

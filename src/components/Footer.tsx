@@ -24,7 +24,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
 
   const pages = [
     { href: href(locale, "/services"), label: t("allServices") },
-    { href: href(locale, "/business-setup-uae"), label: landingBusinessSetup[locale].h1 },
+    { href: href(locale, "/business-setup-uae"), label: landingBusinessSetup[locale].pageName },
     { href: href(locale, "/prices"), label: tn("prices") },
     { href: href(locale, "/how-it-works"), label: tn("howItWorks") },
     { href: href(locale, "/about"), label: tn("about") },

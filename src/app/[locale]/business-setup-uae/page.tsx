@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { contact } from "@/config/site";
-import { landingBusinessSetup, officialBusinessUrl } from "@/data/landingBusinessSetup";
+import dubaiSkyline from "@/assets/images/dubai-skyline.webp";
+import {
+  investInDubaiUrl,
+  landingBusinessSetup,
+  officialBusinessUrl,
+} from "@/data/landingBusinessSetup";
 import { getService } from "@/data/services";
 import { routing } from "@/i18n/routing";
-import { brandName, formatPrice, href, languagesList, pick } from "@/lib/format";
+import { brandName, formatPrice, href, pick } from "@/lib/format";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
 import {
   absoluteUrl,
   breadcrumbJsonLd,
@@ -17,17 +23,13 @@ import {
   webPageJsonLd,
 } from "@/lib/seo";
 import CheckList from "@/components/CheckList";
-import ContactForm from "@/components/ContactForm";
-import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
-import Icon from "@/components/Icon";
+import Icon, { WhatsAppIcon } from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LastChecked from "@/components/LastChecked";
 import MobileChatBar from "@/components/MobileChatBar";
 import QuickQuote from "@/components/QuickQuote";
-import SectionHeading from "@/components/SectionHeading";
-import SkylinePanel from "@/components/SkylinePanel";
-import Steps from "@/components/Steps";
+import SetupConsultForm from "@/components/SetupConsultForm";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
 /**
@@ -65,14 +67,47 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** Puts the green underline under the last words of the title. */
-function MarkedTitle({ title, mark }: { title: string; mark: string }) {
+/** Short green line under a heading. */
+function GreenBar({ center = false }: { center?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`mt-4 block h-1 w-14 rounded-full bg-green ${center ? "mx-auto" : ""}`}
+    />
+  );
+}
+
+/** Centred section heading: title, one line of text, green line. */
+function Heading({ id, title, text }: { id: string; title: string; text?: string }) {
+  return (
+    <div className="mx-auto max-w-3xl text-center">
+      <h2 id={id} className="section-title">
+        {title}
+      </h2>
+      {text ? <p className="mt-3 text-lg leading-relaxed text-muted">{text}</p> : null}
+      <GreenBar center />
+    </div>
+  );
+}
+
+/** The hero title, with its last words in green and a swoosh under them. */
+function HeroTitle({ title, mark }: { title: string; mark: string }) {
   const start = title.lastIndexOf(mark);
   if (start === -1) return title;
   return (
     <>
       {title.slice(0, start)}
-      <span className="underline-green">{mark}</span>
+      <span className="relative inline-block text-green-bright ltr:italic">
+        {mark}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 200 12"
+          preserveAspectRatio="none"
+          className="absolute inset-x-0 -bottom-1 h-2.5 w-full text-green rtl:-scale-x-100"
+        >
+          <path d="M2 9 C 60 2, 140 2, 198 6" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        </svg>
+      </span>
     </>
   );
 }
@@ -82,23 +117,14 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
 
   const copy = landingBusinessSetup[locale];
-  const tContact = await getTranslations("ContactPage");
   const tService = await getTranslations("ServicePage");
-  const tFooter = await getTranslations("Footer");
+  const tCommon = await getTranslations("Common");
 
   const brand = brandName(locale);
   const fill = (text: string) => text.replaceAll("{brand}", brand);
   const service = getService("business-setup");
   const documents = service ? service.documentsNeeded[locale] : [];
-  const licensedBy = pick(locale, contact.licensedBy, contact.licensedByAr);
-
-  // Button text: the short form on narrow phones, the full form from 640px up.
-  const ctaText = (
-    <>
-      <span className="sm:hidden">{copy.ctaShort}</span>
-      <span className="max-sm:hidden">{copy.cta}</span>
-    </>
-  );
+  const [mainland, freeZone, offshore] = copy.types;
 
   const faqItems = copy.faq.map((item) => ({
     question: fill(item.question),
@@ -122,108 +148,171 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
     ];
   });
 
-  const trust = [
-    ...copy.trust,
-    copy.languagesLine.replace("{languages}", languagesList(locale)),
-    ...(licensedBy ? [tFooter("licensedBy", { name: licensedBy })] : []),
-  ];
-
   return (
     <div data-landing="business-setup-uae">
-      {/* 1. Offer on one side, quote form on the Dubai photo */}
-      <section className="bg-white" aria-labelledby="hero-title">
-        <div className="grid lg:grid-cols-2">
-          <div className="split-start flex flex-col justify-center py-12 lg:py-14">
-            <p className="eyebrow">{copy.eyebrow}</p>
-            <h1 id="hero-title" className="h-hero mt-4">
-              <MarkedTitle title={copy.h1} mark={copy.h1Mark} />
+      {/* 1. Dubai photo, offer and consultation form */}
+      <section className="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="hero-title">
+        {/* In Arabic the photo and the shading are mirrored, so the text side stays dark. */}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 rtl:-scale-x-100">
+          <Image
+            src={dubaiSkyline}
+            alt=""
+            fill
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+            className="object-cover object-[62%_35%]"
+          />
+          <div className="absolute inset-0 bg-navy/80 lg:bg-transparent lg:bg-linear-to-r lg:from-navy lg:from-25% lg:via-navy/75 lg:via-50% lg:to-navy/5" />
+        </div>
+
+        {/* Phones: text, form, then the three promises. Wide screens: text and promises left, form right. */}
+        <div className="wrap grid gap-x-12 gap-y-8 pt-10 pb-20 lg:grid-cols-[minmax(0,1fr)_27rem] lg:grid-rows-[1fr_auto] lg:pt-16 lg:pb-28">
+          <div className="lg:self-end">
+            <p className="flex items-center gap-4 text-sm font-bold tracking-[0.25em] uppercase rtl:tracking-normal">
+              {copy.eyebrow}
+              <span aria-hidden="true" className="h-0.5 w-14 shrink-0 rounded-full bg-green" />
+            </p>
+            <h1 id="hero-title" className="h-hero mt-5 max-w-xl lg:text-[3.5rem]">
+              <HeroTitle title={copy.heroTitle} mark={copy.heroMark} />
             </h1>
-            <p className="mt-6 text-xl font-bold text-green-ink sm:text-2xl">{copy.heroLine}</p>
-            <p className="lead mt-5">{copy.lead}</p>
-            <div className="mt-8 flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <WhatsAppButton locale={locale} message={copy.whatsappMessage}>
-                {ctaText}
-              </WhatsAppButton>
-              <a
-                href="#steps"
-                className="inline-flex min-h-11 items-center justify-center gap-2 px-1 font-bold hover:text-green-ink"
-              >
-                {copy.secondary}
-                <Icon name="arrowRight" size={18} className="rtl:rotate-180" />
-              </a>
-            </div>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold">
-              {trust.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <Icon name="check" size={18} strokeWidth={3} className="shrink-0 text-green-ink" />
-                  {item}
-                </li>
-              ))}
-            </ul>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/90 sm:text-xl">
+              {copy.heroSub}
+            </p>
+            {/* Second way in. Phones have the WhatsApp bar at the bottom instead. */}
+            <a
+              href={buildWhatsAppLink(copy.whatsappMessage, locale)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn mt-7 border border-white/40 text-white transition-colors hover:border-white hover:bg-white/10 max-sm:hidden"
+            >
+              <WhatsAppIcon size={22} className="shrink-0 text-green-bright" />
+              {tCommon("chatOnWhatsApp")}
+              <span className="sr-only"> ({tCommon("newTab")})</span>
+            </a>
           </div>
 
-          <SkylinePanel>
-            <div id="quote" className="w-full max-w-lg rounded-xl bg-white p-5 shadow-2xl sm:p-7">
-              <h2 className="text-2xl">{copy.formTitle}</h2>
-              <p className="mt-1.5 mb-5 text-muted">{copy.formIntro}</p>
-              <ContactForm
+          <ul className="grid max-w-xl gap-4 self-start sm:grid-cols-3 sm:gap-0 lg:row-start-2">
+              {copy.heroTrust.map((item, index) => (
+                <li
+                  key={item.text}
+                  className={`flex items-center gap-3 text-sm leading-snug font-semibold sm:px-4 sm:first:ps-0 ${index > 0 ? "sm:border-s sm:border-white/25" : ""}`}
+                >
+                  <Icon name={item.icon} size={30} strokeWidth={1.75} className="shrink-0 text-green-bright" />
+                  {item.text}
+                </li>
+              ))}
+          </ul>
+
+          <div
+            id="quote"
+            className="rounded-2xl bg-white p-6 text-navy shadow-2xl sm:p-8 max-lg:row-start-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center"
+          >
+            <h2 id="consult-title" className="text-2xl leading-snug">
+              {copy.formTitle}
+            </h2>
+            <GreenBar />
+            <div className="mt-6">
+              <SetupConsultForm
                 locale={locale}
                 formName="business_setup_uae"
-                services={copy.typeOptions}
+                activities={copy.activityOptions}
+                routes={copy.routeOptions}
                 labels={{
-                  name: tContact("name"),
-                  phone: tContact("phoneField"),
-                  service: copy.typeLabel,
-                  serviceChoose: copy.typeChoose,
-                  serviceOther: copy.typeOther,
-                  message: copy.messageLabel,
-                  messagePlaceholder: copy.messagePlaceholder,
-                  submit: tContact("submit"),
-                  note: tContact("formNote"),
+                  title: copy.formTitle,
+                  name: copy.formName,
+                  phone: copy.formPhone,
+                  activity: copy.formActivity,
+                  activityOther: copy.activityOther,
+                  route: copy.routeLabel,
+                  submit: copy.formSubmit,
+                  note: copy.formNote,
                   msgIntro: copy.msgIntro,
                   msgPhone: copy.msgPhone,
-                  msgService: copy.msgType,
+                  msgActivity: copy.msgActivity,
+                  msgRoute: copy.msgRoute,
                   msgRef: copy.msgRef,
                 }}
               />
             </div>
-          </SkylinePanel>
+          </div>
         </div>
+
+        {/* Green wave at the bottom edge */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1440 90"
+          preserveAspectRatio="none"
+          className="absolute inset-x-0 -bottom-px h-10 w-full rtl:-scale-x-100 lg:h-16"
+        >
+          <path d="M0 52 C 360 98, 860 0, 1440 34 L1440 90 L0 90 Z" fill="#1faa4f" />
+          <path d="M0 66 C 380 104, 880 22, 1440 54 L1440 90 L0 90 Z" fill="#ffffff" />
+        </svg>
       </section>
 
-      {/* 2. Mainland, free zone or offshore */}
-      <section className="section bg-surface" aria-labelledby="types-title">
+      {/* 2. Mainland or free zone */}
+      <section className="section bg-white" aria-labelledby="types-title">
         <div className="wrap">
-          <SectionHeading
-            id="types-title"
-            eyebrow={copy.typesEyebrow}
-            title={copy.typesTitle}
-            subtitle={copy.typesSub}
-          />
-          <p className="mx-auto mt-6 max-w-3xl text-center leading-relaxed">{fill(copy.about)}</p>
-          <ul className="mt-10 grid gap-5 lg:grid-cols-3">
-            {copy.types.map((type) => (
-              <li key={type.title} className="card flex flex-col p-6 shadow-card sm:p-8">
-                <span aria-hidden="true" className="icon-tile">
-                  <Icon name={type.icon} size={24} />
-                </span>
-                <h3 className="mt-5 text-2xl">{type.title}</h3>
-                <p className="mt-3 leading-relaxed font-semibold">{type.bestFor}</p>
-                <CheckList items={type.points} className="mt-4 mb-6" />
-                <WhatsAppButton
-                  locale={locale}
-                  message={type.message}
-                  size="sm"
-                  className="mt-auto w-full"
+          <Heading id="types-title" title={copy.typesTitle} text={copy.typesSub} />
+          <p className="mx-auto mt-6 max-w-3xl text-center leading-relaxed text-muted">
+            {fill(copy.about)}
+          </p>
+
+          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+            {[mainland, freeZone].map((type) => (
+              <li
+                key={type.title}
+                className="card relative flex flex-col gap-5 overflow-hidden p-6 shadow-card sm:flex-row sm:p-8"
+              >
+                {/* Green corner, as in the brand artwork */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 160 48"
+                  className="absolute start-0 top-0 h-12 w-40 text-green rtl:-scale-x-100"
                 >
-                  {type.cta}
-                </WhatsAppButton>
+                  <path d="M0 0 H160 C 96 4, 36 16, 0 48 Z" fill="currentColor" />
+                </svg>
+                <span aria-hidden="true" className="relative mt-4 shrink-0 text-green-ink sm:mt-6">
+                  <Icon name={type.icon} size={72} strokeWidth={1.4} />
+                </span>
+                <div className="sm:border-s sm:border-line sm:ps-6">
+                  <h3 className="text-2xl">{type.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted">{type.summary}</p>
+                  <CheckList items={type.points} className="mt-4 text-sm" />
+                </div>
               </li>
             ))}
           </ul>
 
+          {/* The third option, for holding companies */}
+          <div className="card mt-6 flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
+            <span aria-hidden="true" className="icon-tile">
+              <Icon name={offshore.icon} size={24} />
+            </span>
+            <div className="flex-1">
+              <h3 className="text-lg">{offshore.title}</h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted">{offshore.summary}</p>
+            </div>
+            <WhatsAppButton
+              locale={locale}
+              message={offshore.message}
+              size="sm"
+              variant="green"
+              className="shrink-0 bg-white! text-green-ink! ring-1 ring-green-ink hover:bg-green-soft!"
+            >
+              {offshore.cta}
+            </WhatsAppButton>
+          </div>
+
+          <div className="mt-10 flex justify-center">
+            <a href="#help" className="btn btn-green w-full px-10 sm:w-auto">
+              {copy.routesCta}
+              <Icon name="arrowRight" size={20} className="shrink-0 rtl:rotate-180" />
+            </a>
+          </div>
+
           {/* The same facts as a table. Phones scroll it sideways inside its box. */}
-          <h3 id="compare-title" className="mt-14 text-center text-2xl">
+          <h3 id="compare-title" className="mt-16 text-center text-2xl">
             {copy.compareTitle}
           </h3>
           <div
@@ -247,7 +336,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
               </thead>
               <tbody>
                 {copy.compareRows.map((row) => (
-                  <tr key={row.label} className="border-t border-line align-top">
+                  <tr key={row.label} className="border-t border-line align-top even:bg-surface/60">
                     <th scope="row" className="w-1/5 p-4 text-start">
                       {row.label}
                     </th>
@@ -267,15 +356,10 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 2b. Three taps, no typing: the fastest way to ask */}
-      <section className="section bg-white" aria-labelledby="quick-title">
+      {/* 3. "Help me choose": three taps, no typing */}
+      <section id="help" className="section bg-surface" aria-labelledby="quick-title">
         <div className="wrap">
-          <SectionHeading
-            id="quick-title"
-            eyebrow={copy.quickEyebrow}
-            title={copy.quickTitle}
-            subtitle={copy.quickText}
-          />
+          <Heading id="quick-title" title={copy.quickTitle} text={copy.quickText} />
           <div className="mt-10">
             <QuickQuote
               locale={locale}
@@ -293,7 +377,44 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 3. What we do for the client */}
+      {/* 4. Steps */}
+      <section id="steps" className="section bg-green-soft/45" aria-labelledby="steps-title">
+        <div className="wrap">
+          <Heading id="steps-title" title={copy.stepsTitle} text={copy.stepsSub} />
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
+            {copy.steps.map((step, index) => (
+              <li key={step.title} className="relative text-center">
+                <div className="relative mx-auto grid size-20 place-items-center rounded-full bg-white text-green-ink shadow-card">
+                  <Icon name={step.icon} size={34} strokeWidth={1.6} />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -start-1.5 -top-1.5 grid size-8 place-items-center rounded-full bg-green-ink text-sm font-bold text-white ring-4 ring-white"
+                  >
+                    {index + 1}
+                  </span>
+                </div>
+                {index < copy.steps.length - 1 ? (
+                  <Icon
+                    name="arrowRight"
+                    size={22}
+                    className="absolute top-[1.75rem] -end-[1.4rem] hidden text-green-ink/70 lg:block rtl:rotate-180"
+                  />
+                ) : null}
+                <h3 className="mt-5 text-lg leading-snug">{step.title}</h3>
+                <p className="mx-auto mt-2 max-w-60 text-sm leading-relaxed text-muted">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12 flex justify-center">
+            <WhatsAppButton locale={locale} message={copy.whatsappMessage} className="w-full sm:w-auto">
+              <span className="sm:hidden">{copy.ctaShort}</span>
+              <span className="max-sm:hidden">{copy.cta}</span>
+            </WhatsAppButton>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. What we do for the client */}
       <section className="bg-white" aria-labelledby="included-title">
         <div className="grid lg:grid-cols-2">
           <div className="split-start flex flex-col justify-center bg-navy py-14 text-white lg:py-24">
@@ -302,14 +423,6 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
               {copy.includedTitle}
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-on-navy">{copy.includedText}</p>
-            <WhatsAppButton
-              locale={locale}
-              message={copy.whatsappMessage}
-              variant="bright"
-              className="mt-8 w-full sm:w-auto sm:self-start"
-            >
-              {ctaText}
-            </WhatsAppButton>
           </div>
           <ul className="split-end grid content-center gap-4 py-14 sm:grid-cols-2 lg:py-24">
             {copy.included.map((item) => (
@@ -330,96 +443,75 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 4. Steps */}
-      <section id="steps" className="section bg-surface" aria-labelledby="steps-title">
-        <div className="wrap">
-          <SectionHeading
-            id="steps-title"
-            eyebrow={copy.stepsEyebrow}
-            title={copy.stepsTitle}
-            subtitle={copy.stepsSub}
-          />
-          <div className="mt-10">
-            <Steps steps={copy.steps} />
-          </div>
-          <div className="mt-10 flex justify-center">
-            <WhatsAppButton
-              locale={locale}
-              message={copy.whatsappMessage}
-              className="w-full sm:w-auto"
-            >
-              {ctaText}
-            </WhatsAppButton>
-          </div>
-        </div>
-      </section>
+      {/* 6. Documents and cost on one side, questions on the other */}
+      <div className="section bg-white pt-0 lg:pt-0">
+        <div className="wrap grid gap-14 border-t border-line pt-16 lg:grid-cols-2 lg:gap-0 lg:pt-24">
+          <div className="lg:pe-12">
+            <section aria-labelledby="docs-title">
+              <h2 id="docs-title" className="text-3xl">
+                {copy.docsTitle}
+              </h2>
+              <GreenBar />
+              <ul className="card mt-7 divide-y divide-line shadow-card">
+                {documents.map((item) => (
+                  <li key={item} className="flex items-center gap-3.5 px-5 py-3.5">
+                    <span
+                      aria-hidden="true"
+                      className="grid size-6 shrink-0 place-items-center rounded-full bg-green-ink text-white"
+                    >
+                      <Icon name="check" size={14} strokeWidth={3.5} />
+                    </span>
+                    <span className="leading-snug">{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm leading-relaxed text-muted">{tService("docsNote")}</p>
+            </section>
 
-      {/* 5. Documents and cost */}
-      <div className="section">
-        <div className="wrap grid gap-5 md:grid-cols-2">
-          <section aria-labelledby="docs-title" className="card p-6 shadow-card sm:p-8">
-            <span aria-hidden="true" className="icon-tile">
-              <Icon name="fileText" size={24} />
-            </span>
-            <h2 id="docs-title" className="mt-5 text-2xl">
-              {copy.docsTitle}
-            </h2>
-            <CheckList items={documents} className="mt-3" />
-            <p className="mt-5 rounded-lg bg-surface p-4 text-sm leading-relaxed">
-              {tService("docsNote")}
-            </p>
-          </section>
+            <section aria-labelledby="cost-title" className="card mt-10 p-6 shadow-card sm:p-8">
+              <span aria-hidden="true" className="icon-tile">
+                <Icon name="receipt" size={24} />
+              </span>
+              <h2 id="cost-title" className="mt-5 text-2xl">
+                {copy.costTitle}
+              </h2>
+              {/* The starting fee shows only when `priceFrom` is set for "business-setup". */}
+              {service && service.priceFrom !== null ? (
+                <p className="mt-3 text-lg font-bold text-green-ink">
+                  {tService("priceFrom", { price: formatPrice(service.priceFrom) })}
+                </p>
+              ) : null}
+              <p className="mt-3 leading-relaxed text-muted">{copy.costText}</p>
+              <p className="mt-4 font-semibold">{copy.costListTitle}</p>
+              <CheckList items={copy.costList} className="mt-3" />
+              <p className="mt-5 rounded-lg bg-surface p-4 text-sm leading-relaxed">{copy.costEnd}</p>
+              <WhatsAppButton
+                locale={locale}
+                message={copy.whatsappMessage}
+                size="sm"
+                className="mt-6 w-full sm:w-auto"
+              >
+                {copy.costCta}
+              </WhatsAppButton>
+            </section>
+          </div>
 
-          <section aria-labelledby="cost-title" className="card p-6 shadow-card sm:p-8">
-            <span aria-hidden="true" className="icon-tile">
-              <Icon name="receipt" size={24} />
-            </span>
-            <h2 id="cost-title" className="mt-5 text-2xl">
-              {copy.costTitle}
+          <section aria-labelledby="landing-faq-title" className="lg:border-s lg:border-line lg:ps-12">
+            <h2 id="landing-faq-title" className="text-3xl">
+              {copy.faqTitle}
             </h2>
-            {/* The starting fee shows only when `priceFrom` is set for "business-setup". */}
-            {service && service.priceFrom !== null ? (
-              <p className="mt-3 text-lg font-bold text-green-ink">
-                {tService("priceFrom", { price: formatPrice(service.priceFrom) })}
-              </p>
-            ) : null}
-            <p className="mt-3 leading-relaxed text-muted">{copy.costText}</p>
-            <p className="mt-4 font-semibold">{copy.costListTitle}</p>
-            <CheckList items={copy.costList} className="mt-3" />
-            <p className="mt-5 rounded-lg bg-surface p-4 text-sm leading-relaxed">{copy.costEnd}</p>
-            <WhatsAppButton
-              locale={locale}
-              message={copy.whatsappMessage}
-              className="mt-6 w-full sm:w-auto"
-            >
-              {copy.costCta}
-            </WhatsAppButton>
+            <GreenBar />
+            <div className="mt-7">
+              <Faq items={faqItems} openFirst />
+            </div>
           </section>
         </div>
       </div>
 
-      {/* 6. Questions */}
-      <section className="section bg-surface" aria-labelledby="landing-faq-title">
-        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
-          <div>
-            <p className="eyebrow">{copy.faqEyebrow}</p>
-            <h2 id="landing-faq-title" className="section-title mt-3">
-              {copy.faqTitle}
-            </h2>
-          </div>
-          <Faq items={faqItems} openFirst />
-        </div>
-      </section>
-
       {/* 7. Other services: links into the rest of the site */}
-      <section className="section bg-white" aria-labelledby="related-title">
+      <section className="section bg-surface" aria-labelledby="related-title">
         <div className="wrap">
-          <SectionHeading
-            id="related-title"
-            eyebrow={copy.relatedEyebrow}
-            title={copy.relatedTitle}
-            subtitle={copy.relatedText}
-          />
+          <Heading id="related-title" title={copy.relatedTitle} text={copy.relatedText} />
           <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
               <li key={item.slug}>
@@ -446,41 +538,75 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
       </section>
 
       {/* 8. Who we are, in plain words. Advertising platforms expect this on the page. */}
-      <section className="bg-surface py-12" aria-labelledby="note-title">
+      <section className="bg-white py-12" aria-labelledby="note-title">
         <div className="wrap">
-          <div className="max-w-3xl">
-            <h2 id="note-title" className="text-xl">
-              {copy.noteTitle}
-            </h2>
-            <p className="mt-3 leading-relaxed text-muted">{fill(copy.notePrivate)}</p>
-            <p className="mt-3 leading-relaxed text-muted">
-              {copy.noteDirect}{" "}
-              <a
-                href={officialBusinessUrl[locale]}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link inline-flex min-h-11 items-center"
-              >
-                {copy.noteLinkLabel}
-              </a>
-            </p>
-            <p className="mt-3 leading-relaxed text-muted">{copy.noteFees}</p>
-            <LastChecked locale={locale} className="mt-3 text-sm leading-relaxed text-muted" />
+          <div className="flex max-w-3xl gap-4">
+            <Icon name="shield" size={26} className="mt-0.5 shrink-0 text-green-ink" />
+            <div>
+              <h2 id="note-title" className="text-xl">
+                {copy.noteTitle}
+              </h2>
+              <p className="mt-3 leading-relaxed text-muted">{fill(copy.notePrivate)}</p>
+              <p className="mt-3 leading-relaxed text-muted">
+                {copy.noteDirect}{" "}
+                <a
+                  href={officialBusinessUrl[locale]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link inline-flex min-h-11 items-center"
+                >
+                  {copy.noteLinkLabel}
+                </a>
+              </p>
+              <p className="mt-3 leading-relaxed text-muted">
+                {copy.noteGuide}{" "}
+                <a
+                  href={investInDubaiUrl[locale]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link inline-flex min-h-11 items-center"
+                >
+                  {copy.noteGuideLabel}
+                </a>
+              </p>
+              <p className="mt-3 leading-relaxed text-muted">{copy.noteFees}</p>
+              <LastChecked locale={locale} className="mt-3 text-sm leading-relaxed text-muted" />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 9. Last call to action */}
-      <CtaBand
-        locale={locale}
-        variant="navy"
-        title={copy.endTitle}
-        text={copy.endText}
-        message={copy.whatsappMessage}
-      />
+      {/* 9. Last call to action, on the skyline. The footer below starts with a line. */}
+      <section
+        className="relative isolate overflow-hidden border-b border-white/15 bg-navy text-white"
+        aria-labelledby="end-title"
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-y-0 end-0 -z-10 w-full opacity-35 [mask-image:linear-gradient(to_right,transparent,black_70%)] md:w-1/2 rtl:-scale-x-100"
+        >
+          <Image src={dubaiSkyline} alt="" fill sizes="50vw" className="object-cover object-[50%_30%]" />
+        </div>
+        <div className="wrap flex flex-col items-center gap-8 py-12 text-center lg:flex-row lg:gap-10 lg:py-16 lg:text-start">
+          <div className="flex-1">
+            <h2 id="end-title" className="text-2xl sm:text-3xl">
+              {copy.endTitle}
+            </h2>
+            <p className="mt-2 text-lg leading-relaxed text-on-navy">{copy.endText}</p>
+          </div>
+          <WhatsAppButton
+            locale={locale}
+            message={copy.whatsappMessage}
+            variant="bright"
+            className="w-full shrink-0 sm:w-auto"
+          >
+            {copy.endCta}
+          </WhatsAppButton>
+        </div>
+      </section>
 
       {/* Phones: the bar at the bottom opens WhatsApp with this page's message */}
-      <MobileChatBar locale={locale} message={copy.whatsappMessage} label={copy.ctaShort} />
+      <MobileChatBar locale={locale} message={copy.whatsappMessage} />
 
       {/* Structured data for search engines and AI assistants */}
       <JsonLd
@@ -496,16 +622,16 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
         data={landingServiceJsonLd({
           locale,
           path: PATH,
-          name: copy.h1,
+          name: copy.pageName,
           description: copy.metaDescription,
-          options: copy.types.map((type) => ({ name: type.title, description: type.bestFor })),
+          options: copy.types.map((type) => ({ name: type.title, description: type.summary })),
           priceFrom: service ? service.priceFrom : null,
         })}
       />
       <JsonLd
         data={breadcrumbJsonLd([
           { name: brand, url: absoluteUrl(locale, "/") },
-          { name: copy.h1, url: absoluteUrl(locale, PATH) },
+          { name: copy.pageName, url: absoluteUrl(locale, PATH) },
         ])}
       />
       <JsonLd data={faqJsonLd(faqItems)} />

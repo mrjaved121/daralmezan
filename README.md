@@ -198,9 +198,13 @@ How it differs from the other pages:
   language switch, the WhatsApp button and the legal lines stay.
 - Every button opens WhatsApp with a message that starts "I saw your UAE
   business setup page", so you know the enquiry came from an advert.
-- A visitor can ask in three ways: the quote form at the top, the "3 quick
-  questions" box (taps only, no typing) and a WhatsApp button in every part of
-  the page, including one for each company type.
+- A visitor can ask in three ways: the free consultation form at the top
+  (name, phone, business activity and preferred route: mainland or free zone),
+  the "3 quick questions" box behind the "Help me choose" button (taps only, no
+  typing) and the WhatsApp buttons, including the bar fixed to the bottom of
+  phone screens.
+- The page links to the official guides (u.ae and Invest in Dubai), so a
+  visitor and an advert reviewer can check the mainland and free zone facts.
 - Google can list it. It is in the sitemap and in the files for AI assistants,
   it has its own structured data (service, questions, breadcrumb), and the
   footer of every page links to it. It is about the whole UAE. The "Business
@@ -225,7 +229,7 @@ sent with them.
 | Event | When |
 | --- | --- |
 | `whatsapp_click` | A visitor taps any WhatsApp button or link |
-| `generate_lead` | A visitor sends a form. On this page `form_name` is `business_setup_uae` (quote form) or `business_setup_quick` (quick questions) |
+| `generate_lead` | A visitor sends a form. On this page `form_name` is `business_setup_uae` (consultation form) or `business_setup_quick` (quick questions) |
 | `phone_click`, `email_click` | A visitor taps a call or email link |
 
 To use them as conversions:

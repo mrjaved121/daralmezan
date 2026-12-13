@@ -62,6 +62,34 @@ const paths = {
       <path d="M9 8h6M9 12h6" />
     </>
   ),
+  lock: (
+    <>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </>
+  ),
+  headset: (
+    <>
+      <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+      <rect x="3" y="14" width="4" height="6" rx="1.500" />
+      <rect x="17" y="14" width="4" height="6" rx="1.500" />
+      <path d="M19 20a3 3 0 0 1-3 2h-2" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="M12 3l9 5-9 5-9-5z" />
+      <path d="M3 12.500l9 5 9-5" />
+      <path d="M3 17l9 5 9-5" />
+    </>
+  ),
+  monitorCheck: (
+    <>
+      <rect x="3" y="4" width="18" height="12" rx="2" />
+      <path d="M8 21h8M12 16v5" />
+      <path d="M9 10l2 2 4-4" />
+    </>
+  ),
 
   // Social profiles (simple line versions, always shown next to the name)
   facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />,
@@ -101,6 +129,15 @@ const paths = {
       <path d="M16 9h2a2 2 0 0 1 2 2v10" />
       <path d="M2 21h20" />
       <path d="M8 7h4M8 11h4M8 15h4" />
+    </>
+  ),
+  city: (
+    <>
+      <path d="M3 21V9l5-3v15" />
+      <path d="M8 21V4l7 3v14" />
+      <path d="M15 21V11l6 2v8" />
+      <path d="M2 21h20" />
+      <path d="M11 9v.01M11 12v.01M11 15v.01M5.500 12v.01M5.500 15v.01M18 15v.01M18 18v.01" />
     </>
   ),
   briefcase: (

@@ -307,7 +307,7 @@ export function buildLlms(locale: Locale, full: boolean): string {
     [l.home, "/", m.Meta.homeDescription],
     [m.ServicesPage.h1, "/services", m.Meta.servicesDescription],
     [
-      landingBusinessSetup[locale].h1,
+      landingBusinessSetup[locale].pageName,
       "/business-setup-uae",
       landingBusinessSetup[locale].metaDescription,
     ],
