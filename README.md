@@ -64,6 +64,8 @@ Lines marked `// TODO owner` are the ones to fill in or confirm.
 
 **Logo:** the picture is `public/logo.webp` (880 x 160 pixels, clear background).
 To change it, replace that file with one of the same shape.
+In the navy footer the same picture is shown in one flat light gray (a CSS filter
+in `src/components/Logo.tsx`), so the new file must keep a clear background.
 
 ## Add or change a service
 
