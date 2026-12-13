@@ -311,15 +311,30 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
             </a>
           </div>
 
-          {/* The same facts as a table. Phones scroll it sideways inside its box. */}
+          {/* The same facts side by side: one card per option on phones, a table from tablets up. */}
           <h3 id="compare-title" className="mt-16 text-center text-2xl">
             {copy.compareTitle}
           </h3>
+          <div className="mt-6 grid gap-4 md:hidden">
+            {copy.compareColumns.map((column, columnIndex) => (
+              <div key={column} className="card overflow-hidden shadow-card">
+                <h4 className="bg-navy px-5 py-3 text-lg font-bold text-white">{column}</h4>
+                <dl className="divide-y divide-line">
+                  {copy.compareRows.map((row) => (
+                    <div key={row.label} className="px-5 py-3">
+                      <dt className="text-sm font-bold text-muted">{row.label}</dt>
+                      <dd className="mt-1 leading-relaxed">{row.values[columnIndex]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
           <div
             role="region"
             aria-labelledby="compare-title"
             tabIndex={0}
-            className="card mt-6 overflow-x-auto shadow-card"
+            className="card mt-6 hidden overflow-x-auto shadow-card md:block"
           >
             <table className="w-full min-w-[44rem] border-collapse text-start">
               <thead>
