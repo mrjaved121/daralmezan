@@ -7,6 +7,8 @@ type Props = {
   text: string;
   /** Ready WhatsApp message. Uses the general greeting when not set. */
   message?: string;
+  /** Override the default WhatsApp button label. */
+  buttonLabel?: string;
   /** "bar": white bar on grey (inner pages). "navy": full-width navy band (home). */
   variant?: "bar" | "navy";
   /** The section above is grey too, so no space is needed on top. */
@@ -19,6 +21,7 @@ export default function CtaBand({
   title,
   text,
   message,
+  buttonLabel,
   variant = "bar",
   joined = false,
 }: Props) {
@@ -33,7 +36,9 @@ export default function CtaBand({
             message={message}
             variant="bright"
             className="mt-8 w-full sm:w-auto"
-          />
+          >
+            {buttonLabel}
+          </WhatsAppButton>
         </div>
       </section>
     );
@@ -51,7 +56,9 @@ export default function CtaBand({
             locale={locale}
             message={message}
             className="w-full shrink-0 md:w-auto"
-          />
+          >
+            {buttonLabel}
+          </WhatsAppButton>
         </div>
       </div>
     </section>

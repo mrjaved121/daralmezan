@@ -62,6 +62,7 @@ export default async function ServicePage({ params }: Props) {
 
   const title = pick(locale, service.titleEn, service.titleAr);
   const short = pick(locale, service.shortEn, service.shortAr);
+  const isBusinessSetup = service.slug === "business-setup";
   const message = pick(locale, service.whatsappMessageEn, service.whatsappMessageAr);
   const documents = pick(locale, service.documentsNeeded.en, service.documentsNeeded.ar);
   const category = categories.find((c) => c.id === service.category);
@@ -95,16 +96,18 @@ export default async function ServicePage({ params }: Props) {
         ]}
         panel={
           <section
-            aria-labelledby="price-title"
+            aria-labelledby="service-action-title"
             className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl sm:p-8"
           >
-            <h2 id="price-title" className="text-2xl">
-              {t("priceTitle", { title })}
+            <h2 id="service-action-title" className="text-2xl">
+              {isBusinessSetup ? t("consultationTitle") : t("priceTitle", { title })}
             </h2>
             <p className="mt-4 leading-relaxed font-semibold">
-              {service.priceFrom !== null
-                ? t("priceFrom", { price: formatPrice(service.priceFrom) })
-                : t("priceAsk")}
+              {isBusinessSetup
+                ? t("consultationText")
+                : service.priceFrom !== null
+                  ? t("priceFrom", { price: formatPrice(service.priceFrom) })
+                  : t("priceAsk")}
             </p>
             <p className="mt-3 leading-relaxed text-muted">
               {service.durationDays !== null
@@ -112,7 +115,7 @@ export default async function ServicePage({ params }: Props) {
                 : t("timeAsk")}
             </p>
             <WhatsAppButton locale={locale} message={message} className="mt-6 w-full">
-              {tc("askOnWhatsApp")}
+              {isBusinessSetup ? t("consultationButton") : tc("askOnWhatsApp")}
             </WhatsAppButton>
             <p className="mt-4 text-sm leading-relaxed text-muted">{t("feesNote")}</p>
             <LastChecked locale={locale} className="mt-2 text-sm leading-relaxed text-muted" />
@@ -212,9 +215,10 @@ export default async function ServicePage({ params }: Props) {
       <CtaBand
         joined={related.length > 0}
         locale={locale}
-        title={t("ctaTitle")}
-        text={t("ctaText")}
+        title={isBusinessSetup ? t("consultationCtaTitle") : t("ctaTitle")}
+        text={isBusinessSetup ? t("consultationText") : t("ctaText")}
         message={message}
+        buttonLabel={isBusinessSetup ? t("consultationButton") : undefined}
       />
 
       <JsonLd

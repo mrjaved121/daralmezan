@@ -22,9 +22,9 @@ export type ServiceDetail = {
 export const serviceDetails: Record<string, ServiceDetail> = {
   "business-setup": {
     aboutEn:
-      "To do business in Dubai you need a trade licence. You can open a company on the mainland or in a free zone. Each choice has its own rules and costs. We help you pick the right one, reserve the name, prepare the papers and get the licence.",
+      "Starting a company in Dubai begins with choosing the right licence and setup route. Mainland and free zone options have different rules, costs and permissions. We discuss your planned activity, explain the options, help prepare the documents and guide you through the application.",
     aboutAr:
-      "لممارسة العمل التجاري في دبي تحتاج إلى رخصة تجارية. يمكنك تأسيس شركتك في البر الرئيسي أو في إحدى المناطق الحرة، ولكل خيار شروطه وتكاليفه. نساعدك على اختيار الأنسب، ونحجز الاسم التجاري، ونجهّز الأوراق، ونستخرج الرخصة.",
+      "يبدأ تأسيس الشركة في دبي باختيار الرخصة ومسار التأسيس المناسب. تختلف خيارات البر الرئيسي والمناطق الحرة في الشروط والتكاليف والصلاحيات. نناقش نشاطك المقترح، ونوضح الخيارات، ونساعدك في تجهيز المستندات ومتابعة إجراءات الطلب.",
     whoForEn: [
       "People starting their first business in Dubai",
       "Owners abroad who want a company in the UAE",
@@ -36,14 +36,14 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       "المستقلون الذين يحتاجون رخصة للعمل وإصدار الفواتير",
     ],
     stepsEn: [
-      "Tell us what your business will do. We suggest mainland or free zone and give you the full price.",
+      "Tell us what your business will do. We discuss suitable mainland or free zone options and prepare a clear quote.",
       "Send us photos of your documents on WhatsApp.",
       "We reserve the company name and get the first approval.",
       "We prepare the company agreement and the office or desk contract.",
       "You pay the government fees and receive your trade licence.",
     ],
     stepsAr: [
-      "أخبرنا عن نشاط شركتك. نقترح عليك البر الرئيسي أو المنطقة الحرة ونعطيك السعر الكامل.",
+      "أخبرنا عن نشاط شركتك. نناقش خيارات البر الرئيسي أو المنطقة الحرة المناسبة ونجهّز عرض سعر واضحاً.",
       "أرسل لنا صور مستنداتك عبر واتساب.",
       "نحجز الاسم التجاري ونحصل على الموافقة المبدئية.",
       "نجهّز عقد التأسيس وعقد المكتب أو المكتب المشترك.",
@@ -57,11 +57,22 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         aAr: "يعتمد ذلك على طبيعة عملك. شركة البر الرئيسي يمكنها العمل في أي مكان داخل الإمارات. شركة المنطقة الحرة غالباً أبسط وقد تكون أقل تكلفة، لكن عليها قيود في التعامل داخل الدولة. أخبرنا عن نشاطك ونشرح لك الخيار الأنسب.",
       },
       {
-        // TODO owner: confirm this matches the current ownership rules for the activities you handle
+        qEn: "What happens during the free consultation?",
+        aEn: "We discuss your planned activity, compare suitable mainland and free zone routes, and explain likely documents, next steps and costs. Your quote shows our service fee separately from government fees.",
+        qAr: "ماذا تشمل الاستشارة المجانية؟",
+        aAr: "نناقش نشاطك المقترح، ونقارن خيارات البر الرئيسي والمناطق الحرة المناسبة، ونوضح المستندات المتوقعة والخطوات والتكاليف. نعرض رسوم خدماتنا منفصلة عن الرسوم الحكومية في عرض السعر.",
+      },
+      {
+        qEn: "How long does it take to set up a company?",
+        aEn: "Timing depends on the business activity, licensing authority, documents and required approvals. We explain the expected timing after reviewing your case.",
+        qAr: "كم يستغرق تأسيس الشركة؟",
+        aAr: "تعتمد المدة على النشاط التجاري وجهة الترخيص والمستندات والموافقات المطلوبة. نوضح المدة المتوقعة بعد مراجعة حالتك.",
+      },
+      {
         qEn: "Do I need a local partner?",
-        aEn: "For most business activities, a foreign owner can now own 100% of a mainland company. A few activities still have special rules. We check your activity and tell you before you start.",
+        aEn: "It depends on your activity and licensing authority. Some activities may have special ownership requirements, so we check the current rules for your activity before you proceed.",
         qAr: "هل أحتاج إلى شريك محلي؟",
-        aAr: "في معظم الأنشطة التجارية يمكن للمستثمر الأجنبي الآن تملّك شركة البر الرئيسي بنسبة 100%. تبقى لبعض الأنشطة شروط خاصة. نتحقق من نشاطك ونخبرك قبل أن تبدأ.",
+        aAr: "يعتمد ذلك على نشاطك وجهة الترخيص. قد تخضع بعض الأنشطة لمتطلبات خاصة بشأن الملكية، لذلك نتحقق من الشروط الحالية لنشاطك قبل البدء.",
       },
     ],
   },

@@ -131,8 +131,8 @@ export const services: Service[] = [
     category: "company",
     titleEn: "Business Setup",
     titleAr: "تأسيس الشركات",
-    shortEn: "Open a mainland or free zone company in Dubai. We handle the licence from start to finish.",
-    shortAr: "أسّس شركتك في البر الرئيسي أو المنطقة الحرة في دبي. نتولى الرخصة من البداية إلى النهاية.",
+    shortEn: "Set up a mainland or free zone company in Dubai. Start with a free consultation and get clear next steps.",
+    shortAr: "أسّس شركتك في البر الرئيسي أو المنطقة الحرة في دبي. ابدأ باستشارة مجانية واحصل على خطوات واضحة.",
     icon: "building",
     priceFrom: null, // TODO owner: set starting fee in AED
     durationDays: null, // TODO owner: set usual time, e.g. "3–7"
@@ -156,8 +156,8 @@ export const services: Service[] = [
     },
     featured: true,
     whatsappMessageEn:
-      "Hello, I want to start a company in Dubai. Please send me the price and the documents needed.",
-    whatsappMessageAr: "مرحباً، أريد تأسيس شركة في دبي. أرجو إرسال السعر والمستندات المطلوبة.",
+      "Hello, I would like a free business setup consultation in Dubai. My planned business activity is:",
+    whatsappMessageAr: "مرحباً، أرغب في استشارة مجانية لتأسيس شركة في دبي. نشاطي التجاري المقترح هو:",
   },
   {
     slug: "municipality-services",

@@ -30,12 +30,12 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       "خدمات تعقيب المعاملات الحكومية في دبي للشركات والأفراد. ننجز التأشيرات وملفات العمل وتجديد الرخص والموافقات الحكومية عنك. راسلنا عبر واتساب.",
   },
   "business-setup": {
-    titleEn: "Business Setup in Dubai: Mainland & Free Zone",
+    titleEn: "Business Setup Dubai: Mainland or Free Zone",
     titleAr: "تأسيس شركة في دبي: البر الرئيسي والمناطق الحرة",
     descriptionEn:
-      "Start a company in Dubai, mainland or free zone. We reserve the trade name, prepare the papers and get your trade licence. Ask for a full quote on WhatsApp.",
+      "Planning a Dubai company? Get a free consultation on mainland and free zone options, documents, next steps and a clear quote. Contact us on WhatsApp.",
     descriptionAr:
-      "أسّس شركتك في دبي في البر الرئيسي أو في منطقة حرة. نحجز الاسم التجاري ونجهّز الأوراق ونستخرج الرخصة التجارية. اطلب عرض السعر الكامل عبر واتساب.",
+      "تخطط لتأسيس شركة في دبي؟ احصل على استشارة مجانية حول البر الرئيسي والمناطق الحرة والمستندات والخطوات وعرض سعر واضح. تواصل معنا عبر واتساب اليوم.",
   },
   "municipality-services": {
     titleEn: "Dubai Municipality Approvals & Ejari",
