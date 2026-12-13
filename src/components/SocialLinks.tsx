@@ -5,7 +5,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
 
 const styles = {
-  // Outlined buttons on the navy footer. WhatsApp is added at the end.
+  // Outlined buttons on the navy footer. WhatsApp and the email address are added at the end.
   footer: {
     list: "flex flex-wrap gap-3",
     link: "inline-flex min-h-11 items-center gap-2 rounded-md border border-white/25 px-4 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/10",
@@ -24,10 +24,11 @@ type SocialLinksProps = {
 
 /**
  * Links to the public profiles in src/config/site.ts (`profiles`).
- * A profile with no link is left out. With no links at all, nothing is shown.
+ * A profile with no link is left out. On the contact page, nothing is shown
+ * when no profile is filled in.
  */
 export default async function SocialLinks({ locale, variant }: SocialLinksProps) {
-  if (contact.social.length === 0) return null;
+  if (variant === "contact" && contact.social.length === 0) return null;
 
   const t = await getTranslations("Social");
   const tc = await getTranslations("Common");
@@ -56,6 +57,14 @@ export default async function SocialLinks({ locale, variant }: SocialLinksProps)
             <WhatsAppIcon size={20} />
             {t("whatsapp")}
             {newTab}
+          </a>
+        </li>
+      ) : null}
+      {variant === "footer" && contact.email ? (
+        <li>
+          <a href={`mailto:${contact.email}`} className={style.link}>
+            <Icon name="mail" size={20} />
+            <bdi dir="ltr">{contact.email}</bdi>
           </a>
         </li>
       ) : null}

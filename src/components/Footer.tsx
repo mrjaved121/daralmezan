@@ -12,7 +12,7 @@ import SocialLinks from "@/components/SocialLinks";
 
 const footerLink = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
-/** Navy footer: logo and page links, every service, social profiles, then the legal lines. */
+/** Navy footer: logo and page links, every service, social and contact links, then the legal lines. */
 export default async function Footer({ locale }: { locale: Locale }) {
   const t = await getTranslations("Footer");
   const tn = await getTranslations("Nav");
@@ -81,17 +81,15 @@ export default async function Footer({ locale }: { locale: Locale }) {
           ))}
         </nav>
 
-        {/* Social profiles from src/config/site.ts. Hidden when none is filled in, and on
+        {/* Social profiles from src/config/site.ts, then WhatsApp and email. Hidden on
             advertising landing pages (data-site-nav, see globals.css). */}
-        {contact.social.length > 0 ? (
-          <div
-            data-site-nav
-            className="mt-8 flex flex-col gap-3 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:gap-6"
-          >
-            <h2 className="eyebrow eyebrow-dark text-xs">{ts("title")}</h2>
-            <SocialLinks locale={locale} variant="footer" />
-          </div>
-        ) : null}
+        <div
+          data-site-nav
+          className="mt-8 flex flex-col gap-3 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:gap-6"
+        >
+          <h2 className="eyebrow eyebrow-dark shrink-0 text-xs">{ts("title")}</h2>
+          <SocialLinks locale={locale} variant="footer" />
+        </div>
 
         <p className="mt-8 border-t border-white/15 pt-8 text-sm leading-relaxed">
           {t("line")} {t("notGovernment", { brand })}

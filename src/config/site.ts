@@ -56,7 +56,7 @@ export const site = {
   profiles: {
     googleBusiness: "", // TODO owner: link to your Google Business Profile
     facebook: "https://www.facebook.com/profile.php?id=1468058539732582",
-    instagram: "https://www.instagram.com/daralmezanservices/",
+    instagram: "", // TODO owner: when Instagram approves the account, paste "https://www.instagram.com/daralmezanservices/"
     threads: "", // TODO owner: when the account is open, paste "https://www.threads.com/@daralmezanservices"
     linkedin: "",
     tiktok: "",
