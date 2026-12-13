@@ -52,10 +52,12 @@ export const site = {
   longitude: "", // TODO owner: e.g. "55.3095"
 
   // Your public profiles. Paste the full link. Empty ones are skipped.
+  // Every one except Google is also shown as a link in the footer and on the contact page.
   profiles: {
     googleBusiness: "", // TODO owner: link to your Google Business Profile
-    facebook: "",
-    instagram: "",
+    facebook: "https://www.facebook.com/profile.php?id=1468058539732582",
+    instagram: "https://www.instagram.com/daralmezanservices/",
+    threads: "", // TODO owner: when the account is open, paste "https://www.threads.com/@daralmezanservices"
     linkedin: "",
     tiktok: "",
     youtube: "",
@@ -111,6 +113,11 @@ function toGeo(latitude: string, longitude: string): { latitude: number; longitu
   return { latitude: lat, longitude: lng };
 }
 
+/** The profiles shown as links on the site, in the order they appear. */
+const socialOrder = ["facebook", "instagram", "threads", "linkedin", "tiktok", "youtube", "x"] as const;
+
+export type SocialId = (typeof socialOrder)[number];
+
 const whatsappDigits = site.whatsappNumber.replace(/[^\dxX]/g, "");
 const phoneClean = clean(site.phoneDisplay);
 
@@ -148,6 +155,10 @@ export const contact = {
   profiles: Object.values(site.profiles)
     .map(clean)
     .filter((link) => /^https?:\/\//.test(link)),
+  /** Social profiles that are filled in, for the footer and the contact page. */
+  social: socialOrder
+    .map((id) => ({ id, url: clean(site.profiles[id]) }))
+    .filter((profile) => /^https?:\/\//.test(profile.url)),
   googleSiteVerification: clean(site.googleSiteVerification),
   bingSiteVerification: clean(site.bingSiteVerification),
   yandexSiteVerification: clean(site.yandexSiteVerification),

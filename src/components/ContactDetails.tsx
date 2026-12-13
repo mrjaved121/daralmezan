@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/routing";
 import { pick } from "@/lib/format";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
+import SocialLinks from "@/components/SocialLinks";
 
 function DetailRow({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
@@ -22,7 +23,7 @@ function DetailRow({ icon, label, children }: { icon: ReactNode; label: string; 
 
 const detailLink = "underline-offset-4 hover:text-green-ink hover:underline";
 
-/** Phone, WhatsApp, email, address and hours. Empty values in src/config/site.ts are hidden. */
+/** Phone, WhatsApp, email, address, hours and social profiles. Empty values in src/config/site.ts are hidden. */
 export default async function ContactDetails({ locale }: { locale: Locale }) {
   const t = await getTranslations("ContactPage");
   const tc = await getTranslations("Common");
@@ -77,6 +78,12 @@ export default async function ContactDetails({ locale }: { locale: Locale }) {
       {hours ? (
         <DetailRow icon={<Icon name="clock" size={22} />} label={t("hours")}>
           {hours}
+        </DetailRow>
+      ) : null}
+
+      {contact.social.length > 0 ? (
+        <DetailRow icon={<Icon name="users" size={22} />} label={t("social")}>
+          <SocialLinks locale={locale} variant="contact" />
         </DetailRow>
       ) : null}
     </dl>

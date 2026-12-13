@@ -144,7 +144,7 @@ and AI assistants". All of them are optional. Empty values are left out.
 | `foundedYear` | The year the company started, e.g. `2019` |
 | `areasServed` | Places you serve, e.g. `["Dubai", "Sharjah"]` |
 | `latitude`, `longitude` | Office position. In Google Maps, right-click the office and copy the two numbers |
-| `profiles` | Links to your Google Business Profile, Facebook, Instagram, LinkedIn and others |
+| `profiles` | Links to your Google Business Profile, Facebook, Instagram, Threads, LinkedIn and others. Every one except Google is also shown as a link in the footer and on the contact page. Leave a profile empty until the account is open |
 | `googleSiteVerification` | Code from Google Search Console ("HTML tag" method) |
 | `bingSiteVerification` | Code from Bing Webmaster Tools ("HTML meta tag" method) |
 | `yandexSiteVerification` | Code from Yandex Webmaster (optional) |

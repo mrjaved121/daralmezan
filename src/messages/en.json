@@ -153,6 +153,17 @@
     "address": "Address",
     "hours": "Hours"
   },
+  "Social": {
+    "title": "Follow us",
+    "facebook": "Facebook",
+    "instagram": "Instagram",
+    "threads": "Threads",
+    "linkedin": "LinkedIn",
+    "tiktok": "TikTok",
+    "youtube": "YouTube",
+    "x": "X",
+    "whatsapp": "WhatsApp"
+  },
   "ServicesPage": {
     "h1": "Our services in Dubai",
     "sub": "Pick a service to see the documents you need, the steps and the price. Or just ask us on WhatsApp.",
@@ -253,6 +264,7 @@
     "email": "Email",
     "address": "Address",
     "hours": "Opening hours",
+    "social": "Social media",
     "openMap": "Open in Google Maps",
     "mapTitle": "Map showing our office",
     "formTitle": "Send us a message",
