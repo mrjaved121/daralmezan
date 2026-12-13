@@ -102,7 +102,7 @@ function businessNode(locale: Locale, description: string): Json {
     alternateName: locale === "ar" ? site.brandName : site.brandNameAr,
     description,
     url: absoluteUrl(locale, "/"),
-    logo: `${contact.siteUrl}/DarAlMezan-Logo.png`,
+    logo: `${contact.siteUrl}/logo.webp`,
     image: `${contact.siteUrl}/${locale}/opengraph-image`,
     address: {
       "@type": "PostalAddress",
@@ -255,6 +255,68 @@ export function breadcrumbJsonLd(items: { name: string; url: string }[]): Json {
       item: item.url,
     })),
   };
+}
+
+/**
+ * A service with its own landing page, offered across the UAE,
+ * e.g. /business-setup-uae. `options` are its kinds (mainland, free zone, offshore).
+ */
+export function landingServiceJsonLd(input: {
+  locale: Locale;
+  /** Path without the language, e.g. "/business-setup-uae". */
+  path: string;
+  name: string;
+  description: string;
+  options: { name: string; description: string }[];
+  priceFrom: number | null;
+}): Json {
+  const url = absoluteUrl(input.locale, input.path);
+  const data: Json = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: input.name,
+    description: input.description,
+    url,
+    serviceType: input.name,
+    areaServed: {
+      "@type": "Country",
+      name: "United Arab Emirates",
+      sameAs: "https://en.wikipedia.org/wiki/United_Arab_Emirates",
+    },
+    provider: {
+      "@type": BUSINESS_TYPE,
+      "@id": BUSINESS_ID,
+      name: brandName(input.locale),
+      url: absoluteUrl(input.locale, "/"),
+    },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: url,
+      availableLanguage: site.languages,
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: input.name,
+      itemListElement: input.options.map((option) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: option.name, description: option.description },
+      })),
+    },
+  };
+  if (input.priceFrom !== null) {
+    data.offers = {
+      "@type": "Offer",
+      priceCurrency: "AED",
+      price: input.priceFrom,
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        priceCurrency: "AED",
+        minPrice: input.priceFrom,
+      },
+    };
+  }
+  return data;
 }
 
 /** Id used for a service, so the page and the service catalogue point to the same thing. */

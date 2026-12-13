@@ -62,6 +62,9 @@ Two rules keep unfinished values away from visitors:
 
 Lines marked `// TODO owner` are the ones to fill in or confirm.
 
+**Logo:** the picture is `public/logo.webp` (880 x 160 pixels, clear background).
+To change it, replace that file with one of the same shape.
+
 ## Add or change a service
 
 Services are in `src/data/services.ts`.
@@ -179,6 +182,84 @@ No setup can promise a place in Google. These steps make sure search engines
 and AI assistants can read the site correctly. Real reviews, a complete Google
 Business Profile and useful, true content do the rest.
 
+## Advertising landing page (business setup in the UAE)
+
+A page made to bring enquiries, from adverts and from Google search. Use one of
+these addresses as the "final URL" of your adverts:
+
+- English: `https://your-domain/en/business-setup-uae`
+- Arabic: `https://your-domain/ar/business-setup-uae`
+
+How it differs from the other pages:
+
+- The site menus are hidden, so the visitor stays with the offer. The logo, the
+  language switch, the WhatsApp button and the legal lines stay.
+- Every button opens WhatsApp with a message that starts "I saw your UAE
+  business setup page", so you know the enquiry came from an advert.
+- A visitor can ask in three ways: the quote form at the top, the "3 quick
+  questions" box (taps only, no typing) and a WhatsApp button in every part of
+  the page, including one for each company type.
+- Google can list it. It is in the sitemap and in the files for AI assistants,
+  it has its own structured data (service, questions, breadcrumb), and the
+  footer of every page links to it. It is about the whole UAE. The "Business
+  Setup" service page is about Dubai. Keep it that way, so the two pages do not
+  compete for the same search.
+
+**To rank in Google:** a good page is only the start. Put the site online, add
+it to Google Search Console and send the sitemap (see "Search engines and AI assistants" above),
+keep the facts on the page true and set `lastUpdated` when you check them,
+complete your Google Business Profile, and earn links from real business
+directories and partners. Ranking takes months and nobody can promise a
+position.
+
+**Change the text:** `src/data/landingBusinessSetup.ts` (English and Arabic).
+The starting price and the document list come from the `business-setup` service
+in `src/data/services.ts`. Set `priceFrom` there to show "Our fee starts from".
+
+**Count the results.** The site sends these events to Google Tag Manager
+(`gtmId` in `src/config/site.ts`). No name, phone number or message text is
+sent with them.
+
+| Event | When |
+| --- | --- |
+| `whatsapp_click` | A visitor taps any WhatsApp button or link |
+| `generate_lead` | A visitor sends a form. On this page `form_name` is `business_setup_uae` (quote form) or `business_setup_quick` (quick questions) |
+| `phone_click`, `email_click` | A visitor taps a call or email link |
+
+To use them as conversions:
+
+1. In Google Tag Manager, add a trigger of type "Custom Event" for
+   `whatsapp_click` and one for `generate_lead`.
+2. Add a "Google Analytics: GA4 Event" tag for each, with the same event name,
+   and publish the container.
+3. In Google Analytics, mark both events as key events.
+4. In Google Ads, import them under Goals > Conversions.
+
+**Before you pay for adverts:**
+
+- The site must be live on your domain with https. An advert cannot point to a
+  page that does not open.
+- Read the page once and correct anything that is not true for your business.
+  The advert must not promise more than the page says.
+- Do not use government logos or words like "official" in adverts. The page
+  says clearly that you are a private company, that people can apply directly
+  with the authority, and that your fee is extra. Keep these lines. Google's
+  policy "Government documents and official services" asks private companies
+  for them, and may also ask you to verify your business or apply for a
+  certificate before such adverts run.
+- To follow a campaign in Google Analytics, add a tag to the address, for
+  example `?utm_source=facebook&utm_medium=paid&utm_campaign=business-setup`.
+  Google Ads adds its own tag automatically.
+- The two forms on this page add the campaign name to the WhatsApp message, as
+  a last line "Advert: business-setup". So you see which advert brought each
+  enquiry. It reads `utm_campaign` from the address and keeps only letters,
+  numbers, "-" and "_".
+
+**Another landing page:** copy the folder
+`src/app/[locale]/business-setup-uae` and the file
+`src/data/landingBusinessSetup.ts`, give both a new name and change the text.
+Keep `data-landing` on the outer `<div>`: it hides the menus.
+
 ## Put it online with Vercel
 
 1. Push this project to GitHub.
@@ -213,7 +294,8 @@ redirect to it. `siteUrl` must be the one you chose.
 ```
 src/
   app/[locale]/      pages (home, services, prices, how-it-works, about,
-                     contact, privacy, terms) and the shared layout
+                     contact, privacy, terms), the advertising landing page
+                     (business-setup-uae) and the shared layout
   app/sitemap.ts     sitemap.xml
   app/robots.ts      robots.txt
   app/llms*.txt/     text files for AI assistants (built in lib/llms.ts)

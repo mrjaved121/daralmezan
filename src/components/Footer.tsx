@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { contact } from "@/config/site";
+import { landingBusinessSetup } from "@/data/landingBusinessSetup";
 import { categories, getServicesByCategory } from "@/data/services";
 import type { Locale } from "@/i18n/routing";
 import { brandName, href, pick } from "@/lib/format";
@@ -21,6 +22,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
 
   const pages = [
     { href: href(locale, "/services"), label: t("allServices") },
+    { href: href(locale, "/business-setup-uae"), label: landingBusinessSetup[locale].h1 },
     { href: href(locale, "/prices"), label: tn("prices") },
     { href: href(locale, "/how-it-works"), label: tn("howItWorks") },
     { href: href(locale, "/about"), label: tn("about") },
@@ -32,7 +34,8 @@ export default async function Footer({ locale }: { locale: Locale }) {
       <div className="wrap py-12">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <Logo locale={locale} onDark label={tn("homeLink")} />
-          <nav aria-label={t("companyTitle")}>
+          {/* data-site-nav: hidden on advertising landing pages (see globals.css) */}
+          <nav aria-label={t("companyTitle")} data-site-nav>
             <ul className="flex flex-wrap items-center gap-x-6 font-semibold text-white">
               {pages.map((page) => (
                 <li key={page.href}>
@@ -52,6 +55,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
 
         <nav
           aria-label={t("servicesTitle")}
+          data-site-nav
           className="mt-8 grid gap-x-6 gap-y-8 border-t border-white/15 pt-8 sm:grid-cols-2 lg:grid-cols-4"
         >
           {categories.map((category) => (

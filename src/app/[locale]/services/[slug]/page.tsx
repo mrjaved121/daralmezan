@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { landingBusinessSetup } from "@/data/landingBusinessSetup";
 import { defaultSteps, serviceDetails } from "@/data/serviceDetails";
 import { serviceSeo } from "@/data/serviceSeo";
 import { categories, getRelatedServices, getService, services } from "@/data/services";
 import { routing } from "@/i18n/routing";
-import { formatPrice, pick } from "@/lib/format";
+import { formatPrice, href, pick } from "@/lib/format";
 import { faqJsonLd, pageMetadata, serviceId, serviceJsonLd, webPageJsonLd } from "@/lib/seo";
 import CheckList from "@/components/CheckList";
 import CtaBand from "@/components/CtaBand";
@@ -123,6 +125,16 @@ export default async function ServicePage({ params }: Props) {
         }
       >
         <ServiceBadges service={service} className="mt-5" />
+        {isBusinessSetup ? (
+          <p className="mt-5">
+            <Link
+              href={href(locale, "/business-setup-uae")}
+              className="link inline-flex min-h-11 items-center"
+            >
+              {landingBusinessSetup[locale].fromService}
+            </Link>
+          </p>
+        ) : null}
       </PageHero>
 
       <div className="section bg-surface">

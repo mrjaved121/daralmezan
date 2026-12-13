@@ -58,6 +58,16 @@ export const privacy: Record<"en" | "ar", LegalDoc> = {
         ],
       },
       {
+        // Describes Google Tag Manager and Google Analytics (`gtmId` in src/config/site.ts).
+        // If you remove that tag, remove this section too.
+        title: "Cookies and visit statistics",
+        paragraphs: [
+          "Our website uses Google Tag Manager and Google Analytics to count visits and to see which pages and adverts lead to enquiries. These tools use cookies and similar technology. They collect details such as the pages you open, the type of device and browser you use and your approximate location.",
+          "When you tap a WhatsApp, phone or email link or send our form, we record that it happened and on which page. We do not send your name, your phone number or the text of your message to these tools.",
+          "You can block or delete cookies in your browser settings. The site still works without them. Google handles this data under its own privacy policy.",
+        ],
+      },
+      {
         title: "Your choices",
         paragraphs: [
           "You can ask us what details we hold about you, ask us to correct them, or ask us to delete them when we no longer need them by law. To do this, contact us using the details on our Contact page.",
@@ -112,6 +122,14 @@ export const privacy: Record<"en" | "ar", LegalDoc> = {
         title: "واتساب والخدمات الأخرى",
         paragraphs: [
           "نتواصل مع معظم عملائنا عبر واتساب. الرسائل التي ترسلها هناك تخضع أيضاً لسياسة الخصوصية الخاصة بواتساب. قد يحتوي موقعنا على روابط لخدمات أخرى مثل خرائط Google، ولهذه الخدمات سياساتها الخاصة.",
+        ],
+      },
+      {
+        title: "ملفات تعريف الارتباط وإحصاءات الزيارات",
+        paragraphs: [
+          "يستخدم موقعنا Google Tag Manager و Google Analytics لإحصاء الزيارات ومعرفة الصفحات والإعلانات التي تقود إلى الاستفسارات. تستخدم هذه الأدوات ملفات تعريف الارتباط (الكوكيز) وتقنيات مشابهة، وتجمع بيانات مثل الصفحات التي تفتحها ونوع جهازك ومتصفحك وموقعك التقريبي.",
+          "عندما تضغط على رابط واتساب أو هاتف أو بريد إلكتروني أو ترسل النموذج، نسجّل أن ذلك حدث وفي أي صفحة. لا نرسل اسمك ولا رقم هاتفك ولا نص رسالتك إلى هذه الأدوات.",
+          "يمكنك حظر ملفات تعريف الارتباط أو حذفها من إعدادات متصفحك، وسيبقى الموقع يعمل من دونها. تعالج Google هذه البيانات وفق سياسة الخصوصية الخاصة بها.",
         ],
       },
       {

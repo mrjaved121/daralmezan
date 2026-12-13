@@ -454,3 +454,10 @@ html[lang="ar"] :is(h1, h2, h3, h4) {
 html[lang="ar"] .h-hero {
   line-height: 1.6;
 }
+
+/* Advertising landing pages carry data-landing. On them the site menus and the
+   general chat bar are hidden, so the visitor stays with the offer. The logo,
+   the language switch, the WhatsApp button and the legal lines stay. */
+body:has([data-landing]) [data-site-nav] {
+  display: none;
+}

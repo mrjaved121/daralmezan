@@ -39,9 +39,12 @@ export default async function Header({ locale }: { locale: Locale }) {
       <div className="wrap relative flex h-[4.5rem] items-center justify-between gap-2 sm:gap-3">
         <Logo locale={locale} label={t("homeLink")} />
 
-        <Suspense fallback={null}>
-          <DesktopNav label={t("main")} services={services} links={links} />
-        </Suspense>
+        {/* data-site-nav: hidden on advertising landing pages (see globals.css) */}
+        <div data-site-nav className="contents">
+          <Suspense fallback={null}>
+            <DesktopNav label={t("main")} services={services} links={links} />
+          </Suspense>
+        </div>
 
         <div className="flex items-center gap-1.5 sm:gap-3">
           <Suspense
@@ -55,25 +58,27 @@ export default async function Header({ locale }: { locale: Locale }) {
             {tc("chatWithUs")}
           </WhatsAppButton>
 
-          <MobileMenu
-            services={services}
-            links={links}
-            labels={{
-              open: t("openMenu"),
-              close: t("closeMenu"),
-              title: t("menuTitle"),
-              nav: t("main"),
-            }}
-            whatsapp={{
-              href: buildWhatsAppLink(tc("defaultWhatsApp"), locale),
-              label: tc("chatOnWhatsApp"),
-            }}
-            call={
-              contact.phoneHref
-                ? { href: `tel:${contact.phoneHref}`, label: tc("callUs") }
-                : null
-            }
-          />
+          <div data-site-nav className="contents">
+            <MobileMenu
+              services={services}
+              links={links}
+              labels={{
+                open: t("openMenu"),
+                close: t("closeMenu"),
+                title: t("menuTitle"),
+                nav: t("main"),
+              }}
+              whatsapp={{
+                href: buildWhatsAppLink(tc("defaultWhatsApp"), locale),
+                label: tc("chatOnWhatsApp"),
+              }}
+              call={
+                contact.phoneHref
+                  ? { href: `tel:${contact.phoneHref}`, label: tc("callUs") }
+                  : null
+              }
+            />
+          </div>
         </div>
       </div>
     </header>

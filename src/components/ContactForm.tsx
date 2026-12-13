@@ -1,13 +1,17 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { sendGTMEvent } from "@next/third-parties/google";
 import type { Locale } from "@/i18n/routing";
+import { adReference, openInNewTab } from "@/lib/lead";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
 
 type Props = {
   locale: Locale;
   services: string[];
+  /** Name sent to Google Tag Manager with the "generate_lead" event. */
+  formName?: string;
   labels: {
     name: string;
     phone: string;
@@ -22,6 +26,8 @@ type Props = {
     msgIntro: string;
     msgPhone: string;
     msgService: string;
+    /** Optional line for the advert name. "{ref}" is replaced. See adReference(). */
+    msgRef?: string;
   };
 };
 
@@ -29,7 +35,7 @@ type Props = {
  * Simple contact form with no backend. On submit it opens WhatsApp
  * with the visitor's details already typed in.
  */
-export default function ContactForm({ locale, services, labels }: Props) {
+export default function ContactForm({ locale, services, labels, formName = "contact" }: Props) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [service, setService] = useState("");
@@ -37,16 +43,19 @@ export default function ContactForm({ locale, services, labels }: Props) {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const ref = labels.msgRef ? adReference() : "";
     const lines = [
       labels.msgIntro.replace("{name}", name.trim()),
       labels.msgPhone.replace("{phone}", phone.trim()),
       service ? labels.msgService.replace("{service}", service) : "",
       message.trim(),
+      labels.msgRef && ref ? labels.msgRef.replace("{ref}", ref) : "",
     ].filter((line) => line !== "");
 
     const url = buildWhatsAppLink(lines.join("\n"), locale);
-    const opened = window.open(url, "_blank", "noopener,noreferrer");
-    if (!opened) window.location.href = url;
+    // Counts the enquiry in Google Tag Manager. No name, phone or message text is sent.
+    sendGTMEvent({ event: "generate_lead", method: "whatsapp_form", form_name: formName });
+    openInNewTab(url);
   }
 
   return (

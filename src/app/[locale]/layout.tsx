@@ -10,6 +10,7 @@ import { contact, site } from "@/config/site";
 import { isRtl, routing } from "@/i18n/routing";
 import { brandName } from "@/lib/format";
 import { siteJsonLd } from "@/lib/seo";
+import ContactClickTracker from "@/components/ContactClickTracker";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -122,7 +123,11 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <Header locale={locale} />
         <main id="main">{children}</main>
         <Footer locale={locale} />
-        <MobileChatBar locale={locale} />
+        {/* Advertising landing pages show their own bar instead (see globals.css) */}
+        <div data-site-nav className="contents">
+          <MobileChatBar locale={locale} />
+        </div>
+        <ContactClickTracker />
         {/* Who runs this site and where, for search engines and AI assistants */}
         <JsonLd data={siteJsonLd(locale, tm("homeDescription"))} />
       </body>

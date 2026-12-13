@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { sendGTMEvent } from "@next/third-parties/google";
 import type { Locale } from "@/i18n/routing";
+import { openInNewTab } from "@/lib/lead";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { WhatsAppIcon } from "@/components/Icon";
 
@@ -17,8 +19,9 @@ export default function AskBox({ locale, labels }: Props) {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const url = buildWhatsAppLink(question, locale);
-    const opened = window.open(url, "_blank", "noopener,noreferrer");
-    if (!opened) window.location.href = url;
+    // Counts the enquiry in Google Tag Manager. The question itself is not sent.
+    sendGTMEvent({ event: "generate_lead", method: "whatsapp_form", form_name: "ask" });
+    openInNewTab(url);
   }
 
   return (
