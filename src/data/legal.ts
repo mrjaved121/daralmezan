@@ -58,13 +58,14 @@ export const privacy: Record<"en" | "ar", LegalDoc> = {
         ],
       },
       {
-        // Describes Google Tag Manager and Google Analytics (`gtmId` in src/config/site.ts).
-        // If you remove that tag, remove this section too.
-        title: "Cookies and visit statistics",
+        // Describes Google Tag Manager, Google Analytics (`gtmId` in src/config/site.ts) and the
+        // Meta Pixel, which is added inside Google Tag Manager. If you remove a tool, update this section.
+        title: "Cookies, visit statistics and adverts",
         paragraphs: [
           "Our website uses Google Tag Manager and Google Analytics to count visits and to see which pages and adverts lead to enquiries. These tools use cookies and similar technology. They collect details such as the pages you open, the type of device and browser you use and your approximate location.",
+          "When we advertise on Facebook and Instagram, we also use the Meta Pixel. It tells Meta when a visitor opens our website or contacts us, so we can measure our adverts and show them to people who may need our services. Meta may connect this with your Facebook or Instagram account.",
           "When you tap a WhatsApp, phone or email link or send our form, we record that it happened and on which page. We do not send your name, your phone number or the text of your message to these tools.",
-          "You can block or delete cookies in your browser settings. The site still works without them. Google handles this data under its own privacy policy.",
+          "You can block or delete cookies in your browser settings. The site still works without them. You can also change the adverts you see in your Google account and in the advert settings of Facebook and Instagram. Google and Meta handle this data under their own privacy policies.",
         ],
       },
       {
@@ -125,11 +126,12 @@ export const privacy: Record<"en" | "ar", LegalDoc> = {
         ],
       },
       {
-        title: "ملفات تعريف الارتباط وإحصاءات الزيارات",
+        title: "ملفات تعريف الارتباط وإحصاءات الزيارات والإعلانات",
         paragraphs: [
           "يستخدم موقعنا Google Tag Manager و Google Analytics لإحصاء الزيارات ومعرفة الصفحات والإعلانات التي تقود إلى الاستفسارات. تستخدم هذه الأدوات ملفات تعريف الارتباط (الكوكيز) وتقنيات مشابهة، وتجمع بيانات مثل الصفحات التي تفتحها ونوع جهازك ومتصفحك وموقعك التقريبي.",
+          "عندما نعلن على فيسبوك وإنستغرام، نستخدم أيضاً Meta Pixel. تُبلغ هذه الأداة شركة Meta عندما يفتح زائر موقعنا أو يتواصل معنا، حتى نقيس نتائج إعلاناتنا ونعرضها على من قد يحتاج إلى خدماتنا. وقد تربط Meta ذلك بحسابك على فيسبوك أو إنستغرام.",
           "عندما تضغط على رابط واتساب أو هاتف أو بريد إلكتروني أو ترسل النموذج، نسجّل أن ذلك حدث وفي أي صفحة. لا نرسل اسمك ولا رقم هاتفك ولا نص رسالتك إلى هذه الأدوات.",
-          "يمكنك حظر ملفات تعريف الارتباط أو حذفها من إعدادات متصفحك، وسيبقى الموقع يعمل من دونها. تعالج Google هذه البيانات وفق سياسة الخصوصية الخاصة بها.",
+          "يمكنك حظر ملفات تعريف الارتباط أو حذفها من إعدادات متصفحك، وسيبقى الموقع يعمل من دونها. ويمكنك أيضاً تغيير الإعلانات التي تظهر لك من حسابك في Google ومن إعدادات الإعلانات في فيسبوك وإنستغرام. تعالج Google وMeta هذه البيانات وفق سياسات الخصوصية الخاصة بهما.",
         ],
       },
       {

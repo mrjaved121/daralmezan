@@ -17,7 +17,9 @@ export default async function EnquiryCard({ locale }: { locale: Locale }) {
         services={services.map((service) => pick(locale, service.titleEn, service.titleAr))}
         labels={{
           name: t("name"),
+          namePlaceholder: t("namePlaceholder"),
           phone: t("phoneField"),
+          phonePlaceholder: t("phonePlaceholder"),
           service: t("service"),
           serviceChoose: t("serviceChoose"),
           serviceOther: t("serviceOther"),

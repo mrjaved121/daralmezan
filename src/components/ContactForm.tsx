@@ -14,7 +14,10 @@ type Props = {
   formName?: string;
   labels: {
     name: string;
+    /** Hint shown inside the empty field. */
+    namePlaceholder?: string;
     phone: string;
+    phonePlaceholder?: string;
     service: string;
     serviceChoose: string;
     serviceOther: string;
@@ -71,6 +74,7 @@ export default function ContactForm({ locale, services, labels, formName = "cont
           required
           maxLength={80}
           autoComplete="name"
+          placeholder={labels.namePlaceholder}
           value={name}
           onChange={(event) => setName(event.target.value)}
           className="field"
@@ -90,6 +94,7 @@ export default function ContactForm({ locale, services, labels, formName = "cont
           autoComplete="tel"
           inputMode="tel"
           dir="ltr"
+          placeholder={labels.phonePlaceholder}
           value={phone}
           onChange={(event) => setPhone(event.target.value)}
           className="field text-start rtl:text-right"
@@ -105,7 +110,7 @@ export default function ContactForm({ locale, services, labels, formName = "cont
           name="service"
           value={service}
           onChange={(event) => setService(event.target.value)}
-          className="field"
+          className={`field ${service ? "" : "text-muted"}`}
         >
           <option value="">{labels.serviceChoose}</option>
           {services.map((title) => (
