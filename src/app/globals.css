@@ -202,6 +202,8 @@
     text-decoration-color: var(--color-green);
     text-decoration-thickness: 0.14em;
     text-underline-offset: 0.16em;
+    /* One unbroken line, not cut around letters such as p, y and g */
+    text-decoration-skip-ink: none;
   }
 
   html[lang="ar"] .underline-green {
