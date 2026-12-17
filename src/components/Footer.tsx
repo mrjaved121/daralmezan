@@ -28,6 +28,8 @@ export default async function Footer({ locale }: { locale: Locale }) {
     { href: href(locale, "/prices"), label: tn("prices") },
     { href: href(locale, "/how-it-works"), label: tn("howItWorks") },
     { href: href(locale, "/about"), label: tn("about") },
+    // Guides are in English only.
+    ...(locale === "en" ? [{ href: href(locale, "/guides"), label: tn("guides") }] : []),
     { href: href(locale, "/contact"), label: tn("contact") },
   ];
 

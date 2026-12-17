@@ -20,6 +20,8 @@ export default async function Header({ locale }: { locale: Locale }) {
     { href: href(locale, "/prices"), label: t("prices") },
     { href: href(locale, "/how-it-works"), label: t("howItWorks") },
     { href: href(locale, "/about"), label: t("about") },
+    // Guides are in English only.
+    ...(locale === "en" ? [{ href: href(locale, "/guides"), label: t("guides") }] : []),
     { href: href(locale, "/contact"), label: t("contact") },
   ];
   const services = {
