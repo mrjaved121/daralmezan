@@ -109,7 +109,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
             }}
           >
             <span style={{ color: "#0f1730" }}>B</span>
-            <span style={{ color: "#117a36" }}>A</span>
+            <span style={{ color: "#117a36" }}>X</span>
           </div>
           <div
             style={{
