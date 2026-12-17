@@ -55,9 +55,9 @@ export const site = {
   // Every one except Google is also shown as a link in the footer and on the contact page.
   profiles: {
     googleBusiness: "", // TODO owner: link to your Google Business Profile
-    facebook: "https://www.facebook.com/daralmezanservices",
-    instagram: "https://www.instagram.com/daralmezanservices/",
-    threads: "", // TODO owner: when the account is open, paste "https://www.threads.com/@daralmezanservices"
+    facebook: "https://www.facebook.com/bizzaxiss",
+    instagram: "https://www.instagram.com/bizzaxiss/",
+    threads: "https://www.threads.com/@bizzaxiss",
     linkedin: "",
     tiktok: "",
     youtube: "",
