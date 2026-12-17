@@ -269,6 +269,8 @@ export function landingServiceJsonLd(input: {
   description: string;
   options: { name: string; description: string }[];
   priceFrom: number | null;
+  /** "uae" (default) or "dubai" for a page about Dubai, such as /wps-salary-processing-dubai. */
+  area?: "uae" | "dubai";
 }): Json {
   const url = absoluteUrl(input.locale, input.path);
   const data: Json = {
@@ -279,11 +281,14 @@ export function landingServiceJsonLd(input: {
     description: input.description,
     url,
     serviceType: input.name,
-    areaServed: {
-      "@type": "Country",
-      name: "United Arab Emirates",
-      sameAs: "https://en.wikipedia.org/wiki/United_Arab_Emirates",
-    },
+    areaServed:
+      input.area === "dubai"
+        ? areasServed()
+        : {
+            "@type": "Country",
+            name: "United Arab Emirates",
+            sameAs: "https://en.wikipedia.org/wiki/United_Arab_Emirates",
+          },
     provider: {
       "@type": BUSINESS_TYPE,
       "@id": BUSINESS_ID,

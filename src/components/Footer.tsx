@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { contact } from "@/config/site";
 import { landingBusinessSetup } from "@/data/landingBusinessSetup";
+import { landingWps } from "@/data/landingWps";
 import { categories, getServicesByCategory } from "@/data/services";
 import type { Locale } from "@/i18n/routing";
 import { brandName, href, pick } from "@/lib/format";
@@ -28,6 +29,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
   const pages = [
     { href: href(locale, "/services"), label: t("allServices") },
     { href: href(locale, "/business-setup-uae"), label: landingBusinessSetup[locale].pageName },
+    { href: href(locale, "/wps-salary-processing-dubai"), label: landingWps[locale].pageName },
     { href: href(locale, "/prices"), label: tn("prices") },
     { href: href(locale, "/how-it-works"), label: tn("howItWorks") },
     { href: href(locale, "/about"), label: tn("about") },

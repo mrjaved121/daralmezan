@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1 },
     { path: "/services", priority: 0.9 },
     { path: "/business-setup-uae", priority: 0.9 },
+    { path: "/wps-salary-processing-dubai", priority: 0.9 },
     ...services.map((service) => ({ path: `/services/${service.slug}`, priority: 0.8 })),
     { path: "/prices", priority: 0.7 },
     { path: "/how-it-works", priority: 0.6 },
