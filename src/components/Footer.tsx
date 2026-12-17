@@ -6,6 +6,7 @@ import { landingBusinessSetup } from "@/data/landingBusinessSetup";
 import { categories, getServicesByCategory } from "@/data/services";
 import type { Locale } from "@/i18n/routing";
 import { brandName, href, pick } from "@/lib/format";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
 import LanguageSwitch from "@/components/LanguageSwitch";
 import Logo from "@/components/Logo";
 import SocialLinks from "@/components/SocialLinks";
@@ -17,6 +18,8 @@ export default async function Footer({ locale }: { locale: Locale }) {
   const t = await getTranslations("Footer");
   const tn = await getTranslations("Nav");
   const ts = await getTranslations("Social");
+  const tq = await getTranslations("Consult");
+  const tc = await getTranslations("Common");
 
   const brand = brandName(locale);
   const address = pick(locale, contact.addressLine, contact.addressLineAr);
@@ -93,7 +96,21 @@ export default async function Footer({ locale }: { locale: Locale }) {
           <SocialLinks locale={locale} variant="footer" />
         </div>
 
-        <p className="mt-8 border-t border-white/15 pt-8 text-sm leading-relaxed">
+        {contact.whatsappDisplay ? (
+          <p className="mt-8 border-t border-white/15 pt-8 font-semibold text-white">
+            {tq("whatsappOnly")}{" "}
+            <a
+              href={buildWhatsAppLink(tc("defaultWhatsApp"), locale)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={footerLink}
+            >
+              <bdi dir="ltr">{contact.whatsappDisplay}</bdi>
+            </a>
+          </p>
+        ) : null}
+
+        <p className="mt-4 text-sm leading-relaxed">
           {t("line")} {t("notGovernment", { brand })}
           {licensedBy ? ` ${t("licensedBy", { name: licensedBy })}.` : null}
           {contact.licenceNumber ? ` ${t("licenceNo", { number: contact.licenceNumber })}.` : null}

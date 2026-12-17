@@ -555,3 +555,10 @@ html[lang="ar"] .h-hero {
 body:has([data-landing]) [data-site-nav] {
   display: none;
 }
+
+/* The consultation form at the end of every page is hidden where the page
+   already has its own form (home, contact) and on advertising landing pages. */
+body:has(#enquiry) [data-consult],
+body:has([data-landing]) [data-consult] {
+  display: none;
+}

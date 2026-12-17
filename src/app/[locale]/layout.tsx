@@ -11,6 +11,7 @@ import { isRtl, routing } from "@/i18n/routing";
 import { brandName } from "@/lib/format";
 import { siteJsonLd } from "@/lib/seo";
 import ContactClickTracker from "@/components/ContactClickTracker";
+import ConsultSection from "@/components/ConsultSection";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
@@ -122,6 +123,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         </a>
         <Header locale={locale} />
         <main id="main">{children}</main>
+        {/* Free consultation form at the end of every page (see ConsultSection) */}
+        <ConsultSection locale={locale} />
         <Footer locale={locale} />
         {/* Advertising landing pages show their own bar instead (see globals.css) */}
         <div data-site-nav className="contents">

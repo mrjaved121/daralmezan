@@ -56,6 +56,12 @@ export default async function ContactDetails({ locale }: { locale: Locale }) {
           className={detailLink}
         >
           {t("whatsappText")}
+          {contact.whatsappDisplay ? (
+            <>
+              {" · "}
+              <bdi dir="ltr">{contact.whatsappDisplay}</bdi>
+            </>
+          ) : null}
         </a>
       </DetailRow>
 

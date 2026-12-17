@@ -297,5 +297,45 @@
   },
   "Og": {
     "alt": "{brand}: {h1}"
+  },
+  "Consult": {
+    "title": "Get your free consultation now",
+    "sub": "Fill in the form and the {brand} team will reply on WhatsApp with the documents you need and the full price.",
+    "point1": "Free advice, no payment to ask",
+    "point2": "Government fees and our fee shown separately",
+    "point3": "A real person replies, not a robot",
+    "whatsappOnly": "WhatsApp only:",
+    "name": "Name",
+    "phone": "WhatsApp number",
+    "email": "Email (optional)",
+    "need": "What do you need help with?",
+    "needOther": "Something else",
+    "needs": [
+      "Business setup or trade licence",
+      "PRO services for my company",
+      "Employment visa",
+      "Family visa",
+      "Visa renewal or cancellation",
+      "Golden visa",
+      "Emirates ID",
+      "Attestation or legal translation",
+      "Typing and document clearing"
+    ],
+    "start": "When are you planning to start?",
+    "starts": [
+      "Right away",
+      "Within 1 month",
+      "In 1 to 3 months",
+      "Just getting information"
+    ],
+    "submit": "Send on WhatsApp",
+    "note": "We do not store your details. The form opens WhatsApp with your answers already typed.",
+    "msgIntro": "Hello, my name is {name}. I would like a free consultation.",
+    "msgPhone": "My WhatsApp number: {phone}",
+    "msgEmail": "My email: {email}",
+    "msgNeed": "I need help with: {need}",
+    "msgStart": "I plan to start: {start}",
+    "msgPage": "Page: {page}",
+    "msgRef": "Ref: {ref}"
   }
 }
