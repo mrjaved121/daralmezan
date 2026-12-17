@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { contact } from "@/config/site";
 import { services } from "@/data/services";
+import { getGuides } from "@/lib/guides";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl } from "@/lib/seo";
 
@@ -21,7 +22,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/terms", priority: 0.2 },
   ];
 
-  return pages.flatMap((page) =>
+  // Guides are in English only, each with its own "last changed" date.
+  const guides = getGuides();
+  const guideEntries: MetadataRoute.Sitemap = [
+    {
+      url: absoluteUrl("en", "/guides"),
+      ...(guides[0] ? { lastModified: guides[0].updated } : {}),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...guides.map((guide) => ({
+      url: absoluteUrl("en", `/guides/${guide.slug}`),
+      lastModified: guide.updated,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
+
+  const pageEntries = pages.flatMap((page) =>
     routing.locales.map((locale) => ({
       url: absoluteUrl(locale, page.path),
       ...(contact.lastUpdated ? { lastModified: contact.lastUpdated } : {}),
@@ -35,4 +53,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
   );
+
+  return [...pageEntries, ...guideEntries];
 }
