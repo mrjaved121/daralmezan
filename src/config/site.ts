@@ -131,6 +131,12 @@ const phoneClean = clean(site.phoneDisplay);
 export const contact = {
   /** Digits only, or "" when the number is not set yet. */
   whatsappNumber: /^\d{8,15}$/.test(whatsappDigits) ? whatsappDigits : "",
+  /** The WhatsApp number as visitors read it, e.g. "+971 58 986 7555". */
+  whatsappDisplay: /^971\d{9}$/.test(whatsappDigits)
+    ? `+971 ${whatsappDigits.slice(3, 5)} ${whatsappDigits.slice(5, 8)} ${whatsappDigits.slice(8)}`
+    : /^\d{8,15}$/.test(whatsappDigits)
+      ? `+${whatsappDigits}`
+      : "",
   phoneDisplay: phoneClean,
   /** Value for tel: links, e.g. "+971501234567". */
   phoneHref: phoneClean ? phoneClean.replace(/[^\d+]/g, "") : "",
