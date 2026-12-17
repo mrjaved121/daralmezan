@@ -41,7 +41,9 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   const th = await getTranslations("Home");
   const tm = await getTranslations("Meta");
 
-  const embedUrl = contact.googleMapsUrl ? mapEmbedUrl(contact.googleMapsUrl, contact.addressLine) : "";
+  const embedUrl =
+    contact.googleMapsEmbedUrl ||
+    (contact.googleMapsUrl ? mapEmbedUrl(contact.googleMapsUrl, contact.addressLine) : "");
 
   return (
     <>
