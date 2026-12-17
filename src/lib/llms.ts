@@ -12,6 +12,7 @@
 import { contact } from "@/config/site";
 import { homeFaq } from "@/data/faq";
 import { landingBusinessSetup } from "@/data/landingBusinessSetup";
+import { landingWps } from "@/data/landingWps";
 import { glossary } from "@/data/glossary";
 import { defaultSteps, serviceDetails } from "@/data/serviceDetails";
 import { categories, getService, getServicesByCategory, type Service } from "@/data/services";
@@ -311,6 +312,7 @@ export function buildLlms(locale: Locale, full: boolean): string {
       "/business-setup-uae",
       landingBusinessSetup[locale].metaDescription,
     ],
+    [landingWps[locale].pageName, "/wps-salary-processing-dubai", landingWps[locale].metaDescription],
     [m.PricesPage.h1, "/prices", m.Meta.pricesDescription],
     [m.HowPage.h1, "/how-it-works", m.Meta.howDescription],
     [fill(m.AboutPage.h1), "/about", m.Meta.aboutDescription],

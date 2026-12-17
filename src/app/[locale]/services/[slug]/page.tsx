@@ -4,6 +4,7 @@ import { hasLocale } from "next-intl";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { landingBusinessSetup } from "@/data/landingBusinessSetup";
+import { landingWps } from "@/data/landingWps";
 import { defaultSteps, serviceDetails } from "@/data/serviceDetails";
 import { serviceSeo } from "@/data/serviceSeo";
 import { categories, getRelatedServices, getService, services } from "@/data/services";
@@ -132,6 +133,16 @@ export default async function ServicePage({ params }: Props) {
               className="link inline-flex min-h-11 items-center"
             >
               {landingBusinessSetup[locale].fromService}
+            </Link>
+          </p>
+        ) : null}
+        {service.slug === "wps-payroll" ? (
+          <p className="mt-5">
+            <Link
+              href={href(locale, "/wps-salary-processing-dubai")}
+              className="link inline-flex min-h-11 items-center"
+            >
+              {landingWps[locale].fromService}
             </Link>
           </p>
         ) : null}

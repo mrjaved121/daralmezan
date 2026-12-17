@@ -142,12 +142,12 @@ export const serviceSeo: Record<string, ServiceSeo> = {
       "صياغة وتوثيق الوكالات وعقود الشركات وغيرها من الأوراق لدى الكاتب العدل في دبي. نحجز الموعد ونرشدك خطوة بخطوة. راسلنا عبر واتساب لمعرفة السعر.",
   },
   "wps-payroll": {
-    titleEn: "WPS & Payroll Services in Dubai, UAE",
-    titleAr: "نظام حماية الأجور (WPS) وخدمات الرواتب في دبي",
+    titleEn: "WPS & Payroll Support for Companies in Dubai",
+    titleAr: "دعم الرواتب ونظام حماية الأجور (WPS) للشركات في دبي",
     descriptionEn:
-      "Pay your staff through the UAE Wages Protection System (WPS) every month, on time and without fines. WPS and payroll help for Dubai companies. Ask on WhatsApp.",
+      "Monthly payroll support for Dubai companies: staff lists, salary confirmations and payment through the UAE Wages Protection System (WPS). Ask on WhatsApp.",
     descriptionAr:
-      "ادفع رواتب موظفيك عبر نظام حماية الأجور (WPS) كل شهر في موعدها ومن دون غرامات. خدمات حماية الأجور والرواتب لشركات دبي. راسلنا عبر واتساب.",
+      "دعم شهري للرواتب لشركات دبي: قوائم الموظفين وتأكيد الرواتب والدفع عبر نظام حماية الأجور (WPS). راسلنا عبر واتساب.",
   },
   "bank-account-opening": {
     titleEn: "Corporate Bank Account Opening in Dubai",
