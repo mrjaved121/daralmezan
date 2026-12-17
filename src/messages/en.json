@@ -52,6 +52,11 @@
     "homeLink": "home page"
   },
   "Home": {
+    "offerPill": "Company setup offer",
+    "offerH1": "Set up your company in Dubai from AED {price}",
+    "offerH1Mark": "from AED {price}",
+    "offerSub": "AED {price} is our starting service fee for company setup. Licence and government fees are extra, and we show you the full total before you pay. We also handle PRO services, visas and document clearing.",
+    "offerMessage": "Hello, I saw your company setup offer from AED {price}. Please send me the full cost and the documents needed.",
     "pill": "Real people, not a robot",
     "h1": "Hi! What do you need help with today?",
     "h1Mark": "help with today?",
