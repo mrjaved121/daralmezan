@@ -442,6 +442,57 @@
     line-height: 1.625;
   }
 
+  /* Home page offer: small label with a blinking dot, and the price on a green block */
+  .offer-pill {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-navy);
+    color: #ffffff;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .offer-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--color-green-bright);
+    animation: offer-pulse 1.6s ease-in-out infinite;
+  }
+
+  .price-mark {
+    display: inline-block;
+    margin-top: 0.15em;
+    border-radius: 0.5rem;
+    background: var(--color-green-ink);
+    color: #ffffff;
+    padding: 0.05em 0.3em 0.1em;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgb(17 122 54 / 0.35);
+  }
+
+  @keyframes offer-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(60 203 108 / 0.7);
+    }
+    50% {
+      box-shadow: 0 0 0 0.45rem rgb(60 203 108 / 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .offer-dot {
+      animation: none;
+    }
+  }
+
   /* Guides (long articles) */
   .guide > * + * {
     margin-top: 1rem;

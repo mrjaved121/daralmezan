@@ -3,12 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { contact } from "@/config/site";
+import { contact, site } from "@/config/site";
 import { homeFaq } from "@/data/faq";
 import { serviceDetails } from "@/data/serviceDetails";
 import { getFeaturedServices } from "@/data/services";
 import { routing } from "@/i18n/routing";
-import { brandName, href, languagesList, pick } from "@/lib/format";
+import { brandName, formatPrice, href, languagesList, pick } from "@/lib/format";
 import { faqJsonLd, pageMetadata, serviceCatalogJsonLd, webPageJsonLd } from "@/lib/seo";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import AllServices from "@/components/AllServices";
@@ -40,13 +40,22 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 }
 
 /** Page title with a green line under its last words. */
-function HeroTitle({ title, mark }: { title: string; mark: string }) {
+function HeroTitle({
+  title,
+  mark,
+  markClass = "underline-green",
+}: {
+  title: string;
+  mark: string;
+  markClass?: string;
+}) {
   const start = title.lastIndexOf(mark);
   if (start === -1) return title;
   return (
     <>
       {title.slice(0, start)}
-      <span className="underline-green">{mark}</span>
+      <span className={markClass}>{mark}</span>
+      {title.slice(start + mark.length)}
     </>
   );
 }
@@ -56,6 +65,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   if (!hasLocale(routing.locales, locale)) notFound();
 
   const t = await getTranslations("Home");
+  // "2,200" when a starting fee is set in src/config/site.ts, "" when it is 0.
+  const offerPrice = site.setupFeeFrom > 0 ? formatPrice(site.setupFeeFrom) : "";
   const tm = await getTranslations("Meta");
   const tc = await getTranslations("Common");
   const tn = await getTranslations("Nav");
@@ -108,13 +119,37 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <h1 id="hero-title" className="eyebrow">
               {t("h1Keyword")}
             </h1>
-            <p className="h-hero mt-4">
-              <HeroTitle title={t("h1")} mark={t("h1Mark")} />
-            </p>
-            <p className="mt-6 text-xl font-bold text-green-ink sm:text-2xl">{t("heroLine")}</p>
-            <p className="lead mt-5">{t("sub")}</p>
+            {offerPrice ? (
+              <>
+                {/* Company setup offer. The price is `setupFeeFrom` in src/config/site.ts. */}
+                <p className="offer-pill mt-5">
+                  <span aria-hidden="true" className="offer-dot" />
+                  {t("offerPill")}
+                </p>
+                <p className="h-hero mt-4">
+                  <HeroTitle
+                    title={t("offerH1", { price: offerPrice })}
+                    mark={t("offerH1Mark", { price: offerPrice })}
+                    markClass="price-mark"
+                  />
+                </p>
+                <p className="mt-6 text-xl font-bold text-green-ink sm:text-2xl">{t("heroLine")}</p>
+                <p className="lead mt-5">{t("offerSub", { price: offerPrice })}</p>
+              </>
+            ) : (
+              <>
+                <p className="h-hero mt-4">
+                  <HeroTitle title={t("h1")} mark={t("h1Mark")} />
+                </p>
+                <p className="mt-6 text-xl font-bold text-green-ink sm:text-2xl">{t("heroLine")}</p>
+                <p className="lead mt-5">{t("sub")}</p>
+              </>
+            )}
             <div className="mt-8 flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <WhatsAppButton locale={locale} />
+              <WhatsAppButton
+                locale={locale}
+                message={offerPrice ? t("offerMessage", { price: offerPrice }) : undefined}
+              />
               <a
                 href="#services"
                 className="inline-flex min-h-11 items-center justify-center gap-2 px-1 font-bold hover:text-green-ink"

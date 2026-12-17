@@ -36,6 +36,10 @@ export const site = {
   showReviews: false, // keep false until real Google reviews exist
   googleReviewsUrl: "", // TODO owner: link to your Google reviews
 
+  // Starting service fee for company setup, in AED, shown in the big title on the home page.
+  // This is OUR fee only: licence and government fees are extra. Set to 0 to show the old title.
+  setupFeeFrom: 2200,
+
   siteUrl: "https://bizzaxiss.com", // website address, no slash at the end
 
   /* -----------------------------------------------------------------------
