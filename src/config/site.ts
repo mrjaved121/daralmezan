@@ -16,13 +16,16 @@ export const site = {
   phoneDisplay: "", // phone number for calls. Empty = call buttons are hidden (WhatsApp only)
   email: "info@bizzaxiss.com", // contact email
 
-  addressLine: "Office XXX, Building, Area, Dubai, UAE", // TODO owner: real office address
-  addressLineAr: "", // Arabic address. If empty, the English address is used.
+  addressLine:
+    "Sharjah Islamic Building, Office No. 209, Al Qusais 2, Near Al Tawar Center, Dubai, United Arab Emirates",
+  // TODO owner: check the Arabic building name matches the sign on the building
+  addressLineAr:
+    "بناية الشارقة الإسلامي، مكتب رقم 209، القصيص 2، بالقرب من مركز الطوار، دبي، الإمارات العربية المتحدة",
   googleMapsUrl: "", // TODO owner: Google Maps share link or embed link
 
-  hours: "Sat – Thu, 8 AM – 10 PM", // TODO owner: confirm opening hours
-  hoursAr: "السبت – الخميس، 8 صباحاً – 10 مساءً",
-  hoursSchema: "", // Optional, for Google. Example: "Sa-Th 08:00-22:00"
+  hours: "9:00 AM – 6:00 PM", // TODO owner: add the working days, e.g. "Mon – Sat, 9:00 AM – 6:00 PM"
+  hoursAr: "9:00 صباحاً – 6:00 مساءً",
+  hoursSchema: "", // Optional, for Google, once the days are known. Example: "Mo-Sa 09:00-18:00"
 
   licensedBy: "", // TODO owner: e.g. "Dubai Department of Economy and Tourism"
   licensedByAr: "", // e.g. "دائرة الاقتصاد والسياحة في دبي"
