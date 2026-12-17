@@ -1,4 +1,4 @@
-# Dar Al Mezan: business setup, PRO and document clearing website (Dubai)
+# BizzAxiss: business setup, PRO and document clearing website (Dubai)
 
 A website in English and Arabic for a business services office in Dubai. Every
 page ends in one action: the visitor opens WhatsApp with a ready message.

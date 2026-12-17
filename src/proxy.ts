@@ -6,6 +6,6 @@ import { routing } from "./i18n/routing";
 export default createMiddleware(routing);
 
 export const config = {
-  // Run on all paths except Next.js internals and files with a dot (e.g. icon.svg)
+  // Run on all paths except Next.js internals and files with a dot (e.g. icon.png)
   matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
 };

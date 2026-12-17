@@ -7,14 +7,14 @@
  * "example.ae") are also hidden, so visitors never see them.
  */
 export const site = {
-  brandName: "Dar Al Mezan", // TODO owner: confirm the spelling
-  brandNameAr: "دار الميزان", // TODO owner: confirm the Arabic spelling
+  brandName: "BizzAxiss",
+  brandNameAr: "بيز أكسس",
   tagline: "Business Services · Dubai",
   taglineAr: "خدمات الأعمال · دبي",
 
   whatsappNumber: "971589867555", // digits only, used for wa.me links
   phoneDisplay: "", // phone number for calls. Empty = call buttons are hidden (WhatsApp only)
-  email: "info@daralmezan.com", // contact email
+  email: "info@bizzaxiss.com", // contact email
 
   addressLine: "Office XXX, Building, Area, Dubai, UAE", // TODO owner: real office address
   addressLineAr: "", // Arabic address. If empty, the English address is used.
@@ -33,7 +33,7 @@ export const site = {
   showReviews: false, // keep false until real Google reviews exist
   googleReviewsUrl: "", // TODO owner: link to your Google reviews
 
-  siteUrl: "https://daralmezan.com", // website address, no slash at the end
+  siteUrl: "https://bizzaxiss.com", // website address, no slash at the end
 
   /* -----------------------------------------------------------------------
    * Search engines and AI assistants. Everything here is optional.

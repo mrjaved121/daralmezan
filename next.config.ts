@@ -32,6 +32,24 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  // The business was renamed from Dar Al Mezan to BizzAxiss.
+  // Old addresses (daralmezan.com) and www. go to the same page on bizzaxiss.com.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "(?:www\\.)?daralmezan\\.com" }],
+        destination: "https://bizzaxiss.com/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www\\.bizzaxiss\\.com" }],
+        destination: "https://bizzaxiss.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
