@@ -99,19 +99,17 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ loc
               width: 96,
               height: 96,
               borderRadius: 19,
-              background: "#1faa4f",
+              background: "#ffffff",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
+              fontSize: 58,
+              fontWeight: 800,
+              letterSpacing: -2,
             }}
           >
-            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#0f1730" strokeWidth="2">
-              <path
-                d="M12 4v16M8 20h8M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <span style={{ color: "#0f1730" }}>B</span>
+            <span style={{ color: "#117a36" }}>A</span>
           </div>
           <div
             style={{
