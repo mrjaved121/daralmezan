@@ -1,7 +1,7 @@
 # How to write and publish a guide (blog post) on bizzaxiss.com
 
 This file is for whoever writes the next guide, a person or an AI agent. The list of
-guides still to write is in `content/keyword-queue.md`.
+guides still to write is in `content/queue.md`.
 
 ## The file
 
@@ -57,7 +57,7 @@ The answer, in one short paragraph.
    words, sentence-case headings. No sales language, no "guaranteed", no "100%", no "best".
 6. Answer first: the first two sentences answer the search. Then one `> Short answer:` note.
 7. Use the keyword in the title, the first sentence and one or two `## ` headings, naturally.
-   Use the secondary keywords from the queue in other headings or sentences where they fit.
+   Use the extra keywords from the queue item in other headings or sentences where they fit.
 8. Include: who needs it, documents, steps, fees, time, renewal or what happens later,
    common mistakes, at least one table, and a short section on how BizzAxiss helps in
    Al Qusais, Deira and Business Bay. 6 to 11 FAQ questions.
@@ -79,7 +79,7 @@ node scripts/check-guides.mjs <slug>     # must end with "All ... guides passed.
 npx tsc --noEmit                         # only the old .webp import messages are allowed
 ```
 
-Then mark the row in `content/keyword-queue.md` as `done` with the date, commit both files
+Then tick the item in `content/queue.md` (`- [x]`) and add a line under "Done notes", commit both files
 (author: mrjaved121 <mrjaved121@users.noreply.github.com>), `git pull --rebase origin main`
 and `git push origin main`. DigitalOcean builds and publishes in about 5 minutes. The sitemap
 updates by itself, and a GitHub Action sends the new URL to Bing and Yandex (IndexNow).
