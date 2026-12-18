@@ -140,7 +140,7 @@ export default function ContactForm({ locale, services, labels, formName = "cont
         />
       </div>
 
-      <button type="submit" className="btn btn-green w-full sm:col-span-2">
+      <button type="submit" className="btn btn-gold w-full sm:col-span-2">
         <WhatsAppIcon size={24} className="shrink-0" />
         {labels.submit}
         <Icon name="arrowRight" size={20} className="rtl:rotate-180" />

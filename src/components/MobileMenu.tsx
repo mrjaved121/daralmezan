@@ -125,7 +125,7 @@ export default function MobileMenu({ services, links, labels, whatsapp, call }: 
               href={whatsapp.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-green w-full"
+              className="btn btn-gold w-full"
             >
               <WhatsAppIcon size={20} />
               {whatsapp.label}

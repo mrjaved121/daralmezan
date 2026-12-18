@@ -132,7 +132,7 @@ export default function SetupConsultForm({ locale, formName, activities, routes,
           {routes.map((item) => (
             <label
               key={item}
-              className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-line px-1.5 text-center text-sm leading-tight font-semibold sm:whitespace-nowrap transition-colors has-[:checked]:border-green-ink has-[:checked]:bg-green-soft has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-green"
+              className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-line px-1.5 text-center text-sm leading-tight font-semibold sm:whitespace-nowrap transition-colors has-[:checked]:border-gold-ink has-[:checked]:bg-gold-soft has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-gold"
             >
               <input
                 type="radio"
@@ -140,7 +140,7 @@ export default function SetupConsultForm({ locale, formName, activities, routes,
                 value={item}
                 checked={route === item}
                 onChange={() => setRoute(item)}
-                className="size-4 shrink-0 accent-green-ink focus-visible:outline-none"
+                className="size-4 shrink-0 accent-gold-ink focus-visible:outline-none"
               />
               {item}
             </label>
@@ -148,7 +148,7 @@ export default function SetupConsultForm({ locale, formName, activities, routes,
         </div>
       </fieldset>
 
-      <button type="submit" className="btn btn-green mt-1 w-full">
+      <button type="submit" className="btn btn-gold mt-1 w-full">
         {labels.submit}
         <Icon name="arrowRight" size={20} className="shrink-0 rtl:rotate-180" />
       </button>

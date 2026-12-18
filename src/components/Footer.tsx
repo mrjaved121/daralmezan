@@ -39,7 +39,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <footer className="bg-navy pb-28 text-on-navy md:pb-0">
+    <footer className="border-t-2 border-gold bg-navy-deep pb-28 text-on-navy md:pb-0">
       <div className="wrap py-12">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <Logo locale={locale} onDark label={tn("homeLink")} />

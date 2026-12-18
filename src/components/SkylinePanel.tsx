@@ -19,7 +19,7 @@ export default function SkylinePanel({ children }: { children: ReactNode }) {
         fetchPriority="high"
         className="-z-20 object-cover object-[52%_40%]"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-navy/55" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-navy/60" />
       {children}
     </div>
   );

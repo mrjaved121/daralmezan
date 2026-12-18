@@ -8,8 +8,8 @@ type Props = {
   locale: Locale;
   /** Ready WhatsApp message. Uses the general greeting when not set. */
   message?: string;
-  /** "green" for white and grey backgrounds, "bright" for navy backgrounds. */
-  variant?: "green" | "bright";
+  /** "gold" for white and grey backgrounds, "bright" for navy backgrounds. */
+  variant?: "gold" | "bright";
   size?: "sm" | "lg";
   className?: string;
   /** Button text. "Chat on WhatsApp" when not set. */
@@ -20,7 +20,7 @@ type Props = {
 export default async function WhatsAppButton({
   locale,
   message,
-  variant = "green",
+  variant = "gold",
   size = "lg",
   className = "",
   children,
@@ -32,7 +32,7 @@ export default async function WhatsAppButton({
       href={buildWhatsAppLink(message ?? t("defaultWhatsApp"), locale)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`btn ${variant === "green" ? "btn-green" : "btn-bright"} ${size === "sm" ? "btn-sm" : ""} ${className}`}
+      className={`btn ${variant === "gold" ? "btn-gold" : "btn-bright"} ${size === "sm" ? "btn-sm" : ""} ${className}`}
     >
       <WhatsAppIcon size={size === "lg" ? 24 : 18} className="shrink-0" />
       <span>{children ?? t("chatOnWhatsApp")}</span>

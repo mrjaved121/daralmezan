@@ -12,7 +12,7 @@ export default function Faq({ items, openFirst = false }: { items: FaqEntry[]; o
             <h3 className="text-lg leading-snug">{item.question}</h3>
             <span
               aria-hidden="true"
-              className="grid size-8 shrink-0 place-items-center rounded-full bg-green-soft text-green-ink transition-transform group-open:rotate-45"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-gold-soft text-gold-ink transition-transform group-open:rotate-45"
             >
               <Icon name="plus" size={18} strokeWidth={3} />
             </span>

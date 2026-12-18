@@ -30,10 +30,10 @@ export default function LanguageSwitch({ locale, light = false }: Props) {
       className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md border px-3 text-sm font-bold whitespace-nowrap transition-colors ${
         light
           ? "border-white/20 text-white hover:bg-white/10"
-          : "border-line bg-white text-navy hover:text-green-ink"
+          : "border-line bg-white text-navy hover:text-gold-ink"
       }`}
     >
-      <Icon name="globe" size={16} className={light ? "text-green-bright" : "text-green-ink max-[409px]:hidden"} />
+      <Icon name="globe" size={16} className={light ? "text-gold-bright" : "text-gold-ink max-[409px]:hidden"} />
       {other === "ar" ? "العربية" : "English"}
     </Link>
   );

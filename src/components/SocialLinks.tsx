@@ -13,7 +13,7 @@ const styles = {
   // Plain links on a white page.
   contact: {
     list: "flex flex-wrap gap-x-6",
-    link: "inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:text-green-ink hover:underline",
+    link: "inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:text-gold-ink hover:underline",
   },
 };
 

@@ -28,7 +28,7 @@ export type WpsLandingCopy = {
 
   eyebrow: string;
   heroTitle: string;
-  /** Last words of `heroTitle`, shown in green. */
+  /** Last words of `heroTitle`, shown in gold. */
   heroMark: string;
   heroSub: string;
   heroTrust: { icon: IconKey; text: string }[];

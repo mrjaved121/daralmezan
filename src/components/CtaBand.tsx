@@ -27,8 +27,9 @@ export default function CtaBand({
 }: Props) {
   if (variant === "navy") {
     return (
-      <section className="bg-navy text-white">
+      <section className="panel-navy">
         <div className="wrap section flex flex-col items-center text-center">
+          <span aria-hidden="true" className="rule-gold mb-6" />
           <h2 className="section-title max-w-3xl">{title}</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-on-navy">{text}</p>
           <WhatsAppButton

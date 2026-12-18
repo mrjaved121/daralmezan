@@ -1,30 +1,42 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
- * Design tokens: white, navy and green, the same theme as smartguru.site.
- * Use these names everywhere (bg-navy, text-green-ink, border-line ...).
+ * Design tokens: white, deep navy and gold.
+ * Use these names everywhere (bg-navy, text-gold-ink, border-line ...).
  * Every text/background pair used is 4.5:1 or better.
  * ------------------------------------------------------------------------ */
 @theme {
-  --color-navy: #0f1730; /* headings, body text, dark panels */
-  --color-green: #1faa4f; /* buttons with navy text, underlines and icons on navy */
-  --color-green-bright: #3ccb6c; /* small green text on navy */
-  --color-green-ink: #117a36; /* buttons with white text, small green text on white */
-  --color-green-hover: #0c5f29;
-  --color-green-soft: #e2f5e9; /* tint behind icons */
-  --color-surface: #f0f3f8; /* grey-blue section background */
-  --color-muted: #47526a; /* secondary text */
-  --color-line: #d5dde9; /* borders */
-  --color-on-navy: #cdd5e6; /* secondary text on navy */
+  --color-navy: #0b1533; /* headings, body text, dark panels */
+  --color-navy-deep: #070e24; /* footer and the dark end of navy panels */
+  --color-gold: #c9a24b; /* buttons (navy text on top), rules and icons on navy */
+  --color-gold-bright: #e3c684; /* small gold text on navy */
+  --color-gold-ink: #85600f; /* small gold text and icons on white */
+  --color-gold-hover: #684a08;
+  --color-gold-soft: #f6efdf; /* tint behind icons and notes */
+  --color-surface: #f6f4ef; /* warm grey section background */
+  --color-muted: #4a5166; /* secondary text */
+  --color-line: #e2ddd1; /* borders */
+  --color-on-navy: #cfd5e4; /* secondary text on navy */
+
+  /* Old names from the green theme. They now give the gold colours, so older
+     class names (text-green-ink, bg-green ...) keep working. Use the gold names. */
+  --color-green: var(--color-gold);
+  --color-green-bright: var(--color-gold-bright);
+  --color-green-ink: var(--color-gold-ink);
+  --color-green-hover: var(--color-gold-hover);
+  --color-green-soft: var(--color-gold-soft);
 
   --font-sans:
     var(--font-montserrat), ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
+  /* Main headings in English: a serif, for a calm and established look. */
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   /* Montserrat without its Arial-based fallback first, so Arabic letters reach IBM Plex. */
   --font-arabic:
     var(--font-latin, "Montserrat"), var(--font-plex-arabic), ui-sans-serif, system-ui,
     "Segoe UI", Tahoma, sans-serif;
 
-  --shadow-card: 0 1px 2px rgb(15 23 48 / 0.05), 0 10px 28px rgb(15 23 48 / 0.07);
+  --shadow-card: 0 1px 2px rgb(11 21 51 / 0.04), 0 12px 32px rgb(11 21 51 / 0.07);
+  --shadow-lift: 0 2px 4px rgb(11 21 51 / 0.06), 0 22px 48px rgb(11 21 51 / 0.14);
 }
 
 /* ---------------------------------------------------------------------------
@@ -56,10 +68,19 @@
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  .h-hero {
     font-weight: 700;
     letter-spacing: -0.02em;
     text-wrap: balance;
+  }
+
+  /* English main headings use the serif. Arabic keeps IBM Plex in bold. */
+  html[lang="en"] :is(h1, h2, .h-hero) {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    font-synthesis: none;
   }
 
   html[lang="ar"] body {
@@ -86,7 +107,7 @@
 
   /* Visible focus ring for keyboard users */
   :focus-visible {
-    outline: 3px solid var(--color-green);
+    outline: 3px solid var(--color-gold);
     outline-offset: 3px;
   }
 
@@ -162,10 +183,7 @@
 
   .h-hero {
     font-size: clamp(2.125rem, 1.45rem + 3.2vw, 3rem);
-    font-weight: 700;
-    letter-spacing: -0.02em;
     line-height: 1.1;
-    text-wrap: balance;
   }
 
   @media (min-width: 1024px) {
@@ -196,17 +214,18 @@
     }
   }
 
-  /* Green marker under the key words of the main heading */
+  /* Gold marker under the key words of the main heading */
+  .underline-gold,
   .underline-green {
     text-decoration: underline;
-    text-decoration-color: var(--color-green);
+    text-decoration-color: var(--color-gold);
     text-decoration-thickness: 0.14em;
     text-underline-offset: 0.16em;
     /* One unbroken line, not cut around letters such as p, y and g */
     text-decoration-skip-ink: none;
   }
 
-  html[lang="ar"] .underline-green {
+  html[lang="ar"] :is(.underline-gold, .underline-green) {
     text-decoration-thickness: 0.1em;
     text-underline-offset: 0.4em;
   }
@@ -219,16 +238,17 @@
 
   /* Small capital line above a heading */
   .eyebrow {
-    color: var(--color-green-ink);
-    font-size: 0.875rem;
+    color: var(--color-gold-ink);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.16em;
     line-height: 1.45;
     text-transform: uppercase;
   }
 
   .eyebrow-dark {
-    color: var(--color-green-bright);
+    color: var(--color-gold-bright);
   }
 
   .card {
@@ -243,9 +263,10 @@
     height: 3rem;
     flex-shrink: 0;
     place-items: center;
+    border: 1px solid rgb(201 162 75 / 0.35);
     border-radius: 0.5rem;
-    background: var(--color-green-soft);
-    color: var(--color-green-ink);
+    background: var(--color-gold-soft);
+    color: var(--color-gold-ink);
   }
 
   /* Buttons */
@@ -279,24 +300,23 @@
     font-size: 0.875rem;
   }
 
-  /* White text on dark green: for white and grey backgrounds */
-  .btn-green {
-    background: var(--color-green-ink);
-    color: #ffffff;
-  }
-
-  .btn-green:hover {
-    background: var(--color-green-hover);
-  }
-
-  /* Navy text on bright green: for navy backgrounds */
+  /* The main button: navy text on gold. The same on white, grey and navy.
+     (.btn-green and .btn-bright are the old names for it.) */
+  .btn-gold,
+  .btn-green,
   .btn-bright {
-    background: var(--color-green);
+    border: 1px solid #b38d36;
+    background: linear-gradient(180deg, #dcbb6a 0%, #c59d43 100%);
     color: var(--color-navy);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.4),
+      0 8px 20px rgb(11 21 51 / 0.16);
   }
 
+  .btn-gold:hover,
+  .btn-green:hover,
   .btn-bright:hover {
-    background: var(--color-green-bright);
+    background: linear-gradient(180deg, #e8cb82 0%, #d2ab52 100%);
   }
 
   .btn-outline {
@@ -306,7 +326,8 @@
   }
 
   .btn-outline:hover {
-    color: var(--color-green-ink);
+    border-color: var(--color-gold);
+    color: var(--color-gold-ink);
   }
 
   .badge {
@@ -323,14 +344,14 @@
   }
 
   .link {
-    color: var(--color-green-ink);
+    color: var(--color-gold-ink);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
   .link:hover {
-    color: var(--color-green-hover);
+    color: var(--color-gold-hover);
   }
 
   .nav-link {
@@ -342,8 +363,9 @@
   .nav-link:hover,
   .nav-link[aria-current="page"],
   .nav-link.is-active {
-    color: var(--color-green-ink);
+    color: var(--color-gold-ink);
     text-decoration: underline;
+    text-decoration-color: var(--color-gold);
   }
 
   /* Form fields */
@@ -364,7 +386,7 @@
     appearance: none;
     padding-inline-end: 2.75rem;
     background: #ffffff
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2347526a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234a5166' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
       no-repeat right 14px center;
   }
 
@@ -379,8 +401,8 @@
   }
 
   .field:focus {
-    border-color: var(--color-green-ink);
-    outline: 2px solid rgb(31 170 79 / 0.4);
+    border-color: var(--color-gold);
+    outline: 2px solid rgb(201 162 75 / 0.45);
     outline-offset: 0;
   }
 
@@ -442,48 +464,56 @@
     line-height: 1.625;
   }
 
-  /* Home page offer: small label with a blinking dot, and the price on a green block */
+  /* Home page offer, on the navy hero: a small outlined label with a blinking dot,
+     and the price in gold on its own line. */
   .offer-pill {
     display: inline-flex;
     width: fit-content;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.6rem;
+    border: 1px solid rgb(227 198 132 / 0.55);
     border-radius: 999px;
-    background: var(--color-navy);
-    color: #ffffff;
-    padding: 0.4rem 0.9rem;
-    font-size: 0.8125rem;
+    color: var(--color-gold-bright);
+    padding: 0.4rem 0.95rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
   .offer-dot {
-    width: 0.6rem;
-    height: 0.6rem;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 999px;
-    background: var(--color-green-bright);
-    animation: offer-pulse 1.6s ease-in-out infinite;
+    background: var(--color-gold-bright);
+    animation: offer-pulse 1.8s ease-in-out infinite;
   }
 
   .price-mark {
-    display: inline-block;
-    margin-top: 0.15em;
-    border-radius: 0.5rem;
-    background: var(--color-green-ink);
-    color: #ffffff;
-    padding: 0.05em 0.3em 0.1em;
+    display: block;
+    width: fit-content;
+    margin-top: 0.12em;
+    color: var(--color-gold-bright);
     white-space: nowrap;
-    box-shadow: 0 8px 24px rgb(17 122 54 / 0.35);
+  }
+
+  /* Gold lettering with a soft shine, where the browser can clip a gradient to text. */
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .price-mark {
+      background: linear-gradient(100deg, #c9a24b 0%, #f1dca6 45%, #cfa955 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
   }
 
   @keyframes offer-pulse {
     0%,
     100% {
-      box-shadow: 0 0 0 0 rgb(60 203 108 / 0.7);
+      box-shadow: 0 0 0 0 rgb(227 198 132 / 0.65);
     }
     50% {
-      box-shadow: 0 0 0 0.45rem rgb(60 203 108 / 0);
+      box-shadow: 0 0 0 0.45rem rgb(227 198 132 / 0);
     }
   }
 
@@ -491,6 +521,35 @@
     .offer-dot {
       animation: none;
     }
+  }
+
+  /* Navy panels: a little depth, and a fine gold line where they end. */
+  .panel-navy {
+    background:
+      radial-gradient(120% 90% at 0% 0%, rgb(201 162 75 / 0.1) 0%, transparent 55%),
+      linear-gradient(180deg, var(--color-navy) 0%, var(--color-navy-deep) 100%);
+    color: #ffffff;
+  }
+
+  /* Links and small labels inside a navy panel */
+  .panel-navy .link {
+    color: var(--color-gold-bright);
+  }
+
+  .panel-navy .link:hover {
+    color: #ffffff;
+  }
+
+  .panel-navy .badge {
+    border: 1px solid rgb(227 198 132 / 0.45);
+    background: rgb(255 255 255 / 0.06);
+  }
+
+  .rule-gold {
+    display: block;
+    width: 3.5rem;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-gold-bright) 100%);
   }
 
   /* Guides (long articles) */
@@ -534,14 +593,14 @@
   }
 
   .guide a {
-    color: var(--color-green-ink);
+    color: var(--color-gold-ink);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
   .guide a:hover {
-    color: var(--color-green-hover);
+    color: var(--color-gold-hover);
   }
 
   .guide strong {
@@ -549,9 +608,9 @@
   }
 
   .guide-note {
-    border-inline-start: 4px solid var(--color-green-ink);
+    border-inline-start: 3px solid var(--color-gold);
     border-radius: 0.5rem;
-    background: var(--color-green-soft);
+    background: var(--color-gold-soft);
     padding: 1rem 1.25rem;
   }
 

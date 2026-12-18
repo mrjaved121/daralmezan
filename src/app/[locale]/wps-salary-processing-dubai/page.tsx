@@ -64,7 +64,7 @@ function GreenBar({ center = false }: { center?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`mt-4 block h-1 w-14 rounded-full bg-green ${center ? "mx-auto" : ""}`}
+      className={`mt-4 block h-1 w-14 rounded-full bg-gold ${center ? "mx-auto" : ""}`}
     />
   );
 }
@@ -87,7 +87,7 @@ function HeroTitle({ title, mark }: { title: string; mark: string }) {
   return (
     <>
       {title.slice(0, start)}
-      <span className="text-green-bright">{mark}</span>
+      <span className="text-gold-bright">{mark}</span>
     </>
   );
 }
@@ -133,7 +133,7 @@ export default async function WpsLandingPage({ params }: Props) {
           <div className="lg:self-center">
             <p className="flex items-center gap-4 text-sm font-bold tracking-[0.2em] uppercase rtl:tracking-normal">
               {copy.eyebrow}
-              <span aria-hidden="true" className="h-0.5 w-14 shrink-0 rounded-full bg-green" />
+              <span aria-hidden="true" className="h-0.5 w-14 shrink-0 rounded-full bg-gold" />
             </p>
             <h1 id="hero-title" className="h-hero mt-5 max-w-2xl lg:text-[3.25rem]">
               <HeroTitle title={copy.heroTitle} mark={copy.heroMark} />
@@ -145,7 +145,7 @@ export default async function WpsLandingPage({ params }: Props) {
                   key={item.text}
                   className={`flex items-center gap-3 text-sm leading-snug font-semibold sm:px-4 sm:first:ps-0 ${index > 0 ? "sm:border-s sm:border-white/25" : ""}`}
                 >
-                  <Icon name={item.icon} size={28} strokeWidth={1.75} className="shrink-0 text-green-bright" />
+                  <Icon name={item.icon} size={28} strokeWidth={1.75} className="shrink-0 text-gold-bright" />
                   {item.text}
                 </li>
               ))}
@@ -156,7 +156,7 @@ export default async function WpsLandingPage({ params }: Props) {
               rel="noopener noreferrer"
               className="btn mt-8 border border-white/40 text-white transition-colors hover:border-white hover:bg-white/10 max-sm:hidden"
             >
-              <WhatsAppIcon size={22} className="shrink-0 text-green-bright" />
+              <WhatsAppIcon size={22} className="shrink-0 text-gold-bright" />
               {tCommon("chatOnWhatsApp")}
               <span className="sr-only"> ({tCommon("newTab")})</span>
             </a>
@@ -222,7 +222,7 @@ export default async function WpsLandingPage({ params }: Props) {
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {copy.timeline.map((item) => (
               <li key={item.day} className="card flex flex-col p-5 shadow-card">
-                <span className="inline-flex w-fit rounded-full bg-green-ink px-3 py-1 text-sm font-bold text-white">
+                <span className="inline-flex w-fit rounded-full bg-navy px-3 py-1 text-sm font-bold text-gold-bright">
                   {item.day}
                 </span>
                 <h3 className="mt-4 text-lg leading-snug">{item.title}</h3>
@@ -269,17 +269,17 @@ export default async function WpsLandingPage({ params }: Props) {
       </section>
 
       {/* 5. Steps */}
-      <section className="section bg-green-soft/45" aria-labelledby="steps-title">
+      <section className="section bg-gold-soft/45" aria-labelledby="steps-title">
         <div className="wrap">
           <Heading id="steps-title" title={copy.stepsTitle} text={copy.stepsSub} />
           <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
             {copy.steps.map((step, index) => (
               <li key={step.title} className="relative text-center">
-                <div className="relative mx-auto grid size-20 place-items-center rounded-full bg-white text-green-ink shadow-card">
+                <div className="relative mx-auto grid size-20 place-items-center rounded-full bg-white text-gold-ink shadow-card">
                   <Icon name={step.icon} size={34} strokeWidth={1.6} />
                   <span
                     aria-hidden="true"
-                    className="absolute -start-1.5 -top-1.5 grid size-8 place-items-center rounded-full bg-green-ink text-sm font-bold text-white ring-4 ring-white"
+                    className="absolute -start-1.5 -top-1.5 grid size-8 place-items-center rounded-full bg-navy text-sm font-bold text-gold-bright ring-4 ring-white"
                   >
                     {index + 1}
                   </span>
@@ -326,7 +326,7 @@ export default async function WpsLandingPage({ params }: Props) {
                   <li key={item} className="flex items-center gap-3.5 px-5 py-3.5">
                     <span
                       aria-hidden="true"
-                      className="grid size-6 shrink-0 place-items-center rounded-full bg-green-ink text-white"
+                      className="grid size-6 shrink-0 place-items-center rounded-full bg-navy text-gold-bright"
                     >
                       <Icon name="check" size={14} strokeWidth={3.5} />
                     </span>
@@ -346,7 +346,7 @@ export default async function WpsLandingPage({ params }: Props) {
               </h2>
               {/* The starting fee shows only when `priceFrom` is set for "wps-payroll". */}
               {service && service.priceFrom !== null ? (
-                <p className="mt-3 text-lg font-bold text-green-ink">
+                <p className="mt-3 text-lg font-bold text-gold-ink">
                   {tService("priceFrom", { price: formatPrice(service.priceFrom) })}
                 </p>
               ) : null}
@@ -385,7 +385,7 @@ export default async function WpsLandingPage({ params }: Props) {
             <Link
               href={href("en", wpsGuidePath)}
               hrefLang="en"
-              className="btn btn-green shrink-0"
+              className="btn btn-gold shrink-0"
             >
               {copy.guideLink}
               <Icon name="arrowRight" size={20} className="shrink-0 rtl:rotate-180" />
@@ -398,7 +398,7 @@ export default async function WpsLandingPage({ params }: Props) {
               <li key={item.slug}>
                 <Link
                   href={href(locale, `/services/${item.slug}`)}
-                  className="card group flex h-full items-start gap-4 p-5 transition-colors hover:border-green-ink"
+                  className="card group flex h-full items-start gap-4 p-5 transition-colors hover:border-gold"
                 >
                   <span aria-hidden="true" className="icon-tile">
                     <Icon name={item.icon} size={22} />
@@ -420,7 +420,7 @@ export default async function WpsLandingPage({ params }: Props) {
       <section className="bg-white py-12" aria-labelledby="note-title">
         <div className="wrap">
           <div className="flex max-w-3xl gap-4">
-            <Icon name="shield" size={26} className="mt-0.5 shrink-0 text-green-ink" />
+            <Icon name="shield" size={26} className="mt-0.5 shrink-0 text-gold-ink" />
             <div>
               <h2 id="note-title" className="text-xl">
                 {copy.noteTitle}

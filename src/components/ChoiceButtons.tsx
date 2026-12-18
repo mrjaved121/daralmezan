@@ -29,13 +29,13 @@ export default async function ChoiceButtons({ locale }: { locale: Locale }) {
               href={buildWhatsAppLink(t(`choices.${choice.key}.message`), locale)}
               target="_blank"
               rel="noopener noreferrer"
-              className="card group flex h-full flex-col items-start p-4 transition-colors hover:border-green-ink sm:p-5"
+              className="card group flex h-full flex-col items-start p-4 transition-colors hover:border-gold sm:p-5"
             >
               <span aria-hidden="true" className="flex w-full items-start justify-between">
                 <span className="icon-tile">
                   <Icon name={choice.icon} size={22} />
                 </span>
-                <WhatsAppIcon size={22} className="text-green-ink" />
+                <WhatsAppIcon size={22} className="text-gold-ink" />
               </span>
               <span className="mt-3 leading-snug font-bold underline-offset-4 group-hover:underline">
                 {title}

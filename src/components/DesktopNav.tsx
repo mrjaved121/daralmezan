@@ -79,7 +79,7 @@ export default function DesktopNav({ label, services, links }: Props) {
                             href={link.href}
                             onClick={() => setOpen(false)}
                             aria-current={pathname === link.href ? "page" : undefined}
-                            className="block py-1.5 text-sm leading-snug font-semibold text-navy underline-offset-4 hover:text-green-ink hover:underline aria-[current=page]:text-green-ink"
+                            className="block py-1.5 text-sm leading-snug font-semibold text-navy underline-offset-4 hover:text-gold-ink hover:underline aria-[current=page]:text-gold-ink"
                           >
                             {link.label}
                           </Link>

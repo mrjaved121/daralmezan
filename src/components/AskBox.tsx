@@ -46,7 +46,7 @@ export default function AskBox({ locale, labels }: Props) {
               aria-describedby="ask-hint"
               className="field min-h-14 flex-1"
             />
-            <button type="submit" className="btn btn-green">
+            <button type="submit" className="btn btn-gold">
               <WhatsAppIcon size={24} className="shrink-0" />
               {labels.send}
             </button>

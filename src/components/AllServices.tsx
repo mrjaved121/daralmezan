@@ -23,7 +23,7 @@ export default async function AllServices({ locale }: { locale: Locale }) {
         <li key={service.slug}>
           <Link
             href={href(locale, `/services/${service.slug}`)}
-            className="card group relative flex h-full gap-4 p-5 shadow-card transition-colors hover:border-green-ink sm:block sm:p-6"
+            className="card group relative flex h-full gap-4 p-5 shadow-card transition-colors hover:border-gold sm:block sm:p-6"
           >
             <span
               aria-hidden="true"
@@ -35,7 +35,7 @@ export default async function AllServices({ locale }: { locale: Locale }) {
               <Icon name={service.icon} size={24} />
             </span>
             <div className="min-w-0">
-              <p className="pe-8 text-xs font-bold text-green-ink sm:mt-5 sm:pe-0">
+              <p className="pe-8 text-xs font-bold text-gold-ink sm:mt-5 sm:pe-0">
                 {pick(locale, category.titleEn, category.titleAr)}
               </p>
               <h3 className="mt-1 text-lg leading-snug underline-offset-4 group-hover:underline">
@@ -54,7 +54,7 @@ export default async function AllServices({ locale }: { locale: Locale }) {
           href={buildWhatsAppLink(tc("defaultWhatsApp"), locale)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-1.5 self-start font-bold text-green-bright underline underline-offset-4"
+          className="inline-flex min-h-11 items-center gap-1.5 self-start font-bold text-gold-bright underline underline-offset-4"
         >
           {tc("askOnWhatsApp")}
           <Icon name="arrowRight" size={16} className="rtl:rotate-180" />

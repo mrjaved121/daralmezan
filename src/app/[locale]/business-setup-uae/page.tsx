@@ -67,17 +67,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-/** Short green line under a heading. */
+/** Short gold line under a heading. */
 function GreenBar({ center = false }: { center?: boolean }) {
   return (
     <span
       aria-hidden="true"
-      className={`mt-4 block h-1 w-14 rounded-full bg-green ${center ? "mx-auto" : ""}`}
+      className={`mt-4 block h-1 w-14 rounded-full bg-gold ${center ? "mx-auto" : ""}`}
     />
   );
 }
 
-/** Centred section heading: title, one line of text, green line. */
+/** Centred section heading: title, one line of text, gold line. */
 function Heading({ id, title, text }: { id: string; title: string; text?: string }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
@@ -90,20 +90,20 @@ function Heading({ id, title, text }: { id: string; title: string; text?: string
   );
 }
 
-/** The hero title, with its last words in green and a swoosh under them. */
+/** The hero title, with its last words in gold and a swoosh under them. */
 function HeroTitle({ title, mark }: { title: string; mark: string }) {
   const start = title.lastIndexOf(mark);
   if (start === -1) return title;
   return (
     <>
       {title.slice(0, start)}
-      <span className="relative inline-block text-green-bright ltr:italic">
+      <span className="relative inline-block text-gold-bright ltr:italic">
         {mark}
         <svg
           aria-hidden="true"
           viewBox="0 0 200 12"
           preserveAspectRatio="none"
-          className="absolute inset-x-0 -bottom-1 h-2.5 w-full text-green rtl:-scale-x-100"
+          className="absolute inset-x-0 -bottom-1 h-2.5 w-full text-gold rtl:-scale-x-100"
         >
           <path d="M2 9 C 60 2, 140 2, 198 6" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
         </svg>
@@ -171,7 +171,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
           <div className="lg:self-end">
             <p className="flex items-center gap-4 text-sm font-bold tracking-[0.25em] uppercase rtl:tracking-normal">
               {copy.eyebrow}
-              <span aria-hidden="true" className="h-0.5 w-14 shrink-0 rounded-full bg-green" />
+              <span aria-hidden="true" className="h-0.5 w-14 shrink-0 rounded-full bg-gold" />
             </p>
             <h1 id="hero-title" className="h-hero mt-5 max-w-xl lg:text-[3.5rem]">
               <HeroTitle title={copy.heroTitle} mark={copy.heroMark} />
@@ -186,7 +186,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
               rel="noopener noreferrer"
               className="btn mt-7 border border-white/40 text-white transition-colors hover:border-white hover:bg-white/10 max-sm:hidden"
             >
-              <WhatsAppIcon size={22} className="shrink-0 text-green-bright" />
+              <WhatsAppIcon size={22} className="shrink-0 text-gold-bright" />
               {tCommon("chatOnWhatsApp")}
               <span className="sr-only"> ({tCommon("newTab")})</span>
             </a>
@@ -198,7 +198,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
                   key={item.text}
                   className={`flex items-center gap-3 text-sm leading-snug font-semibold sm:px-4 sm:first:ps-0 ${index > 0 ? "sm:border-s sm:border-white/25" : ""}`}
                 >
-                  <Icon name={item.icon} size={30} strokeWidth={1.75} className="shrink-0 text-green-bright" />
+                  <Icon name={item.icon} size={30} strokeWidth={1.75} className="shrink-0 text-gold-bright" />
                   {item.text}
                 </li>
               ))}
@@ -245,7 +245,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
           preserveAspectRatio="none"
           className="absolute inset-x-0 -bottom-px h-10 w-full rtl:-scale-x-100 lg:h-16"
         >
-          <path d="M0 52 C 360 98, 860 0, 1440 34 L1440 90 L0 90 Z" fill="#1faa4f" />
+          <path d="M0 52 C 360 98, 860 0, 1440 34 L1440 90 L0 90 Z" fill="#c9a24b" />
           <path d="M0 66 C 380 104, 880 22, 1440 54 L1440 90 L0 90 Z" fill="#ffffff" />
         </svg>
       </section>
@@ -268,11 +268,11 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 160 48"
-                  className="absolute start-0 top-0 h-12 w-40 text-green rtl:-scale-x-100"
+                  className="absolute start-0 top-0 h-12 w-40 text-gold rtl:-scale-x-100"
                 >
                   <path d="M0 0 H160 C 96 4, 36 16, 0 48 Z" fill="currentColor" />
                 </svg>
-                <span aria-hidden="true" className="relative mt-4 shrink-0 text-green-ink sm:mt-6">
+                <span aria-hidden="true" className="relative mt-4 shrink-0 text-gold-ink sm:mt-6">
                   <Icon name={type.icon} size={72} strokeWidth={1.4} />
                 </span>
                 <div className="sm:border-s sm:border-line sm:ps-6">
@@ -297,15 +297,15 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
               locale={locale}
               message={offshore.message}
               size="sm"
-              variant="green"
-              className="shrink-0 bg-white! text-green-ink! ring-1 ring-green-ink hover:bg-green-soft!"
+              variant="gold"
+              className="shrink-0 bg-white! text-gold-ink! ring-1 ring-gold-ink hover:bg-gold-soft!"
             >
               {offshore.cta}
             </WhatsAppButton>
           </div>
 
           <div className="mt-10 flex justify-center">
-            <a href="#help" className="btn btn-green w-full px-10 sm:w-auto">
+            <a href="#help" className="btn btn-gold w-full px-10 sm:w-auto">
               {copy.routesCta}
               <Icon name="arrowRight" size={20} className="shrink-0 rtl:rotate-180" />
             </a>
@@ -393,17 +393,17 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
       </section>
 
       {/* 4. Steps */}
-      <section id="steps" className="section bg-green-soft/45" aria-labelledby="steps-title">
+      <section id="steps" className="section bg-gold-soft/45" aria-labelledby="steps-title">
         <div className="wrap">
           <Heading id="steps-title" title={copy.stepsTitle} text={copy.stepsSub} />
           <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
             {copy.steps.map((step, index) => (
               <li key={step.title} className="relative text-center">
-                <div className="relative mx-auto grid size-20 place-items-center rounded-full bg-white text-green-ink shadow-card">
+                <div className="relative mx-auto grid size-20 place-items-center rounded-full bg-white text-gold-ink shadow-card">
                   <Icon name={step.icon} size={34} strokeWidth={1.6} />
                   <span
                     aria-hidden="true"
-                    className="absolute -start-1.5 -top-1.5 grid size-8 place-items-center rounded-full bg-green-ink text-sm font-bold text-white ring-4 ring-white"
+                    className="absolute -start-1.5 -top-1.5 grid size-8 place-items-center rounded-full bg-navy text-sm font-bold text-gold-bright ring-4 ring-white"
                   >
                     {index + 1}
                   </span>
@@ -412,7 +412,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
                   <Icon
                     name="arrowRight"
                     size={22}
-                    className="absolute top-[1.75rem] -end-[1.4rem] hidden text-green-ink/70 lg:block rtl:rotate-180"
+                    className="absolute top-[1.75rem] -end-[1.4rem] hidden text-gold-ink/70 lg:block rtl:rotate-180"
                   />
                 ) : null}
                 <h3 className="mt-5 text-lg leading-snug">{step.title}</h3>
@@ -444,7 +444,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
               <li key={item.title} className="card flex items-start gap-3 p-5">
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-green-ink text-white"
+                  className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-navy text-gold-bright"
                 >
                   <Icon name="check" size={16} strokeWidth={3.5} />
                 </span>
@@ -472,7 +472,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
                   <li key={item} className="flex items-center gap-3.5 px-5 py-3.5">
                     <span
                       aria-hidden="true"
-                      className="grid size-6 shrink-0 place-items-center rounded-full bg-green-ink text-white"
+                      className="grid size-6 shrink-0 place-items-center rounded-full bg-navy text-gold-bright"
                     >
                       <Icon name="check" size={14} strokeWidth={3.5} />
                     </span>
@@ -492,7 +492,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
               </h2>
               {/* The starting fee shows only when `priceFrom` is set for "business-setup". */}
               {service && service.priceFrom !== null ? (
-                <p className="mt-3 text-lg font-bold text-green-ink">
+                <p className="mt-3 text-lg font-bold text-gold-ink">
                   {tService("priceFrom", { price: formatPrice(service.priceFrom) })}
                 </p>
               ) : null}
@@ -532,7 +532,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
               <li key={item.slug}>
                 <Link
                   href={href(locale, `/services/${item.slug}`)}
-                  className="card group flex h-full items-start gap-4 p-5 transition-colors hover:border-green-ink"
+                  className="card group flex h-full items-start gap-4 p-5 transition-colors hover:border-gold"
                 >
                   <span aria-hidden="true" className="icon-tile">
                     <Icon name={item.icon} size={22} />
@@ -556,7 +556,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
       <section className="bg-white py-12" aria-labelledby="note-title">
         <div className="wrap">
           <div className="flex max-w-3xl gap-4">
-            <Icon name="shield" size={26} className="mt-0.5 shrink-0 text-green-ink" />
+            <Icon name="shield" size={26} className="mt-0.5 shrink-0 text-gold-ink" />
             <div>
               <h2 id="note-title" className="text-xl">
                 {copy.noteTitle}

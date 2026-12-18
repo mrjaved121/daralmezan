@@ -18,13 +18,13 @@ type Props = {
   locale: Locale;
   title: string;
   sub?: string;
-  /** Small green line above the title. */
+  /** Small gold line above the title. */
   eyebrow?: string;
   /** Pages between Home and this page, then this page last. */
   crumbs: Crumb[];
   /**
    * White card shown on the Dubai photo beside the title, as on the home page.
-   * Without it the header is a plain navy band.
+   * Without it the header is a navy band of text only.
    */
   panel?: ReactNode;
   children?: ReactNode;
@@ -45,13 +45,12 @@ export default async function PageHero({
 }: Props) {
   const t = await getTranslations("Common");
   const all: Crumb[] = [{ label: t("home"), path: "/" }, ...crumbs];
-  const dark = !panel;
 
   const content = (
     <>
       <nav aria-label={t("breadcrumb")} className="mb-4">
         <ol
-          className={`flex flex-wrap items-center gap-x-1.5 text-sm font-semibold ${dark ? "text-on-navy" : "text-muted"}`}
+          className="flex flex-wrap items-center gap-x-1.5 text-sm font-semibold text-on-navy"
         >
           {all.map((crumb, index) => {
             const last = index === all.length - 1;
@@ -60,7 +59,7 @@ export default async function PageHero({
                 {last ? (
                   <span
                     aria-current="page"
-                    className={`inline-flex min-h-11 items-center ${dark ? "text-white" : "text-navy"}`}
+                    className="inline-flex min-h-11 items-center text-white"
                   >
                     {crumb.label}
                   </span>
@@ -85,10 +84,10 @@ export default async function PageHero({
         </ol>
       </nav>
 
-      {eyebrow ? <p className={`eyebrow mb-3 ${dark ? "eyebrow-dark" : ""}`}>{eyebrow}</p> : null}
+      {eyebrow ? <p className="eyebrow eyebrow-dark mb-3">{eyebrow}</p> : null}
       <h1 className="h1">{title}</h1>
       {sub ? (
-        <p className={`mt-5 max-w-2xl text-lg leading-relaxed ${dark ? "text-on-navy" : "text-muted"}`}>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-on-navy">
           {sub}
         </p>
       ) : null}
@@ -97,10 +96,12 @@ export default async function PageHero({
   );
 
   return (
-    <section className={dark ? "bg-navy text-white" : "bg-white"}>
+    <section className={panel ? "bg-navy" : "panel-navy"}>
       {panel ? (
         <div className="grid lg:grid-cols-2">
-          <div className="split-start flex flex-col justify-center py-10 lg:py-14">{content}</div>
+          <div className="split-start panel-navy flex flex-col justify-center py-10 lg:py-16">
+            {content}
+          </div>
           <SkylinePanel>{panel}</SkylinePanel>
         </div>
       ) : (

@@ -68,8 +68,8 @@ export default function QuickQuote({ locale, formName, questions, labels }: Prop
                     }
                     className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 px-4 py-2 text-start leading-snug font-semibold transition-colors ${
                       chosen
-                        ? "border-green-ink bg-green-ink text-white"
-                        : "border-line bg-white hover:border-green-ink"
+                        ? "border-navy bg-navy text-white"
+                        : "border-line bg-white hover:border-gold"
                     }`}
                   >
                     {chosen ? <Icon name="check" size={16} strokeWidth={3.5} className="shrink-0" /> : null}
@@ -83,7 +83,7 @@ export default function QuickQuote({ locale, formName, questions, labels }: Prop
       </div>
 
       <div className="mt-8 flex flex-col gap-x-5 gap-y-3 border-t border-line pt-6 sm:flex-row sm:items-center">
-        <button type="button" onClick={send} className="btn btn-green w-full sm:w-auto">
+        <button type="button" onClick={send} className="btn btn-gold w-full sm:w-auto">
           <WhatsAppIcon size={24} className="shrink-0" />
           {labels.submit}
           <Icon name="arrowRight" size={20} className="rtl:rotate-180" />
