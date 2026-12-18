@@ -72,7 +72,9 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
                 src={embedUrl}
                 title={t("mapTitle")}
                 loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                style={{ border: 0 }}
                 className="block h-full min-h-80 w-full border-0"
               />
             </div>
