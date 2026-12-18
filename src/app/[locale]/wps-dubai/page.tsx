@@ -111,7 +111,7 @@ export default async function WpsAdPage({ params }: Props) {
                 <span className="bg-gold py-1 text-xs leading-none font-bold tracking-[0.12em] uppercase rtl:tracking-normal">
                   {ad.leafTop}
                 </span>
-                <span className="font-display pt-1.5 text-[2.5rem] leading-none font-bold">1</span>
+                <span className="pt-1.5 text-[2.5rem] leading-none font-bold">1</span>
                 <span className="pt-0.5 pb-2 text-xs leading-none font-semibold text-muted">{ad.leafBottom}</span>
               </span>
               <p className="text-sm leading-snug font-bold tracking-[0.14em] text-gold-bright uppercase rtl:tracking-normal">
@@ -239,7 +239,7 @@ export default async function WpsAdPage({ params }: Props) {
             </div>
             <div className="mt-2 grid" style={DAY_COLUMNS}>
               {DAYS.map((day) => (
-                <span key={day} className="font-display text-center text-sm font-bold text-gold-bright sm:text-lg">
+                <span key={day} className="text-center text-sm font-bold text-gold-bright sm:text-lg">
                   {wpsKeyDays.includes(day) ? day : ""}
                 </span>
               ))}
@@ -304,7 +304,7 @@ export default async function WpsAdPage({ params }: Props) {
           <ol className="mt-10 grid gap-8 lg:grid-cols-3 lg:gap-10">
             {ad.steps.map((step, index) => (
               <li key={step.title} className="border-t-2 border-gold pt-5">
-                <span aria-hidden="true" className="font-display text-5xl leading-none font-bold text-gold-ink">
+                <span aria-hidden="true" className="text-5xl leading-none font-bold text-gold-ink">
                   {index + 1}
                 </span>
                 <h3 className="mt-4 text-xl leading-snug">{step.title}</h3>

@@ -28,8 +28,6 @@
 
   --font-sans:
     var(--font-montserrat), ui-sans-serif, system-ui, "Segoe UI", Tahoma, sans-serif;
-  /* Main headings in English: a serif, for a calm and established look. */
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   /* Montserrat without its Arial-based fallback first, so Arabic letters reach IBM Plex. */
   --font-arabic:
     var(--font-latin, "Montserrat"), var(--font-plex-arabic), ui-sans-serif, system-ui,
@@ -73,14 +71,6 @@
     font-weight: 700;
     letter-spacing: -0.02em;
     text-wrap: balance;
-  }
-
-  /* English main headings use the serif. Arabic keeps IBM Plex in bold. */
-  html[lang="en"] :is(h1, h2, .h-hero) {
-    font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    font-synthesis: none;
   }
 
   html[lang="ar"] body {
