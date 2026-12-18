@@ -1,11 +1,11 @@
 ---
 title: Dubai South Business Hub Free Zone: Cost, Visas & Setup
 h1: Dubai South Business Hub free zone: licence cost, visas and how to set up
-description: Dubai South Business Hub free zone explained: licence packages and prices, visa allocations, flexi-desk, activities, setup steps and who it suits. Checked December 2026.
+description: Dubai South Business Hub free zone: licence packages and prices, visa allocations, flexi-desk, setup steps and who it suits. Checked December 2026.
 summary: What the Dubai South Business Hub licence includes, the published package prices, how visas work, the setup steps, and how it compares with a mainland licence.
 keyword: Dubai South Business Hub free zone
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-17
 service: business-setup
 ---
 Dubai South Business Hub (DSBH) is a free zone licence option in Dubai South, the district around Al Maktoum International Airport. Its published packages start at AED 12,500 for a one-year licence with a flexi-desk and no visa, AED 16,350 with one visa allocation and AED 20,050 with three visa allocations. The free zone says the licence is issued within one business day after all documents are submitted, and that the setup is fully digital.
