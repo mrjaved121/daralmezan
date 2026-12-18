@@ -56,7 +56,7 @@ export default async function ServiceCard({ service, locale }: Props) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t("askAbout", { title })}
-          className="btn btn-green btn-sm"
+          className="btn btn-gold btn-sm"
         >
           <WhatsAppIcon size={18} />
           {t("askOnWhatsApp")}
@@ -64,7 +64,7 @@ export default async function ServiceCard({ service, locale }: Props) {
         <Link
           href={href(locale, `/services/${service.slug}`)}
           aria-label={t("detailsFor", { title })}
-          className="inline-flex min-h-11 items-center gap-1.5 font-bold hover:text-green-ink"
+          className="inline-flex min-h-11 items-center gap-1.5 font-bold hover:text-gold-ink"
         >
           {t("details")}
           <Icon name="arrowRight" size={16} className="rtl:rotate-180" />

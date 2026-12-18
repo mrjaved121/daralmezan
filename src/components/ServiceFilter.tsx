@@ -29,8 +29,8 @@ export default function ServiceFilter({ label, allLabel, chips, sections }: Prop
               onClick={() => setActive(chip.id)}
               className={`inline-flex min-h-11 items-center rounded-md border px-4 text-sm font-bold transition-colors ${
                 selected
-                  ? "border-green-ink bg-green-ink text-white"
-                  : "border-line bg-white text-navy hover:text-green-ink"
+                  ? "border-navy bg-navy text-white"
+                  : "border-line bg-white text-navy hover:text-gold-ink"
               }`}
             >
               {chip.label}

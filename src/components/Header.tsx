@@ -37,7 +37,7 @@ export default async function Header({ locale }: { locale: Locale }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white">
+    <header className="sticky top-0 z-40 border-t-2 border-b border-t-gold border-b-line bg-white">
       <div className="wrap relative flex h-[4.5rem] items-center justify-between gap-2 sm:gap-3">
         <Logo locale={locale} label={t("homeLink")} />
 

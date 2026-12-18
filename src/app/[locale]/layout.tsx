@@ -1,7 +1,7 @@
 import "../globals.css";
 import type { CSSProperties } from "react";
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Arabic, Montserrat } from "next/font/google";
+import { Fraunces, IBM_Plex_Sans_Arabic, Montserrat } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -21,6 +21,13 @@ import MobileChatBar from "@/components/MobileChatBar";
 const montserrat = Montserrat({
   subsets: ["latin"],
   variable: "--font-montserrat",
+  display: "swap",
+});
+
+// Main headings in English
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -98,7 +105,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0f1730",
+  themeColor: "#0b1533",
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
@@ -112,7 +119,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
     <html
       lang={locale}
       dir={isRtl(locale) ? "rtl" : "ltr"}
-      className={`${montserrat.variable} ${plexArabic.variable}`}
+      className={`${montserrat.variable} ${fraunces.variable} ${plexArabic.variable}`}
       style={{ "--font-latin": latinFontName } as CSSProperties}
     >
       {/* Google Tag Manager (loads Google Analytics) */}

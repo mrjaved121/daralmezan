@@ -39,11 +39,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   });
 }
 
-/** Page title with a green line under its last words. */
+/** Page title with a gold line under its last words. */
 function HeroTitle({
   title,
   mark,
-  markClass = "underline-green",
+  markClass = "underline-gold",
 }: {
   title: string;
   mark: string;
@@ -112,37 +112,39 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   return (
     <>
       {/* 1. Hero: text on one side, enquiry form on the Dubai photo */}
-      <section className="bg-white" aria-labelledby="hero-title">
+      <section className="bg-navy" aria-labelledby="hero-title">
         <div className="grid lg:grid-cols-2">
-          <div className="split-start flex flex-col justify-center py-12 lg:py-14">
+          <div className="split-start panel-navy flex flex-col justify-center py-12 lg:py-16">
             {/* The H1 says what we do and where. The big friendly question comes after it. */}
-            <h1 id="hero-title" className="eyebrow">
+            <h1 id="hero-title" className="eyebrow eyebrow-dark">
               {t("h1Keyword")}
             </h1>
             {offerPrice ? (
               <>
                 {/* Company setup offer. The price is `setupFeeFrom` in src/config/site.ts. */}
-                <p className="offer-pill mt-5">
+                <p className="offer-pill mt-6">
                   <span aria-hidden="true" className="offer-dot" />
                   {t("offerPill")}
                 </p>
-                <p className="h-hero mt-4">
+                <p className="h-hero mt-5">
                   <HeroTitle
                     title={t("offerH1", { price: offerPrice })}
                     mark={t("offerH1Mark", { price: offerPrice })}
                     markClass="price-mark"
                   />
                 </p>
-                <p className="mt-6 text-xl font-bold text-green-ink sm:text-2xl">{t("heroLine")}</p>
-                <p className="lead mt-5">{t("offerSub", { price: offerPrice })}</p>
+                <span aria-hidden="true" className="rule-gold mt-7" />
+                <p className="mt-5 text-lg font-semibold text-white sm:text-xl">{t("heroLine")}</p>
+                <p className="lead mt-3 text-on-navy">{t("offerSub", { price: offerPrice })}</p>
               </>
             ) : (
               <>
-                <p className="h-hero mt-4">
+                <p className="h-hero mt-5">
                   <HeroTitle title={t("h1")} mark={t("h1Mark")} />
                 </p>
-                <p className="mt-6 text-xl font-bold text-green-ink sm:text-2xl">{t("heroLine")}</p>
-                <p className="lead mt-5">{t("sub")}</p>
+                <span aria-hidden="true" className="rule-gold mt-7" />
+                <p className="mt-5 text-lg font-semibold text-white sm:text-xl">{t("heroLine")}</p>
+                <p className="lead mt-3 text-on-navy">{t("sub")}</p>
               </>
             )}
             <div className="mt-8 flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
@@ -152,7 +154,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               />
               <a
                 href="#services"
-                className="inline-flex min-h-11 items-center justify-center gap-2 px-1 font-bold hover:text-green-ink"
+                className="inline-flex min-h-11 items-center justify-center gap-2 px-1 font-bold text-white underline-offset-8 hover:text-gold-bright hover:underline"
               >
                 {t("seeAll")}
                 <Icon name="arrowRight" size={18} className="rtl:rotate-180" />
@@ -160,11 +162,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
             <ul
               aria-label={t("trustLabel")}
-              className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold"
+              className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-sm font-semibold text-on-navy"
             >
               {trust.map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <Icon name="check" size={18} strokeWidth={3} className="shrink-0 text-green-ink" />
+                  <Icon name="check" size={18} strokeWidth={3} className="shrink-0 text-gold-bright" />
                   {item}
                 </li>
               ))}
@@ -203,7 +205,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       {/* 3. Why people choose us */}
       <section className="bg-white" aria-labelledby="why-title">
         <div className="grid lg:grid-cols-2">
-          <div className="split-start flex flex-col justify-center bg-navy py-14 text-white lg:py-24">
+          <div className="split-start panel-navy flex flex-col justify-center py-14 lg:py-24">
             <p className="eyebrow eyebrow-dark">{t("whyEyebrow")}</p>
             <h2 id="why-title" className="section-title mt-3">
               {t("whyTitle")}
@@ -223,7 +225,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               <li key={reason.title} className="card flex items-start gap-3 p-5">
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-green-ink text-white"
+                  className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-navy text-gold-bright"
                 >
                   <Icon name="check" size={16} strokeWidth={3.5} />
                 </span>
@@ -334,7 +336,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             <dl className="mt-6 grid gap-4 md:grid-cols-2">
               {goodToKnow.map((item) => (
                 <div key={item.title} className="rounded-lg bg-surface p-5">
-                  <dt className="font-bold text-green-ink">{item.title}</dt>
+                  <dt className="font-bold text-gold-ink">{item.title}</dt>
                   <dd className="mt-2 leading-relaxed">{item.text}</dd>
                 </div>
               ))}
@@ -385,7 +387,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                 href={contact.googleReviewsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-green shrink-0"
+                className="btn btn-gold shrink-0"
               >
                 {t("reviewsLink")}
                 <Icon name="arrowRight" size={18} className="rtl:rotate-180" />

@@ -28,7 +28,7 @@ export default async function ConsultSection({ locale }: { locale: Locale }) {
             {t("title")}
           </h2>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-on-navy">{t("sub", { brand })}</p>
-          <div className="mt-6 [&_li]:text-on-navy [&_svg]:text-green-bright">
+          <div className="mt-6 [&_li]:text-on-navy [&_svg]:text-gold-bright">
             <CheckList items={[t("point1"), t("point2"), t("point3")]} />
           </div>
           {contact.whatsappDisplay ? (
@@ -38,7 +38,7 @@ export default async function ConsultSection({ locale }: { locale: Locale }) {
                 href={buildWhatsAppLink(tc("defaultWhatsApp"), locale)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 text-green-bright underline underline-offset-4"
+                className="inline-flex min-h-11 items-center gap-2 text-gold-bright underline underline-offset-4"
               >
                 <WhatsAppIcon size={20} />
                 <bdi dir="ltr">{contact.whatsappDisplay}</bdi>

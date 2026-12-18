@@ -160,7 +160,7 @@ export default function ConsultForm({ locale, needs, starts, labels }: Props) {
         </select>
       </div>
 
-      <button type="submit" className="btn btn-green w-full">
+      <button type="submit" className="btn btn-gold w-full">
         <WhatsAppIcon size={20} />
         {labels.submit}
       </button>

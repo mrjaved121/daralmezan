@@ -70,7 +70,7 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/prices
                     <th
                       scope="colgroup"
                       colSpan={3}
-                      className="px-4 py-3 text-start font-bold text-green-ink md:px-6"
+                      className="px-4 py-3 text-start font-bold text-gold-ink md:px-6"
                     >
                       {pick(locale, category.titleEn, category.titleAr)}
                     </th>
@@ -87,7 +87,7 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/prices
                         <th scope="row" className="px-4 py-3 text-start font-semibold md:px-6">
                           <Link
                             href={href(locale, `/services/${service.slug}`)}
-                            className="inline-flex min-h-11 items-center underline-offset-4 hover:text-green-ink hover:underline"
+                            className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold-ink hover:underline"
                           >
                             {title}
                           </Link>

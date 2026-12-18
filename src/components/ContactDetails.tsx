@@ -21,7 +21,7 @@ function DetailRow({ icon, label, children }: { icon: ReactNode; label: string; 
   );
 }
 
-const detailLink = "underline-offset-4 hover:text-green-ink hover:underline";
+const detailLink = "underline-offset-4 hover:text-gold-ink hover:underline";
 
 /** Phone, WhatsApp, email, address, hours and social profiles. Empty values in src/config/site.ts are hidden. */
 export default async function ContactDetails({ locale }: { locale: Locale }) {

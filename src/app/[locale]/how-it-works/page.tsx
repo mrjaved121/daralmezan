@@ -109,7 +109,7 @@ export default async function HowItWorksPage({ params }: PageProps<"/[locale]/ho
                   <dt className="text-xl leading-snug font-bold text-navy">
                     {pick(locale, term.termEn, term.termAr)}
                     {name ? (
-                      <span className="mt-1 block text-sm leading-snug font-semibold text-green-ink">
+                      <span className="mt-1 block text-sm leading-snug font-semibold text-gold-ink">
                         {name}
                       </span>
                     ) : null}

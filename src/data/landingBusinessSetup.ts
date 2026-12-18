@@ -31,12 +31,12 @@ export type LandingCopy = {
   eyebrow: string;
   /** The main heading (H1). */
   heroTitle: string;
-  /** The last word or words of `heroTitle`. They are shown in green. */
+  /** The last word or words of `heroTitle`. They are shown in gold. */
   heroMark: string;
   heroSub: string;
   /** Three short promises under the text, each with an icon. */
   heroTrust: { icon: IconKey; text: string }[];
-  /** Text on the green WhatsApp buttons. */
+  /** Text on the gold WhatsApp buttons. */
   cta: string;
   /** Shorter button text for narrow phone screens. */
   ctaShort: string;
