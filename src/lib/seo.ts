@@ -102,7 +102,7 @@ function businessNode(locale: Locale, description: string): Json {
     alternateName: locale === "ar" ? site.brandName : site.brandNameAr,
     description,
     url: absoluteUrl(locale, "/"),
-    logo: `${contact.siteUrl}/logo.webp`,
+    logo: `${contact.siteUrl}/bizzaxiss-logo.webp`,
     image: `${contact.siteUrl}/${locale}/opengraph-image`,
     address: {
       "@type": "PostalAddress",
