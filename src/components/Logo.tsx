@@ -7,24 +7,26 @@ type Props = {
   locale: Locale;
   /** Extra words for screen readers, added after the brand name, e.g. "home page". */
   label: string;
-  /** For the navy footer: the whole logo is shown in one flat light gray. */
+  /** For the navy footer: the white and gold version of the logo. */
   onDark?: boolean;
 };
 
 /**
- * The logo picture: public/logo.webp (880 x 160 pixels, clear background).
- * To change the logo, replace that file with one of the same shape (5.5 : 1).
+ * The logo pictures, both with a clear background (1043 x 200 pixels, about 5.2 : 1):
+ *   public/bizzaxiss-logo.webp       navy and gold, for white backgrounds
+ *   public/bizzaxiss-logo-dark.webp  white and gold, for the navy footer
+ * To change the logo, replace both files with pictures of the same shape.
  */
 export default function Logo({ locale, label, onDark = false }: Props) {
   return (
     <Link href={href(locale)} className="inline-flex min-h-11 shrink-0 items-center">
       <Image
-        src="/logo.webp"
+        src={onDark ? "/bizzaxiss-logo-dark.webp" : "/bizzaxiss-logo.webp"}
         alt={brandName(locale)}
-        width={220}
+        width={209}
         height={40}
         loading="eager"
-        className={`h-7 w-auto min-[360px]:h-8 sm:h-10 ${onDark ? "[filter:brightness(0)_invert(0.8)]" : ""}`}
+        className="h-7 w-auto min-[360px]:h-8 sm:h-11"
       />
       <span className="sr-only">, {label}</span>
     </Link>
