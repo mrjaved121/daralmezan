@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...meta.openGraph,
       type: "article",
       publishedTime: guide.published,
-      modifiedTime: guide.updated,
+      modifiedTime: guide.updated > guide.published ? guide.updated : guide.published,
     },
   };
 }
@@ -179,7 +179,8 @@ export default async function GuidePage({ params }: Props) {
           description: guide.description,
           inLanguage: "en",
           datePublished: guide.published,
-          dateModified: guide.updated,
+          // A guide can be checked before the day it goes live.
+          dateModified: guide.updated > guide.published ? guide.updated : guide.published,
           wordCount: guide.words,
           image: `${contact.siteUrl}/en/opengraph-image`,
           author: { "@type": "Organization", "@id": `${contact.siteUrl}/#business`, name: brand },
