@@ -20,6 +20,13 @@ These apply to every item below. Where they ask for more than an older instructi
 - Format guides to copy: `content/guides/establishment-card-dubai.md` and
   `content/guides/labour-card-dubai.md`.
 
+## Target customers (owner, 18 December 2026)
+
+1. Dubai first. 2. Then the rest of the UAE. 3. Then customers in Saudi Arabia.
+No guide is written for readers in any other country. The queue below is in that order:
+Dubai items first, UAE-wide items next, other emirates after them, Saudi Arabia last.
+Do not change the order.
+
 ## Queue
 - [x] A. establishment card dubai — pro-services — file: establishment-card-dubai.
 - [x] B. labour card dubai — employment-visa — file: labour-card-dubai.
@@ -40,13 +47,9 @@ These apply to every item below. Where they ask for more than an older instructi
 - [ ] 15. offshore business setup dubai — business-setup — file: offshore-business-setup-dubai. Also: offshore company formation dubai. What an offshore company can and cannot do, the registries, steps, who it suits.
 - [ ] 16. ifza license cost — business-setup — file: ifza-license-cost. Use IFZA's own price page read in this run, with the date. Packages, visas, what is extra.
 - [ ] 17. meydan free zone license cost — business-setup — file: meydan-free-zone-license-cost. Use Meydan Free Zone's own price page read in this run, with the date.
-- [ ] 18. business setup sharjah — business-setup — file: business-setup-sharjah. Mainland (Sharjah Economic Development Department) and free zone options, steps and documents.
-- [ ] 19. pro services abu dhabi — pro-services — file: pro-services-abu-dhabi. Which authorities a PRO deals with in Abu Dhabi (ADDED, ICP, MOHRE), how it differs from Dubai. Say plainly that BizzAxiss is based in Dubai.
 - [ ] 20. trade name reservation dubai — business-setup — file: trade-name-reservation-dubai. DET naming rules, steps, fee, validity.
 - [ ] 21. general trading license dubai — business-setup — file: general-trading-license-dubai. Activities, what it allows, steps, how it differs from a normal trading licence.
 - [ ] 22. trade license cancellation cost in dubai — company-liquidation — file: trade-license-cancellation-cost-dubai. Only what the cancellation costs are made of. Link to item 12 and do not repeat its steps.
-- [ ] 23. business setup abu dhabi — business-setup — file: business-setup-abu-dhabi. Steps and documents with ADDED and the Abu Dhabi free zones.
-- [ ] 24. pro services sharjah — pro-services — file: pro-services-sharjah. Which authorities a PRO deals with in Sharjah, how it differs from Dubai.
 - [ ] 25. transport company license in dubai — business-setup — file: transport-company-license-dubai. Activities, RTA approvals, vehicles, steps.
 - [ ] 26. attestation services dubai — certificate-attestation — file: attestation-services-dubai. Company and personal papers: home-country steps, UAE embassy, MOFA attestation, official fees.
 - [ ] 27. vat registration uae — vat-corporate-tax — file: vat-registration-uae. Mandatory and voluntary thresholds from tax.gov.ae, EmaraTax steps, documents, penalties.
@@ -60,6 +63,16 @@ These apply to every item below. Where they ask for more than an older instructi
 - [ ] 33. corporate tax registration in the UAE — vat-corporate-tax — FTA EmaraTax registration, deadlines, rate and threshold (verify), small business relief, penalties.
 - [ ] 34. business bank account opening in the UAE — bank-account-opening — documents banks ask for, timelines, why applications are refused, checklist.
 - [ ] 35. trademark registration in the UAE — trademark-registration — Ministry of Economy steps, official fees, timeline, classes.
+
+### Stage 2: other emirates (after every Dubai and UAE-wide item above)
+- [ ] 18. business setup sharjah — business-setup — file: business-setup-sharjah. Mainland (Sharjah Economic Development Department) and free zone options, steps and documents.
+- [ ] 24. pro services sharjah — pro-services — file: pro-services-sharjah. Which authorities a PRO deals with in Sharjah, how it differs from Dubai.
+- [ ] 19. pro services abu dhabi — pro-services — file: pro-services-abu-dhabi. Which authorities a PRO deals with in Abu Dhabi (ADDED, ICP, MOHRE), how it differs from Dubai. Say plainly that BizzAxiss is based in Dubai.
+- [ ] 23. business setup abu dhabi — business-setup — file: business-setup-abu-dhabi. Steps and documents with ADDED and the Abu Dhabi free zones.
+
+### Stage 3: customers in Saudi Arabia (after stage 2)
+- [ ] 36. dubai company setup for saudi and gcc nationals — business-setup — file: dubai-company-setup-saudi-gcc-nationals. For a reader who lives in Saudi Arabia. What the UAE and Dubai rules say about GCC nationals owning a mainland or free zone company, which documents a Saudi national or a Saudi company gives, attestation of Saudi documents, whether the owner needs a UAE residence visa, steps that can be done without travelling and steps that need a visit, bank account. Official sources only (u.ae, DET / investindubai.gov.ae, MOFA, the free zone). Do not repeat /guides/business-setup-dubai; link to it.
+- [ ] 37. open a branch of a saudi company in dubai — business-setup — file: saudi-company-branch-dubai. Branch vs new company vs representative office, parent-company documents and their attestation in Saudi Arabia and the UAE, DET steps, who can be the manager, visas, what it costs is made of. Official sources only.
 
 ## Already on the site (no new guide needed)
 - typing center dubai: /guides/typing-center-dubai
