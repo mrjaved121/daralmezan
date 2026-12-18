@@ -21,13 +21,15 @@ export const site = {
   // TODO owner: check the Arabic building name matches the sign on the building
   addressLineAr:
     "بناية الشارقة الإسلامي، مكتب رقم 209، القصيص 2، بالقرب من مركز الطوار، دبي، الإمارات العربية المتحدة",
-  // Link that opens the office in Google Maps (the "Open map" link on the contact page).
+  // Map link used in the data for Google (structured data) and in llms.txt. It follows the written address above.
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Sharjah+Islamic+Building+Al+Qusais+2+Dubai",
+  // The "Open in Google Maps" link that visitors see next to the address. It opens the same place as the map below.
+  googleMapsLinkUrl:
+    "https://www.google.com/maps/search/?api=1&query=Amer+Lounge+Financial+Centre+Metro+Sheikh+Zayed+Road+Dubai",
   // Map shown on the contact page. In Google Maps: Share > Embed a map, copy only the src="..." address.
-  // TODO owner: this map shows the Al Twar 5 area. Replace it with the exact office pin when you have it.
   googleMapsEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14432.146531498372!2d55.3871247!3d25.269353100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5c3368ebdac1%3A0x7f25ff606e2daf10!2sAl%20Twar%20Fifth%20-%20Al%20Twar%205%20-%20Dubai!5e0!3m2!1sen!2sae!4v1797521961646!5m2!1sen!2sae",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3609.7607395443765!2d55.27133739678954!3d25.211289999999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f433217b88f27%3A0xeccdfa8b62404a0d!2sAmer%20Lounge%20Financial%20Centre%20Metro%20%7C%20Amer%20Center%20Sheikh%20Zayed%20Road%20%7C%20Visa%20Services!5e0!3m2!1sen!2sae!4v1797583793570!5m2!1sen!2sae",
 
   hours: "9:00 AM – 6:00 PM", // TODO owner: add the working days, e.g. "Mon – Sat, 9:00 AM – 6:00 PM"
   hoursAr: "9:00 صباحاً – 6:00 مساءً",
@@ -154,6 +156,8 @@ export const contact = {
   addressLine: clean(site.addressLine),
   addressLineAr: clean(site.addressLineAr) || clean(site.addressLine),
   googleMapsUrl: clean(site.googleMapsUrl),
+  /** Link behind "Open in Google Maps". Falls back to googleMapsUrl when empty. */
+  googleMapsLinkUrl: clean(site.googleMapsLinkUrl) || clean(site.googleMapsUrl),
   /** Only a real Google Maps embed address is accepted here. */
   googleMapsEmbedUrl: site.googleMapsEmbedUrl.startsWith("https://www.google.com/maps/embed?")
     ? site.googleMapsEmbedUrl

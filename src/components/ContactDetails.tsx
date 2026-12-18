@@ -35,9 +35,9 @@ export default async function ContactDetails({ locale }: { locale: Locale }) {
       {address ? (
         <DetailRow icon={<Icon name="mapPin" size={22} />} label={t("address")}>
           <span className="block">{address}</span>
-          {contact.googleMapsUrl ? (
+          {contact.googleMapsLinkUrl ? (
             <a
-              href={contact.googleMapsUrl}
+              href={contact.googleMapsLinkUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="link inline-flex min-h-11 items-center text-base"
