@@ -25,8 +25,9 @@ These apply to every item below. Where they ask for more than an older instructi
 
 ## Target keywords (owner, 19 December 2026)
 
-Only Dubai keywords, and only with a keyword difficulty (KD) under 40.
-Keywords with KD under 30 come first; Dubai keywords with KD 30 to 39 come after them.
+Only Dubai keywords, and only with a keyword difficulty (KD) under 30 (owner, 19 December 2026,
+later the same day: every topic on every one of his websites must be under 30). The three Dubai
+keywords with KD 30 to 39 were moved to "Parked" for that reason.
 A keyword for the whole UAE, another emirate or another country is not written.
 A keyword with no difficulty number is not written until the owner gives the number.
 The number in brackets on each line is the Ahrefs KD from the owner's list of 18 December 2026.
@@ -81,17 +82,15 @@ Do not repeat the all-Dubai guide on the same service: link to it and write what
 - [ ] 22. (KD 1) trade license cancellation cost in dubai — company-liquidation — file: trade-license-cancellation-cost-dubai. Only what the cancellation costs are made of. Link to item 12 and do not repeat its steps.
 - [ ] 25. (KD 0) transport company license in dubai — business-setup — file: transport-company-license-dubai. Activities, RTA approvals, vehicles, steps.
 
-### Dubai keywords with difficulty 30 to 39 (after every item above)
-- [ ] 29. (KD 34) real estate license dubai — business-setup — file: real-estate-license-dubai. Brokerage licence: DET and RERA steps, training and exam, documents.
-- [ ] 26. (KD 36) attestation services dubai — certificate-attestation — file: attestation-services-dubai. Also (owner's sheet, 19 Dec): mofa attestation services dubai, attestation services dubai price. Company and personal papers: home-country steps, UAE embassy, MOFA attestation, official fees.
-- [ ] 28. (KD 36) professional license dubai — business-setup — file: professional-license-dubai. Activities, ownership rules, steps, how it differs from a commercial licence.
-
 ## Parked: do not write these
 
 The owner's rule of 19 December 2026 keeps them out. They have no tick box on purpose.
 The routine must never pick an item from this section. The owner moves an item back
 to the queue when he wants it.
 
+- (parked: keyword difficulty 30 or more) 29. (KD 34) real estate license dubai — business-setup — file: real-estate-license-dubai. Brokerage licence: DET and RERA steps, training and exam, documents.
+- (parked: keyword difficulty 30 or more) 26. (KD 36) attestation services dubai — certificate-attestation — file: attestation-services-dubai. Also (owner's sheet, 19 Dec): mofa attestation services dubai, attestation services dubai price. Company and personal papers: home-country steps, UAE embassy, MOFA attestation, official fees.
+- (parked: keyword difficulty 30 or more) 28. (KD 36) professional license dubai — business-setup — file: professional-license-dubai. Activities, ownership rules, steps, how it differs from a commercial licence.
 - (parked: UAE keyword, not Dubai (KD 38)) 27. vat registration uae — vat-corporate-tax — file: vat-registration-uae. Mandatory and voluntary thresholds from tax.gov.ae, EmaraTax steps, documents, penalties.
 - (parked: UAE topic, no keyword difficulty number) 30. Golden visa for investors and business owners in the UAE — golden-visa — ICP and GDRFA criteria, property and company routes, documents, steps.
 - (parked: no keyword difficulty number) 31. Emirates ID renewal — emirates-id — ICP app and website steps, fees, fines for late renewal, lost card replacement.
