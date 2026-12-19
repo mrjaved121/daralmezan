@@ -210,6 +210,8 @@ Al Qusais sits on the eastern side of Dubai, next to the Sharjah border, on the 
 
 BizzAxiss works from Al Qusais. If you are in Al Qusais, Al Nahda, Al Twar or Muhaisnah, you can send your documents on WhatsApp first, and we will tell you what is missing before you travel.
 
+For the official centres, fees and metro directions in this area, read our guide to a [typing center in Al Qusais](/guides/typing-center-al-qusais).
+
 ### Deira
 
 Deira is the old trading centre of Dubai, with thousands of shops, trading companies and travel agents around Al Rigga, Naif, Port Saeed and the creek. Typing work in Deira is busy and fast, and it is mostly about trading companies and their staff: employment visas, partner and investor visas, licence renewals and document attestation. Parking is hard and counters are crowded at peak hours, so sending documents ahead and visiting once is the smart way to do it.
