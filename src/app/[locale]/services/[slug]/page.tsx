@@ -8,6 +8,7 @@ import { landingWps } from "@/data/landingWps";
 import { defaultSteps, serviceDetails } from "@/data/serviceDetails";
 import { serviceSeo } from "@/data/serviceSeo";
 import { categories, getRelatedServices, getService, services } from "@/data/services";
+import { getGuides } from "@/lib/guides";
 import { routing } from "@/i18n/routing";
 import { formatPrice, href, pick } from "@/lib/format";
 import { faqJsonLd, pageMetadata, serviceId, serviceJsonLd, webPageJsonLd } from "@/lib/seo";
@@ -85,6 +86,8 @@ export default async function ServicePage({ params }: Props) {
     answer: pick(locale, item.aEn, item.aAr),
   }));
   const related = getRelatedServices(service.slug, 3);
+  // Long guides written for this service (content/guides, "service:" line). Guides are in English only.
+  const serviceGuides = getGuides().filter((guide) => guide.service === service.slug);
 
   return (
     <>
@@ -146,6 +149,16 @@ export default async function ServicePage({ params }: Props) {
             </Link>
           </p>
         ) : null}
+        {serviceGuides.map((guide) => (
+          <p key={guide.slug} className="mt-3">
+            <Link
+              href={href("en", `/guides/${guide.slug}`)}
+              className="link inline-flex min-h-11 items-center"
+            >
+              {locale === "ar" ? `اقرأ الدليل الكامل (بالإنجليزية): ${guide.h1}` : `Read the full guide: ${guide.h1}`}
+            </Link>
+          </p>
+        ))}
       </PageHero>
 
       <div className="section bg-surface">
