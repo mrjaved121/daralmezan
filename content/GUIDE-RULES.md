@@ -44,7 +44,8 @@ The answer, in one short paragraph.
 
 ## Rules for the content
 
-1. 2,500 words or more, from facts and useful detail. No padding and no repeated paragraphs.
+1. 2,500 words or more, and normally about 3,000, from facts and useful detail. No padding
+   and no repeated paragraphs.
 2. Every rule, fee, deadline and document list comes from an official or primary source that
    was opened on the day of writing: u.ae, mohre.gov.ae, gdrfad.gov.ae, icp.gov.ae,
    investindubai.gov.ae / DET, dubailand.gov.ae, tax.gov.ae, mofa.gov.ae, the free zone's own
@@ -75,6 +76,31 @@ The answer, in one short paragraph.
     difficulty under 40 (the owner's rule of 19 December 2026), and names Dubai authorities,
     Dubai areas and Dubai fees. Do not write a guide for the whole UAE, another emirate or
     another country unless the owner puts it in the queue himself.
+14. Check the competitors before writing. Search the main keyword and open the first five
+    normal results (skip directories, maps, social media and government pages). For each one
+    note: its word count, its headings, the questions it answers, and the keywords and
+    phrases it uses for the topic. Then write a guide that covers every useful point they
+    cover and what they leave out, and that is at least as long as the longest useful one
+    (but 2,500 words at the least, and no padding to get there). Use the phrases that several
+    of them share in your headings and sentences, where they are true and fit. Never copy a
+    sentence and never take a fee or a fact from a competitor: facts come only from rule 2.
+    In the report of the run, give the five pages with their word counts.
+15. Write for search engines and for AI answers (ChatGPT, Claude, Perplexity, Google AI
+    Overviews), as they work at the time of writing:
+    - Answer first, then a `> Short answer:` note that still makes sense when quoted alone.
+    - Near the top, a short "Key facts" list: each line a full sentence with the amount, the
+      authority and "checked on <date>", so that an AI answer can quote one line by itself.
+    - Headings are the questions people really type. Find them with Google autocomplete for
+      the keyword and for the keyword plus "cost", "documents", "how", "online", "near me".
+    - Name each authority in full the first time, then by its short name. Use the same names
+      for the same things all through the guide.
+    - Steps as a numbered list, comparisons and fees as a table, documents as a list.
+    - Real local detail for a local keyword: the area, its districts, the nearest official
+      centres and stations, from official pages only.
+    - FAQ answers of 40 to 60 words that start with the direct answer.
+    - Every fact has its source after `<!-- sources -->`, and the guide says when it was checked.
+    - If the session lists the owner's skill "seo-geo-optimizer", load it and apply its
+      guidance for writing a page; where it differs from this file, this file wins.
 
 ## Before pushing
 
