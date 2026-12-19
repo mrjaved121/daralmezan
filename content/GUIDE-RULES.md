@@ -71,11 +71,10 @@ The answer, in one short paragraph.
 11. Nothing negative about the UAE, its authorities or any nationality.
 12. One guide per search intent. If the keyword is already covered by an existing guide or
     page, write about a clearly different angle, or skip it and note that in the queue.
-13. Who we write for, in this order: customers in Dubai first, then the rest of the UAE, then
-    customers in Saudi Arabia. Do not write a guide for readers in any other country. A Dubai
-    guide names Dubai authorities, Dubai areas and Dubai fees. A Saudi Arabia guide is for a
-    person or company in Saudi Arabia who needs a service in the UAE; it still describes UAE
-    rules from UAE official sources.
+13. Who we write for: customers in Dubai. Every guide targets a Dubai keyword with a keyword
+    difficulty under 40 (the owner's rule of 19 December 2026), and names Dubai authorities,
+    Dubai areas and Dubai fees. Do not write a guide for the whole UAE, another emirate or
+    another country unless the owner puts it in the queue himself.
 
 ## Before pushing
 
