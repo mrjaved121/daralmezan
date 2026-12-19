@@ -245,7 +245,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
           preserveAspectRatio="none"
           className="absolute inset-x-0 -bottom-px h-10 w-full rtl:-scale-x-100 lg:h-16"
         >
-          <path d="M0 52 C 360 98, 860 0, 1440 34 L1440 90 L0 90 Z" fill="#c9a24b" />
+          <path d="M0 52 C 360 98, 860 0, 1440 34 L1440 90 L0 90 Z" fill="#0060c0" />
           <path d="M0 66 C 380 104, 880 22, 1440 54 L1440 90 L0 90 Z" fill="#ffffff" />
         </svg>
       </section>

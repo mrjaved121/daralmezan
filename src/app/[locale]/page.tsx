@@ -111,12 +111,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* 1. Hero: text on one side, enquiry form on the other, on one flat navy */}
-      <section className="bg-navy" aria-labelledby="hero-title">
+      {/* 1. Hero: text on one side, enquiry form on the other, on one light background */}
+      <section className="border-b border-line bg-surface" aria-labelledby="hero-title">
         <div className="grid lg:grid-cols-2">
-          <div className="split-start panel-navy flex flex-col justify-center py-12 lg:py-16">
+          <div className="split-start flex flex-col justify-center py-12 lg:py-16">
             {/* The H1 says what we do and where. The big friendly question comes after it. */}
-            <h1 id="hero-title" className="eyebrow eyebrow-dark">
+            <h1 id="hero-title" className="eyebrow">
               {t("h1Keyword")}
             </h1>
             {offerPrice ? (
@@ -130,8 +130,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   />
                 </p>
                 <span aria-hidden="true" className="rule-gold mt-7" />
-                <p className="mt-5 text-lg font-semibold text-white sm:text-xl">{t("heroLine")}</p>
-                <p className="lead mt-3 text-on-navy">{t("offerSub", { price: offerPrice })}</p>
+                <p className="mt-5 text-lg font-semibold text-navy sm:text-xl">{t("heroLine")}</p>
+                <p className="lead mt-3 text-muted">{t("offerSub", { price: offerPrice })}</p>
               </>
             ) : (
               <>
@@ -139,20 +139,20 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                   <HeroTitle title={t("h1")} mark={t("h1Mark")} />
                 </p>
                 <span aria-hidden="true" className="rule-gold mt-7" />
-                <p className="mt-5 text-lg font-semibold text-white sm:text-xl">{t("heroLine")}</p>
-                <p className="lead mt-3 text-on-navy">{t("sub")}</p>
+                <p className="mt-5 text-lg font-semibold text-navy sm:text-xl">{t("heroLine")}</p>
+                <p className="lead mt-3 text-muted">{t("sub")}</p>
               </>
             )}
             <div className="mt-8 flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
-              {/* Outlined: the form's "Send on WhatsApp" is the one gold button of this screen. */}
+              {/* Outlined: the form's "Send on WhatsApp" is the one blue button of this screen. */}
               <WhatsAppButton
                 locale={locale}
-                variant="ghost"
+                variant="outline"
                 message={offerPrice ? t("offerMessage", { price: offerPrice }) : undefined}
               />
               <a
                 href="#services"
-                className="inline-flex min-h-11 items-center justify-center gap-2 px-1 font-bold text-white underline-offset-8 hover:text-gold-bright hover:underline"
+                className="inline-flex min-h-11 items-center justify-center gap-2 px-1 font-bold text-navy underline-offset-8 hover:text-blue-ink hover:underline"
               >
                 {t("seeAll")}
                 <Icon name="arrowRight" size={18} className="rtl:rotate-180" />
@@ -160,11 +160,11 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             </div>
             <ul
               aria-label={t("trustLabel")}
-              className="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-6 text-sm font-semibold text-on-navy"
+              className="mt-8 grid gap-x-6 gap-y-2 border-t border-line pt-6 text-sm font-semibold text-muted sm:grid-cols-2"
             >
               {trust.map((item) => (
                 <li key={item} className="flex items-center gap-2">
-                  <Icon name="check" size={18} strokeWidth={3} className="shrink-0 text-gold-bright" />
+                  <Icon name="check" size={18} strokeWidth={3} className="shrink-0 text-blue-ink" />
                   {item}
                 </li>
               ))}

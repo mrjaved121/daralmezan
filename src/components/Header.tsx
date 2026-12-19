@@ -60,7 +60,7 @@ export default async function Header({ locale }: { locale: Locale }) {
             locale={locale}
             size="sm"
             variant="outline"
-            className="border-navy/30 whitespace-nowrap max-md:hidden"
+            className="whitespace-nowrap max-md:hidden"
           >
             {tc("chatWithUs")}
           </WhatsAppButton>

@@ -103,7 +103,7 @@ export default async function ServicePage({ params }: Props) {
         panel={
           <section
             aria-labelledby="service-action-title"
-            className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl sm:p-8"
+            className="w-full max-w-md rounded-xl border border-t-[3px] border-line border-t-blue bg-white p-6 shadow-lift sm:p-8"
           >
             <h2 id="service-action-title" className="text-2xl">
               {isBusinessSetup ? t("consultationTitle") : t("priceTitle", { title })}

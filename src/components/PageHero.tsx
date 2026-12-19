@@ -18,13 +18,13 @@ type Props = {
   locale: Locale;
   title: string;
   sub?: string;
-  /** Small gold line above the title. */
+  /** Small blue line above the title. */
   eyebrow?: string;
   /** Pages between Home and this page, then this page last. */
   crumbs: Crumb[];
   /**
-   * White card shown on the Dubai photo beside the title, as on the home page.
-   * Without it the header is a navy band of text only.
+   * White card shown beside the title, as on the home page.
+   * Without it the header is a light band of text only.
    */
   panel?: ReactNode;
   children?: ReactNode;
@@ -50,7 +50,7 @@ export default async function PageHero({
     <>
       <nav aria-label={t("breadcrumb")} className="mb-4">
         <ol
-          className="flex flex-wrap items-center gap-x-1.5 text-sm font-semibold text-on-navy"
+          className="flex flex-wrap items-center gap-x-1.5 text-sm font-semibold text-muted"
         >
           {all.map((crumb, index) => {
             const last = index === all.length - 1;
@@ -59,7 +59,7 @@ export default async function PageHero({
                 {last ? (
                   <span
                     aria-current="page"
-                    className="inline-flex min-h-11 items-center text-white"
+                    className="inline-flex min-h-11 items-center text-navy"
                   >
                     {crumb.label}
                   </span>
@@ -84,10 +84,10 @@ export default async function PageHero({
         </ol>
       </nav>
 
-      {eyebrow ? <p className="eyebrow eyebrow-dark mb-3">{eyebrow}</p> : null}
+      {eyebrow ? <p className="eyebrow mb-3">{eyebrow}</p> : null}
       <h1 className="h1">{title}</h1>
       {sub ? (
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-on-navy">
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
           {sub}
         </p>
       ) : null}
@@ -96,10 +96,10 @@ export default async function PageHero({
   );
 
   return (
-    <section className={panel ? "bg-navy" : "panel-navy"}>
+    <section className="border-b border-line bg-surface">
       {panel ? (
         <div className="grid lg:grid-cols-2">
-          <div className="split-start panel-navy flex flex-col justify-center py-10 lg:py-16">
+          <div className="split-start flex flex-col justify-center py-10 lg:py-16">
             {content}
           </div>
           <SkylinePanel>{panel}</SkylinePanel>
