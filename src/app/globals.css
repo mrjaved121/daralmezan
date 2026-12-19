@@ -295,18 +295,17 @@
   .btn-gold,
   .btn-green,
   .btn-bright {
-    border: 1px solid #b38d36;
-    background: linear-gradient(180deg, #dcbb6a 0%, #c59d43 100%);
+    border: 1px solid var(--color-gold);
+    background: var(--color-gold);
     color: var(--color-navy);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.4),
-      0 8px 20px rgb(11 21 51 / 0.16);
+    box-shadow: 0 1px 2px rgb(11 21 51 / 0.12);
   }
 
   .btn-gold:hover,
   .btn-green:hover,
   .btn-bright:hover {
-    background: linear-gradient(180deg, #e8cb82 0%, #d2ab52 100%);
+    border-color: #d6b566;
+    background: #d6b566;
   }
 
   .btn-outline {
@@ -318,6 +317,18 @@
   .btn-outline:hover {
     border-color: var(--color-gold);
     color: var(--color-gold-ink);
+  }
+
+  /* Second button on a navy panel: white outline, so the gold button stays the main one. */
+  .btn-ghost {
+    border: 1px solid rgb(255 255 255 / 0.45);
+    background: transparent;
+    color: #ffffff;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--color-gold-bright);
+    color: var(--color-gold-bright);
   }
 
   .badge {
@@ -454,31 +465,7 @@
     line-height: 1.625;
   }
 
-  /* Home page offer, on the navy hero: a small outlined label with a blinking dot,
-     and the price in gold on its own line. */
-  .offer-pill {
-    display: inline-flex;
-    width: fit-content;
-    align-items: center;
-    gap: 0.6rem;
-    border: 1px solid rgb(227 198 132 / 0.55);
-    border-radius: 999px;
-    color: var(--color-gold-bright);
-    padding: 0.4rem 0.95rem;
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .offer-dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: var(--color-gold-bright);
-    animation: offer-pulse 1.8s ease-in-out infinite;
-  }
-
+  /* Home page offer, on the navy hero: the price in one flat gold on its own line. */
   .price-mark {
     display: block;
     width: fit-content;
@@ -487,37 +474,9 @@
     white-space: nowrap;
   }
 
-  /* Gold lettering with a soft shine, where the browser can clip a gradient to text. */
-  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .price-mark {
-      background: linear-gradient(100deg, #c9a24b 0%, #f1dca6 45%, #cfa955 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-  }
-
-  @keyframes offer-pulse {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 rgb(227 198 132 / 0.65);
-    }
-    50% {
-      box-shadow: 0 0 0 0.45rem rgb(227 198 132 / 0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .offer-dot {
-      animation: none;
-    }
-  }
-
-  /* Navy panels: a little depth, and a fine gold line where they end. */
+  /* Navy panels: one flat navy, no gradient. */
   .panel-navy {
-    background:
-      radial-gradient(120% 90% at 0% 0%, rgb(201 162 75 / 0.1) 0%, transparent 55%),
-      linear-gradient(180deg, var(--color-navy) 0%, var(--color-navy-deep) 100%);
+    background: var(--color-navy);
     color: #ffffff;
   }
 
@@ -539,7 +498,7 @@
     display: block;
     width: 3.5rem;
     height: 2px;
-    background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-gold-bright) 100%);
+    background: var(--color-gold);
   }
 
   /* Guides (long articles) */

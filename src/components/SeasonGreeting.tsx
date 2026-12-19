@@ -13,15 +13,12 @@ const LAST_DAY_ENDS = Date.parse("2026-12-27T00:00:00+04:00");
 const subscribe = () => () => {};
 const isInSeason = () => Date.now() < LAST_DAY_ENDS;
 
-function Sparkle() {
+/** A coloured emoji. Screen readers skip it; the greeting text says it all. */
+function Emoji({ children }: { children: string }) {
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      className="size-3.5 shrink-0 fill-gold"
-    >
-      <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12 6.2-.6 11.4-5.8 12-12z" />
-    </svg>
+    <span aria-hidden="true" className="shrink-0 text-base leading-none sm:text-lg">
+      {children}
+    </span>
   );
 }
 
@@ -33,7 +30,7 @@ export default function SeasonGreeting({ title, wish }: { title: string; wish: s
   return (
     <div className="border-b border-gold/30 bg-navy-deep text-white">
       <p className="wrap flex min-h-10 items-center justify-center gap-x-3 py-2 text-center text-[0.8125rem] leading-snug sm:text-sm">
-        <Sparkle />
+        <Emoji>🎄</Emoji>
         <span>
           <span className="font-semibold tracking-wide text-gold-bright">{title}</span>
           <span className="max-sm:hidden">
@@ -43,7 +40,8 @@ export default function SeasonGreeting({ title, wish }: { title: string; wish: s
             <span className="text-on-navy">{wish}</span>
           </span>
         </span>
-        <Sparkle />
+        <Emoji>🎅</Emoji>
+        <Emoji>🎁</Emoji>
       </p>
     </div>
   );

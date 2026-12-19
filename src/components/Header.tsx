@@ -56,7 +56,12 @@ export default async function Header({ locale }: { locale: Locale }) {
           </Suspense>
 
           {/* Phones use the fixed bar at the bottom instead. */}
-          <WhatsAppButton locale={locale} size="sm" className="whitespace-nowrap max-md:hidden">
+          <WhatsAppButton
+            locale={locale}
+            size="sm"
+            variant="outline"
+            className="border-navy/30 whitespace-nowrap max-md:hidden"
+          >
             {tc("chatWithUs")}
           </WhatsAppButton>
 
