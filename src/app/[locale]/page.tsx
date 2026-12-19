@@ -111,7 +111,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* 1. Hero: text on one side, enquiry form on the Dubai photo */}
+      {/* 1. Hero: text on one side, enquiry form on the other, on one flat navy */}
       <section className="bg-navy" aria-labelledby="hero-title">
         <div className="grid lg:grid-cols-2">
           <div className="split-start panel-navy flex flex-col justify-center py-12 lg:py-16">
@@ -122,10 +122,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
             {offerPrice ? (
               <>
                 {/* Company setup offer. The price is `setupFeeFrom` in src/config/site.ts. */}
-                <p className="offer-pill mt-6">
-                  <span aria-hidden="true" className="offer-dot" />
-                  {t("offerPill")}
-                </p>
                 <p className="h-hero mt-5">
                   <HeroTitle
                     title={t("offerH1", { price: offerPrice })}
@@ -148,8 +144,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               </>
             )}
             <div className="mt-8 flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
+              {/* Outlined: the form's "Send on WhatsApp" is the one gold button of this screen. */}
               <WhatsAppButton
                 locale={locale}
+                variant="ghost"
                 message={offerPrice ? t("offerMessage", { price: offerPrice }) : undefined}
               />
               <a
