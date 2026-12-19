@@ -73,7 +73,8 @@ The answer, in one short paragraph.
 12. One guide per search intent. If the keyword is already covered by an existing guide or
     page, write about a clearly different angle, or skip it and note that in the queue.
 13. Who we write for: customers in Dubai. Every guide targets a Dubai keyword with a keyword
-    difficulty under 40 (the owner's rule of 19 December 2026), and names Dubai authorities,
+    difficulty under 30 (the owner's rule of 19 December 2026, tightened the same day from 40:
+    no topic with a difficulty of 30 or more on any of his websites), and names Dubai authorities,
     Dubai areas and Dubai fees. Do not write a guide for the whole UAE, another emirate or
     another country unless the owner puts it in the queue himself.
 14. Check the competitors before writing. Search the main keyword and open the first five
