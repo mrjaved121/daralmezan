@@ -187,6 +187,8 @@ For those cases, compare a mainland licence. Our [business setup in the UAE](/bu
 | Visas | By allocation, standard limit of 6 on a flexi-desk | Linked to office size and the labour file |
 | Speed | One business day after complete documents, as published | Depends on activity and approvals |
 
+For a fuller comparison that also covers offshore companies and the 2025 Dubai rule that lets free zone companies work on the mainland with a DET permit, see our guide to [business setup in Dubai](/guides/business-setup-dubai).
+
 ## Location: is Dubai South far?
 
 Dubai South is in the south of the emirate, near Al Maktoum International Airport, about the opposite end of the city from Deira and Al Qusais. For a flexi-desk company this matters less than it sounds, because the licence, visas and banking are handled online, and the desk is used a few hours a month.
