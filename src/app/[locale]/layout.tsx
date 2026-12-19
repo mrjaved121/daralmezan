@@ -16,6 +16,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import MobileChatBar from "@/components/MobileChatBar";
+import SeasonGreeting from "@/components/SeasonGreeting";
 
 // English text
 const montserrat = Montserrat({
@@ -121,6 +122,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <a href="#main" className="skip-link">
           {t("skipToContent")}
         </a>
+        {/* Seasonal greeting. It hides itself after the date set in the component. */}
+        <SeasonGreeting title={t("greetingTitle")} wish={t("greetingWish")} />
         <Header locale={locale} />
         <main id="main">{children}</main>
         {/* Free consultation form at the end of every page (see ConsultSection) */}
