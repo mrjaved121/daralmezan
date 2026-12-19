@@ -9,7 +9,7 @@ export default async function EnquiryCard({ locale }: { locale: Locale }) {
   const t = await getTranslations("ContactPage");
 
   return (
-    <div id="enquiry" className="w-full max-w-lg rounded-xl border-t-[3px] border-gold bg-white p-5 shadow-2xl sm:p-7">
+    <div id="enquiry" className="w-full max-w-lg rounded-xl border border-t-[3px] border-line border-t-blue bg-white p-5 shadow-lift sm:p-7">
       <h2 className="text-2xl">{t("formTitle")}</h2>
       <p className="mt-1.5 mb-5 text-muted">{t("formIntro")}</p>
       <ContactForm

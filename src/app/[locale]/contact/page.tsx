@@ -55,7 +55,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
         crumbs={[{ label: tn("contact"), path: "/contact" }]}
         panel={<EnquiryCard locale={locale} />}
       >
-        <WhatsAppButton locale={locale} className="mt-8 w-full sm:w-auto sm:self-start" />
+        <WhatsAppButton locale={locale} variant="outline" className="mt-8 w-full sm:w-auto sm:self-start" />
       </PageHero>
 
       <section className="section">

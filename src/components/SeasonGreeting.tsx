@@ -28,13 +28,14 @@ export default function SeasonGreeting({ title, wish }: { title: string; wish: s
   if (!show) return null;
 
   return (
-    <div className="border-b border-gold/30 bg-navy-deep text-white">
+    <div className="bg-navy-deep text-white">
       <p className="wrap flex min-h-10 items-center justify-center gap-x-3 py-2 text-center text-[0.8125rem] leading-snug sm:text-sm">
         <Emoji>🎄</Emoji>
+        <Emoji>⭐</Emoji>
         <span>
-          <span className="font-semibold tracking-wide text-gold-bright">{title}</span>
+          <span className="font-semibold tracking-wide text-white">{title}</span>
           <span className="max-sm:hidden">
-            <span aria-hidden="true" className="mx-3 text-gold/60">
+            <span aria-hidden="true" className="mx-3 text-white/40">
               |
             </span>
             <span className="text-on-navy">{wish}</span>

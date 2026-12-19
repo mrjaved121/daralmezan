@@ -68,7 +68,7 @@ export default async function GuidePage({ params }: Props) {
           { label: guide.h1, path },
         ]}
       >
-        <p className="mt-5 text-sm text-on-navy">
+        <p className="mt-5 text-sm text-muted">
           By the {brand} team · Checked against official sources on{" "}
           <time dateTime={guide.updated}>{formatDate(locale, guide.updated)}</time> ·{" "}
           {Math.max(1, Math.round(guide.words / 200))} min read

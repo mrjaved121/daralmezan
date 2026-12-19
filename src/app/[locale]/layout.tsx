@@ -99,7 +99,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0b1533",
+  themeColor: "#011a3e",
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[locale]">) {
