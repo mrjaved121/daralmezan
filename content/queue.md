@@ -10,7 +10,10 @@ These apply to every item below. Where they ask for more than an older instructi
 - The items in "Queue" come from the owner's keyword list of 18 December 2026 (53 UAE keywords,
   Ahrefs KD 0 to 38). The owner approved all of them for bizzaxiss.com. Keywords with the same
   search intent are grouped into one guide: use the extra keywords in headings or sentences.
-- Every guide is at least 2,500 words, from real and sourced detail. No padding.
+- Every guide is at least 2,500 words and normally about 3,000, from real and sourced detail.
+  No padding. (Owner, 19 December 2026.)
+- Before writing, check the competitors as `content/GUIDE-RULES.md` rule 14 says, and write the
+  guide by the search and AI-search rules in rule 15. (Owner, 19 December 2026.)
 - Follow `content/GUIDE-RULES.md` (file format, content rules, what BizzAxiss may say).
 - File name: use the slug given in the item (`file: ...`).
 - Internal links are written without the language: `/services/pro-services`,
@@ -29,11 +32,35 @@ A keyword with no difficulty number is not written until the owner gives the num
 The number in brackets on each line is the Ahrefs KD from the owner's list of 18 December 2026.
 Do not change the order.
 
+Local keywords (owner's sheet "SetupLane keyword plan", given on 19 December 2026): the owner
+approved every Al Qusais, Deira and all-Dubai keyword on that sheet for local targeting. They
+have no KD number; the items marked "local" show the sheet's competition level instead. They
+come first, before item 2. The sheet's Sharjah, Abu Dhabi, UAE and other-country keywords are
+parked, because they are not Dubai keywords.
+
 ## Queue
 - [x] A. establishment card dubai — pro-services — file: establishment-card-dubai.
 - [x] B. labour card dubai — employment-visa — file: labour-card-dubai.
 - [x] 1. (KD 0) business setup dubai — business-setup — file: business-setup-dubai. A comparison guide: mainland vs free zone vs offshore, who each one suits, steps and documents. The site already has /business-setup-uae and /services/business-setup, so do not repeat them; link to both.
-- [ ] 2. (KD 18) renew trade license dubai — business-setup — file: renew-trade-license-dubai. Also: trade license dubai renewal. DET steps, documents, Ejari, what the renewal fees are made of, late renewal, what happens to visas and the establishment card.
+### Local: Al Qusais and Deira (owner's sheet, 19 December 2026)
+
+For every local item: the reader is a person or a company owner in that area who wants the
+service near them. Say truthfully where BizzAxiss is (Sharjah Islamic Building, Office 209,
+Al Qusais 2, near Al Tawar Center, Dubai) and what it does there. Name the government service
+centres of the area only from the authority's own list opened in this run (GDRFA Amer centres,
+MOHRE business service centres, Dubai Land Department Ejari trustee centres, DET service
+centres), and metro stations and roads only from RTA or the authority's page. Do not list,
+rate or describe other private companies. Fees are the official fees, with the date checked.
+Do not repeat the all-Dubai guide on the same service: link to it and write what is local.
+- [ ] L1. (local, competition medium) typing center al qusais — typing-document-clearing — file: typing-center-al-qusais. Also: typing center near al qusais metro station, typing center al qusais 1, typing center al nahda dubai, pro services al qusais, document clearing services al qusais. What a typing centre does and does not do, which jobs need an official centre (Amer, Tasheel, Ejari) and which a business services office can prepare, documents to bring, official fees, how to reach Al Qusais 1, Al Qusais 2 and Al Nahda. Link to /guides/typing-center-dubai, /guides/pro-services-dubai and /guides/document-clearing-services-dubai.
+- [ ] L2. (local, competition medium) business setup in al qusais — business-setup — file: business-setup-al-qusais. Also: business setup companies in al qusais. Starting a company with an office, shop or warehouse in Al Qusais (including Al Qusais Industrial Area): mainland licence through DET, activities common in the area, Ejari for the premises, approvals, steps, what the cost is made of. Do not repeat /guides/business-setup-dubai; link to it and to /business-setup-uae.
+- [ ] L3. (local, competition high) ejari al qusais — municipality-services — file: ejari-al-qusais. Also: ejari registration al qusais, ejari center al qusais. Ejari for a home or an office in Al Qusais: who registers, documents, official fees, the online ways (Dubai REST, DLD), the trustee centres from DLD's own list, renewal and cancellation, common rejections. If /guides/ejari-registration-dubai exists, link to it and do not repeat it.
+- [ ] L4. (local, competition low) typing center deira — typing-document-clearing — file: typing-center-deira. Also: typing center deira city center. The same approach as L1, for Deira. Do not copy L1: write what is different in Deira (areas, stations, centres from the official lists) and link to L1.
+- [ ] L5. (local, competition medium) business setup in deira — business-setup — file: business-setup-deira. Also: business setup consultants in deira. Starting a trading, general trading or services company in Deira: mainland licence, activities common in Deira's markets, premises and Ejari, steps, what the cost is made of. Do not copy L2; link to it.
+- [ ] L6. (local, all Dubai) visa cancellation dubai grace period — visa-renewal-cancellation — file: visa-grace-period-dubai. Grace period after a residence visa is cancelled or expires, by visa type, only from ICP, GDRFA Dubai and u.ae pages opened in this run; what the person may do in that time, overstay fines, how to check. Do not repeat /guides/visa-cancellation-dubai; link to it.
+
+### All Dubai (keyword list of 18 December 2026)
+- [ ] 2. (KD 18) renew trade license dubai — business-setup — file: renew-trade-license-dubai. Also (owner's sheet, 19 Dec): trade license renewal dubai, trade license renewal dubai fees. Also: trade license dubai renewal. DET steps, documents, Ejari, what the renewal fees are made of, late renewal, what happens to visas and the establishment card.
 - [ ] 3. (KD 25) ejari registration dubai — municipality-services — file: ejari-registration-dubai. Dubai Land Department steps, documents and fees for a home and for a business, when a company needs Ejari.
 - [ ] 4. (KD 26) freelance license dubai — business-setup — file: freelance-license-dubai. Also: freelance permit dubai. Freelance licence vs freelance permit vs MOHRE freelance work permit, who can apply, where, documents, what a visa adds.
 - [ ] 5. (KD 0) instant license dubai — business-setup — file: instant-license-dubai. Also: online trade license dubai. Who can get the DET instant licence, limits, steps, what is still needed afterwards.
@@ -56,7 +83,7 @@ Do not change the order.
 
 ### Dubai keywords with difficulty 30 to 39 (after every item above)
 - [ ] 29. (KD 34) real estate license dubai — business-setup — file: real-estate-license-dubai. Brokerage licence: DET and RERA steps, training and exam, documents.
-- [ ] 26. (KD 36) attestation services dubai — certificate-attestation — file: attestation-services-dubai. Company and personal papers: home-country steps, UAE embassy, MOFA attestation, official fees.
+- [ ] 26. (KD 36) attestation services dubai — certificate-attestation — file: attestation-services-dubai. Also (owner's sheet, 19 Dec): mofa attestation services dubai, attestation services dubai price. Company and personal papers: home-country steps, UAE embassy, MOFA attestation, official fees.
 - [ ] 28. (KD 36) professional license dubai — business-setup — file: professional-license-dubai. Activities, ownership rules, steps, how it differs from a commercial licence.
 
 ## Parked: do not write these
@@ -78,6 +105,10 @@ to the queue when he wants it.
 - (parked: Abu Dhabi, not Dubai) 23. business setup abu dhabi — business-setup — file: business-setup-abu-dhabi. Steps and documents with ADDED and the Abu Dhabi free zones.
 - (parked: Saudi Arabia stage, no keyword difficulty number) 36. dubai company setup for saudi and gcc nationals — business-setup — file: dubai-company-setup-saudi-gcc-nationals. For a reader who lives in Saudi Arabia. What the UAE and Dubai rules say about GCC nationals owning a mainland or free zone company, which documents a Saudi national or a Saudi company gives, attestation of Saudi documents, whether the owner needs a UAE residence visa, steps that can be done without travelling and steps that need a visit, bank account. Official sources only (u.ae, DET / investindubai.gov.ae, MOFA, the free zone). Do not repeat /guides/business-setup-dubai; link to it.
 - (parked: Saudi Arabia stage, no keyword difficulty number) 37. open a branch of a saudi company in dubai — business-setup — file: saudi-company-branch-dubai. Branch vs new company vs representative office, parent-company documents and their attestation in Saudi Arabia and the UAE, DET steps, who can be the manager, visas, what it costs is made of. Official sources only.
+- (parked: Sharjah, not Dubai) document clearing services sharjah; business setup in sharjah (owner's sheet, 19 Dec)
+- (parked: UAE keyword, not Dubai) document clearing services in uae (owner's sheet, 19 Dec)
+- (parked: Abu Dhabi, not Dubai) pro services in abu dhabi (owner's sheet, 19 Dec)
+- (parked: other countries) company formation in dubai from ireland; start a business in dubai from uk; open a company in dubai from germany (owner's sheet, 19 Dec)
 
 ## Already on the site (no new guide needed)
 - typing center dubai: /guides/typing-center-dubai
@@ -87,6 +118,13 @@ to the queue when he wants it.
 - family visa dubai requirements: /guides/family-visa-dubai-requirements
 - visa cancellation dubai: /guides/visa-cancellation-dubai
 - WPS: /guides/wps-uae-wage-protection-system
+
+Keywords from the owner's sheet of 19 December 2026 whose guide is already live. They are not
+new guides. Work them into the guide the next time it is updated:
+- company formation in dubai cost, company formation in dubai mainland, company formation in dubai requirements: /guides/business-setup-dubai
+- visa cancellation dubai process, visa cancellation dubai cost: /guides/visa-cancellation-dubai
+- family visa dubai documents required, family visa dubai cost: /guides/family-visa-dubai-requirements
+- pro services in dubai, best pro services in dubai: /guides/pro-services-dubai
 
 ## Done notes
 A. 2026-12-18 – https://bizzaxiss.com/en/guides/establishment-card-dubai
