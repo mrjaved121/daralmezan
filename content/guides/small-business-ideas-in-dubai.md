@@ -160,6 +160,8 @@ The same idea can be licensed in three ways. The right one depends on who your c
 
 If you need a shop, local customers or municipal approvals (ideas 3, 4, 5, 8 and 9), a mainland licence is the usual route. For ideas 6, 7 and sometimes 1 and 10, compare a free zone. Our [business setup in the UAE](/business-setup-uae) page compares mainland, free zone and offshore.
 
+For the official rules behind that choice, such as office size, visa quotas, tax and selling to mainland customers from a free zone, read our guide to [business setup in Dubai: mainland vs free zone vs offshore](/guides/business-setup-dubai).
+
 ## Steps to start a small business in Dubai
 
 1. **Choose the activity.** Pick the exact activity names. They decide everything else.

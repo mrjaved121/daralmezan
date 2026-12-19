@@ -32,7 +32,7 @@ Do not change the order.
 ## Queue
 - [x] A. establishment card dubai — pro-services — file: establishment-card-dubai.
 - [x] B. labour card dubai — employment-visa — file: labour-card-dubai.
-- [ ] 1. (KD 0) business setup dubai — business-setup — file: business-setup-dubai. A comparison guide: mainland vs free zone vs offshore, who each one suits, steps and documents. The site already has /business-setup-uae and /services/business-setup, so do not repeat them; link to both.
+- [x] 1. (KD 0) business setup dubai — business-setup — file: business-setup-dubai. A comparison guide: mainland vs free zone vs offshore, who each one suits, steps and documents. The site already has /business-setup-uae and /services/business-setup, so do not repeat them; link to both.
 - [ ] 2. (KD 18) renew trade license dubai — business-setup — file: renew-trade-license-dubai. Also: trade license dubai renewal. DET steps, documents, Ejari, what the renewal fees are made of, late renewal, what happens to visas and the establishment card.
 - [ ] 3. (KD 25) ejari registration dubai — municipality-services — file: ejari-registration-dubai. Dubai Land Department steps, documents and fees for a home and for a business, when a company needs Ejari.
 - [ ] 4. (KD 26) freelance license dubai — business-setup — file: freelance-license-dubai. Also: freelance permit dubai. Freelance licence vs freelance permit vs MOHRE freelance work permit, who can apply, where, documents, what a visa adds.
@@ -91,3 +91,4 @@ to the queue when he wants it.
 ## Done notes
 A. 2026-12-18 – https://bizzaxiss.com/en/guides/establishment-card-dubai
 B. 2026-12-18 – https://bizzaxiss.com/en/guides/labour-card-dubai
+1. 2026-12-19 – https://bizzaxiss.com/en/guides/business-setup-dubai
