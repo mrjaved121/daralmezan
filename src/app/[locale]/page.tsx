@@ -39,6 +39,9 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
   });
 }
 
+/** Hero background: true = the navy of the logo, false = white. */
+const HERO_NAVY = true;
+
 /** Page title with a gold line under its last words. */
 function HeroTitle({
   title,
@@ -87,7 +90,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   }));
 
   const trust = [
-    t("trustFees"),
+    // The quote slip in the hero already says this when the offer is shown.
+    ...(offerPrice ? [] : [t("trustFees")]),
     t("trustUpdates"),
     t("pill"),
     t("trustOffice"),
@@ -111,60 +115,70 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <>
-      {/* 1. Hero: text on one side, enquiry form on the other, on one light background */}
-      <section className="border-b border-line bg-surface" aria-labelledby="hero-title">
+      {/* 1. Hero: the offer and a short quote slip on one side, the enquiry form on the other.
+          HERO_NAVY picks the background: the navy of the logo, or white. */}
+      <section
+        className={`hero border-b border-line ${HERO_NAVY ? "hero-navy panel-navy" : "bg-white"}`}
+        aria-labelledby="hero-title"
+      >
         <div className="grid lg:grid-cols-2">
           <div className="split-start flex flex-col justify-center py-12 lg:py-16">
-            {/* The H1 says what we do and where. The big friendly question comes after it. */}
-            <h1 id="hero-title" className="eyebrow">
+            {/* The H1 says what we do and where. The offer comes after it. */}
+            <h1 id="hero-title" className={`eyebrow ${HERO_NAVY ? "eyebrow-dark" : ""}`}>
               {t("h1Keyword")}
             </h1>
             {offerPrice ? (
               <>
                 {/* Company setup offer. The price is `setupFeeFrom` in src/config/site.ts. */}
-                <p className="h-hero mt-5">
+                <p className="h-hero hero-title mt-4">
                   <HeroTitle
                     title={t("offerH1", { price: offerPrice })}
                     mark={t("offerH1Mark", { price: offerPrice })}
                     markClass="price-mark"
                   />
                 </p>
-                <span aria-hidden="true" className="rule-gold mt-7" />
-                <p className="mt-5 text-lg font-semibold text-navy sm:text-xl">{t("heroLine")}</p>
-                <p className="lead mt-3 text-muted">{t("offerSub", { price: offerPrice })}</p>
+                <p className="hero-line mt-5">{t("heroLine")}</p>
+                {/* The quote slip: how the bill is built, in three lines. */}
+                <dl className="quote-slip mt-6" aria-label={t("slipLabel")}>
+                  <div>
+                    <dt>{t("slipFee")}</dt>
+                    <dd>{t("slipFeeValue", { price: offerPrice })}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("slipGov")}</dt>
+                    <dd>{t("slipGovValue")}</dd>
+                  </div>
+                  <div>
+                    <dt>{t("slipTotal")}</dt>
+                    <dd>{t("slipTotalValue")}</dd>
+                  </div>
+                </dl>
               </>
             ) : (
               <>
-                <p className="h-hero mt-5">
+                <p className="h-hero hero-title mt-4">
                   <HeroTitle title={t("h1")} mark={t("h1Mark")} />
                 </p>
-                <span aria-hidden="true" className="rule-gold mt-7" />
-                <p className="mt-5 text-lg font-semibold text-navy sm:text-xl">{t("heroLine")}</p>
-                <p className="lead mt-3 text-muted">{t("sub")}</p>
+                <p className="hero-line mt-5">{t("heroLine")}</p>
+                <p className="lead hero-lead mt-3">{t("sub")}</p>
               </>
             )}
-            <div className="mt-8 flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
-              {/* Outlined: the form's "Send on WhatsApp" is the one blue button of this screen. */}
+            <div className="mt-8 flex flex-col gap-x-5 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
+              {/* Quiet button: the form's "Send on WhatsApp" is the one blue button of this screen. */}
               <WhatsAppButton
                 locale={locale}
-                variant="outline"
+                variant={HERO_NAVY ? "ghost" : "outline"}
                 message={offerPrice ? t("offerMessage", { price: offerPrice }) : undefined}
               />
-              <a
-                href="#services"
-                className="inline-flex min-h-11 items-center justify-center gap-2 px-1 font-bold text-navy underline-offset-8 hover:text-blue-ink hover:underline"
-              >
+              <a href="#services" className="hero-more">
                 {t("seeAll")}
                 <Icon name="arrowRight" size={18} className="rtl:rotate-180" />
               </a>
             </div>
-            <ul
-              aria-label={t("trustLabel")}
-              className="mt-8 grid gap-x-6 gap-y-2 border-t border-line pt-6 text-sm font-semibold text-muted sm:grid-cols-2"
-            >
+            <ul aria-label={t("trustLabel")} className="hero-trust mt-9">
               {trust.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <Icon name="check" size={18} strokeWidth={3} className="shrink-0 text-blue-ink" />
+                <li key={item}>
+                  <Icon name="check" size={16} strokeWidth={3} className="shrink-0" />
                   {item}
                 </li>
               ))}
