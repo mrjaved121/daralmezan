@@ -57,7 +57,7 @@ export const site = {
    * -------------------------------------------------------------------- */
 
   legalName: "", // TODO owner: company name exactly as written on the trade licence
-  foundedYear: "2024", // the year the company started
+  foundedYear: "", // left empty on purpose (owner, 20 Dec): do not show a start year
 
   // Places you serve.
   areasServed: ["Dubai"], // TODO owner: add other emirates if you serve them, e.g. "Sharjah"
