@@ -494,6 +494,175 @@
     white-space: nowrap;
   }
 
+  /* -------------------------------------------------------------------------
+   * Home hero. Works on white and, with .hero-navy, on the navy of the logo.
+   * ---------------------------------------------------------------------- */
+  .hero {
+    --hero-ink: var(--color-navy);
+    --hero-soft: var(--color-muted);
+    --hero-accent: var(--color-blue-ink);
+    --hero-hair: var(--color-line);
+    --hero-slip: var(--color-surface);
+  }
+
+  .hero-navy {
+    --hero-ink: #ffffff;
+    --hero-soft: var(--color-on-navy);
+    --hero-accent: var(--color-blue-bright);
+    --hero-hair: rgb(255 255 255 / 0.16);
+    --hero-slip: rgb(255 255 255 / 0.05);
+    border-color: var(--color-navy);
+  }
+
+  .hero-title {
+    color: var(--hero-ink);
+    letter-spacing: -0.028em;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-title {
+      font-size: 3.375rem;
+      line-height: 1.06;
+    }
+  }
+
+  .hero .price-mark {
+    color: var(--hero-accent);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-navy .price-mark {
+    color: var(--color-blue-bright);
+  }
+
+  .hero-line {
+    color: var(--hero-ink);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  @media (min-width: 640px) {
+    .hero-line {
+      font-size: 1.25rem;
+    }
+  }
+
+  .hero-lead {
+    color: var(--hero-soft);
+  }
+
+  /* The quote slip: three lines, label on one side and the answer on the other,
+     joined by a dotted line like a printed receipt. */
+  .quote-slip {
+    max-width: 31rem;
+    border: 1px solid var(--hero-hair);
+    border-radius: 0.5rem;
+    background: var(--hero-slip);
+    padding: 0.375rem 1.125rem;
+  }
+
+  .quote-slip > div {
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    padding-block: 0.6875rem;
+  }
+
+  .quote-slip > div + div {
+    border-top: 1px solid var(--hero-hair);
+  }
+
+  .quote-slip dt {
+    color: var(--hero-soft);
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  .quote-slip dd {
+    flex: 1;
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    color: var(--hero-ink);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-align: end;
+    justify-content: flex-end;
+  }
+
+  .quote-slip dd::before {
+    content: "";
+    flex: 1;
+    min-width: 1rem;
+    border-bottom: 2px dotted var(--hero-hair);
+    transform: translateY(-0.25em);
+  }
+
+  .quote-slip > div:first-child dd {
+    color: var(--hero-accent);
+    font-size: 1.0625rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 479px) {
+    .quote-slip > div {
+      flex-direction: column;
+      gap: 0.125rem;
+    }
+
+    .quote-slip dd {
+      justify-content: flex-start;
+      text-align: start;
+    }
+
+    .quote-slip dd::before {
+      display: none;
+    }
+  }
+
+  .hero-more {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding-inline: 0.25rem;
+    color: var(--hero-ink);
+    font-weight: 700;
+    text-underline-offset: 0.5rem;
+  }
+
+  .hero-more:hover {
+    color: var(--hero-accent);
+    text-decoration: underline;
+  }
+
+  .hero-trust {
+    display: flex;
+    max-width: 31rem;
+    flex-wrap: wrap;
+    gap: 0.625rem 1.5rem;
+    color: var(--hero-soft);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .hero-trust li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-trust svg {
+    color: var(--hero-accent);
+  }
+
+  /* The white form card keeps navy text when the hero around it is navy. */
+  .hero-navy #enquiry {
+    color: var(--color-navy);
+  }
+
+
   /* Navy panels: one flat navy, no gradient. */
   .panel-navy {
     background: var(--color-navy);
