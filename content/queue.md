@@ -26,22 +26,46 @@ These apply to every item below. Where they ask for more than an older instructi
 ## Target keywords (owner, 19 December 2026)
 
 Only Dubai keywords, and only with a keyword difficulty (KD) under 40.
-Keywords with KD under 30 come first; Dubai keywords with KD 30 to 39 come after them.
+Keywords with KD under 30 come first, easiest (lowest KD) first; Dubai keywords with KD 30 to 39
+come after them.
 A keyword for the whole UAE, another emirate or another country is not written.
 A keyword with no difficulty number is not written until the owner gives the number.
 The number in brackets on each line is the Ahrefs KD from the owner's list of 18 December 2026.
-Do not change the order.
+Do not change the order (the owner set it on 20 December 2026: under 30 first, easiest first).
 
 Local keywords (owner's sheet "SetupLane keyword plan", given on 19 December 2026): the owner
 approved every Al Qusais, Deira and all-Dubai keyword on that sheet for local targeting. They
-have no KD number; the items marked "local" show the sheet's competition level instead. They
-come first, before item 2. The sheet's Sharjah, Abu Dhabi, UAE and other-country keywords are
+have no KD number; the items marked "local" show the sheet's competition level instead. Since
+20 December 2026 (owner: "choose less than 30 KD keywords first") they come after every
+measured keyword under 30 and before the 30 to 39 items. The sheet's Sharjah, Abu Dhabi, UAE and other-country keywords are
 parked, because they are not Dubai keywords.
 
 ## Queue
 - [x] A. establishment card dubai — pro-services — file: establishment-card-dubai.
 - [x] B. labour card dubai — employment-visa — file: labour-card-dubai.
 - [x] 1. (KD 0) business setup dubai — business-setup — file: business-setup-dubai. A comparison guide: mainland vs free zone vs offshore, who each one suits, steps and documents. The site already has /business-setup-uae and /services/business-setup, so do not repeat them; link to both.
+### All Dubai, difficulty under 30, easiest first (owner, 20 December 2026)
+- [ ] 5. (KD 0) instant license dubai — business-setup — file: instant-license-dubai. Also: online trade license dubai. Who can get the DET instant licence, limits, steps, what is still needed afterwards.
+- [ ] 10. (KD 0) technical services license cost in dubai — business-setup — file: technical-services-license-dubai. Also: technical services license in dubai, technical services license activities in dubai. AC, plumbing, electrical and maintenance activities, approvals, what the cost is made of.
+- [ ] 12. (KD 0) company liquidation in dubai — company-liquidation — file: company-liquidation-dubai. Also: how to cancel trade license in dubai. The steps of closing a company: liquidator, visas, labour and immigration files, tax deregistration, final cancellation.
+- [ ] 14. (KD 0) certificate of incorporation dubai — business-setup — file: certificate-of-incorporation-dubai. What it is, which companies get one (free zone and offshore vs mainland licence), how to get a copy, attestation for use abroad.
+- [ ] 15. (KD 0) offshore business setup dubai — business-setup — file: offshore-business-setup-dubai. Also: offshore company formation dubai. What an offshore company can and cannot do, the registries, steps, who it suits.
+- [ ] 25. (KD 0) transport company license in dubai — business-setup — file: transport-company-license-dubai. Activities, RTA approvals, vehicles, steps.
+- [ ] 22. (KD 1) trade license cancellation cost in dubai — company-liquidation — file: trade-license-cancellation-cost-dubai. Only what the cancellation costs are made of. Link to item 12 and do not repeat its steps.
+- [ ] 9. (KD 2) e trader license dubai — business-setup — file: e-trader-license-dubai. DED Trader licence for home and social media sellers: who can apply, limits, steps, fees.
+- [ ] 16. (KD 2) ifza license cost — business-setup — file: ifza-license-cost. Use IFZA's own price page read in this run, with the date. Packages, visas, what is extra.
+- [ ] 17. (KD 2) meydan free zone license cost — business-setup — file: meydan-free-zone-license-cost. Use Meydan Free Zone's own price page read in this run, with the date.
+- [ ] 13. (KD 6) how to add activities in trade license — business-setup — file: add-activities-trade-license-dubai. Adding or changing a business activity on a Dubai licence: rules, approvals, steps, fees.
+- [ ] 20. (KD 12) trade name reservation dubai — business-setup — file: trade-name-reservation-dubai. DET naming rules, steps, fee, validity.
+- [ ] 11. (KD 13) ecommerce license dubai — business-setup — file: ecommerce-license-dubai. Also: e commerce trade license dubai, ecommerce license dubai cost, how to get ecommerce license in uae, ecommerce business license. Mainland, free zone and DED Trader options compared.
+- [ ] 2. (KD 18) renew trade license dubai — business-setup — file: renew-trade-license-dubai. Also (owner's sheet, 19 Dec): trade license renewal dubai, trade license renewal dubai fees. Also: trade license dubai renewal. DET steps, documents, Ejari, what the renewal fees are made of, late renewal, what happens to visas and the establishment card.
+- [ ] 21. (KD 18) general trading license dubai — business-setup — file: general-trading-license-dubai. Activities, what it allows, steps, how it differs from a normal trading licence.
+- [ ] 7. (KD 20) investor visa dubai — pro-services — file: investor-visa-dubai. Also: partner visa dubai. Investor and partner residence visa through a company: who qualifies, documents, steps, validity.
+- [ ] 8. (KD 20) trade license dubai online check — business-setup — file: trade-license-dubai-online-check. Also: check trade license dubai. How to check a Dubai licence on the official DET and national registers, what each field means, how to spot a fake.
+- [ ] 3. (KD 25) ejari registration dubai — municipality-services — file: ejari-registration-dubai. Dubai Land Department steps, documents and fees for a home and for a business, when a company needs Ejari.
+- [ ] 4. (KD 26) freelance license dubai — business-setup — file: freelance-license-dubai. Also: freelance permit dubai. Freelance licence vs freelance permit vs MOHRE freelance work permit, who can apply, where, documents, what a visa adds.
+- [ ] 6. (KD 26) trade license dubai cost — business-setup — file: trade-license-dubai-cost. Also: trade license dubai price, trade license dubai with visa. What the cost is made of, line by line, from official fee pages; no single invented total.
+
 ### Local: Al Qusais and Deira (owner's sheet, 19 December 2026)
 
 For every local item: the reader is a person or a company owner in that area who wants the
@@ -58,28 +82,6 @@ Do not repeat the all-Dubai guide on the same service: link to it and write what
 - [ ] L4. (local, competition low) typing center deira — typing-document-clearing — file: typing-center-deira. Also: typing center deira city center. The same approach as L1, for Deira. Do not copy L1: write what is different in Deira (areas, stations, centres from the official lists) and link to L1.
 - [ ] L5. (local, competition medium) business setup in deira — business-setup — file: business-setup-deira. Also: business setup consultants in deira. Starting a trading, general trading or services company in Deira: mainland licence, activities common in Deira's markets, premises and Ejari, steps, what the cost is made of. Do not copy L2; link to it.
 - [ ] L6. (local, all Dubai) visa cancellation dubai grace period — visa-renewal-cancellation — file: visa-grace-period-dubai. Grace period after a residence visa is cancelled or expires, by visa type, only from ICP, GDRFA Dubai and u.ae pages opened in this run; what the person may do in that time, overstay fines, how to check. Do not repeat /guides/visa-cancellation-dubai; link to it.
-
-### All Dubai (keyword list of 18 December 2026)
-- [ ] 2. (KD 18) renew trade license dubai — business-setup — file: renew-trade-license-dubai. Also (owner's sheet, 19 Dec): trade license renewal dubai, trade license renewal dubai fees. Also: trade license dubai renewal. DET steps, documents, Ejari, what the renewal fees are made of, late renewal, what happens to visas and the establishment card.
-- [ ] 3. (KD 25) ejari registration dubai — municipality-services — file: ejari-registration-dubai. Dubai Land Department steps, documents and fees for a home and for a business, when a company needs Ejari.
-- [ ] 4. (KD 26) freelance license dubai — business-setup — file: freelance-license-dubai. Also: freelance permit dubai. Freelance licence vs freelance permit vs MOHRE freelance work permit, who can apply, where, documents, what a visa adds.
-- [ ] 5. (KD 0) instant license dubai — business-setup — file: instant-license-dubai. Also: online trade license dubai. Who can get the DET instant licence, limits, steps, what is still needed afterwards.
-- [ ] 6. (KD 26) trade license dubai cost — business-setup — file: trade-license-dubai-cost. Also: trade license dubai price, trade license dubai with visa. What the cost is made of, line by line, from official fee pages; no single invented total.
-- [ ] 7. (KD 20) investor visa dubai — pro-services — file: investor-visa-dubai. Also: partner visa dubai. Investor and partner residence visa through a company: who qualifies, documents, steps, validity.
-- [ ] 8. (KD 20) trade license dubai online check — business-setup — file: trade-license-dubai-online-check. Also: check trade license dubai. How to check a Dubai licence on the official DET and national registers, what each field means, how to spot a fake.
-- [ ] 9. (KD 2) e trader license dubai — business-setup — file: e-trader-license-dubai. DED Trader licence for home and social media sellers: who can apply, limits, steps, fees.
-- [ ] 10. (KD 0) technical services license cost in dubai — business-setup — file: technical-services-license-dubai. Also: technical services license in dubai, technical services license activities in dubai. AC, plumbing, electrical and maintenance activities, approvals, what the cost is made of.
-- [ ] 11. (KD 13) ecommerce license dubai — business-setup — file: ecommerce-license-dubai. Also: e commerce trade license dubai, ecommerce license dubai cost, how to get ecommerce license in uae, ecommerce business license. Mainland, free zone and DED Trader options compared.
-- [ ] 12. (KD 0) company liquidation in dubai — company-liquidation — file: company-liquidation-dubai. Also: how to cancel trade license in dubai. The steps of closing a company: liquidator, visas, labour and immigration files, tax deregistration, final cancellation.
-- [ ] 13. (KD 6) how to add activities in trade license — business-setup — file: add-activities-trade-license-dubai. Adding or changing a business activity on a Dubai licence: rules, approvals, steps, fees.
-- [ ] 14. (KD 0) certificate of incorporation dubai — business-setup — file: certificate-of-incorporation-dubai. What it is, which companies get one (free zone and offshore vs mainland licence), how to get a copy, attestation for use abroad.
-- [ ] 15. (KD 0) offshore business setup dubai — business-setup — file: offshore-business-setup-dubai. Also: offshore company formation dubai. What an offshore company can and cannot do, the registries, steps, who it suits.
-- [ ] 16. (KD 2) ifza license cost — business-setup — file: ifza-license-cost. Use IFZA's own price page read in this run, with the date. Packages, visas, what is extra.
-- [ ] 17. (KD 2) meydan free zone license cost — business-setup — file: meydan-free-zone-license-cost. Use Meydan Free Zone's own price page read in this run, with the date.
-- [ ] 20. (KD 12) trade name reservation dubai — business-setup — file: trade-name-reservation-dubai. DET naming rules, steps, fee, validity.
-- [ ] 21. (KD 18) general trading license dubai — business-setup — file: general-trading-license-dubai. Activities, what it allows, steps, how it differs from a normal trading licence.
-- [ ] 22. (KD 1) trade license cancellation cost in dubai — company-liquidation — file: trade-license-cancellation-cost-dubai. Only what the cancellation costs are made of. Link to item 12 and do not repeat its steps.
-- [ ] 25. (KD 0) transport company license in dubai — business-setup — file: transport-company-license-dubai. Activities, RTA approvals, vehicles, steps.
 
 ### Dubai keywords with difficulty 30 to 39 (after every item above)
 - [ ] 29. (KD 34) real estate license dubai — business-setup — file: real-estate-license-dubai. Brokerage licence: DET and RERA steps, training and exam, documents.

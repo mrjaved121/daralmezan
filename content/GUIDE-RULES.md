@@ -13,7 +13,7 @@ Top block (all eight lines are needed):
 
 ```
 ---
-title: Search title, 62 characters at most, keyword first, no brand name
+title: Search title, keyword first, no brand name. Aim for 50 to 53 characters, so that with " | BizzAxiss" the whole browser title is about 65 (owner, 20 Dec 2026). Never more than 62: a title over 53 is shown without the brand.
 h1: Page heading, a little longer than the title
 description: 130 to 160 characters, says what the reader gets
 summary: One line shown under the heading and on the guides list
