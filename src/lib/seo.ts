@@ -48,7 +48,13 @@ export function pageMetadata({
   };
 
   return {
-    title: absoluteTitle ? { absolute: fullTitle } : title,
+    // The whole browser title stays at about 65 characters: when "<title> | <brand>" would be
+    // longer, the brand is left off so Google does not cut the keyword-carrying part.
+    title: absoluteTitle
+      ? { absolute: fullTitle }
+      : fullTitle.length > 65
+        ? { absolute: title }
+        : title,
     description,
     alternates: { canonical: url, languages },
     openGraph: {
