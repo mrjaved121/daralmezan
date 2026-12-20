@@ -38,7 +38,6 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   if (!hasLocale(routing.locales, locale)) notFound();
 
   const t = await getTranslations("ContactPage");
-  const tc = await getTranslations("Common");
   const tn = await getTranslations("Nav");
   const th = await getTranslations("Home");
   const tm = await getTranslations("Meta");
@@ -65,8 +64,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
           <div>
             <h2 className="section-title mb-8">{t("detailsTitle")}</h2>
             <ContactDetails locale={locale} />
-            <p className="mt-6 leading-relaxed text-muted">{tc("areaText")}</p>
-            <LocalGuideLinks locale={locale} className="mt-2" />
+            <LocalGuideLinks locale={locale} className="mt-6" />
           </div>
 
           {/* Map when a Google Maps link is set, otherwise a short invitation */}

@@ -419,8 +419,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               {tContact("detailsTitle")}
             </h2>
             <ContactDetails locale={locale} />
-            <p className="mt-6 leading-relaxed text-muted">{tc("areaText")}</p>
-            <LocalGuideLinks locale={locale} className="mt-2" />
+            <LocalGuideLinks locale={locale} className="mt-6" />
           </div>
           <div className="flex flex-col justify-center rounded-lg bg-navy p-8 text-white sm:p-10">
             <h3 className="text-2xl sm:text-3xl">{tContact("formTitle")}</h3>

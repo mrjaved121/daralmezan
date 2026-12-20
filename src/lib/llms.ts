@@ -182,7 +182,6 @@ export function buildLlms(locale: Locale, full: boolean): string {
     [l.location, l.locationValue],
     [l.address, address],
     [l.areas, areas.join(l.and)],
-    [locale === "ar" ? "مناطق دبي" : "Dubai areas", m.Common.areaText],
     [l.spoken, languagesList(locale)],
     [l.website, l.websiteValue.replace("{url}", contact.siteUrl)],
     [l.whatsapp, contact.whatsappNumber ? `https://wa.me/${contact.whatsappNumber}` : ""],
