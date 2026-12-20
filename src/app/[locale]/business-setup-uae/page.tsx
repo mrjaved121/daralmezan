@@ -133,6 +133,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
   const amounts: Record<string, string> = {
     "{fee}": formatPrice(site.setupFeeFrom),
     "{zone}": formatPrice(packagePrices.freeZoneLicenceFrom),
+    "{dubai}": formatPrice(packagePrices.dubaiFreeZoneLicenceFrom),
     "{total}": formatPrice(packagePrices.freeZoneLicenceFrom + site.setupFeeFrom),
     "{name}": formatPrice(packagePrices.tradeName),
   };
@@ -294,7 +295,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
 
                   <p className="mt-6 font-semibold">{copy.packagesIncludesTitle}</p>
                   <CheckList items={item.includes} className="mt-3 text-sm" />
-                  <p className="mt-4 mb-6 text-sm leading-relaxed text-muted">{item.extra}</p>
+                  <p className="mt-4 mb-6 text-sm leading-relaxed text-muted">{money(item.extra)}</p>
 
                   <WhatsAppButton
                     locale={locale}
