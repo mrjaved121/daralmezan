@@ -263,7 +263,7 @@ Glossary of terms used above:
 
 BizzAxiss is a private business services company in Al Qusais 2, Dubai. We are not a government office. We compare the mainland, free zone and offshore options for your activity, prepare the application and submit it. The authority makes the decision. We work with owners in Al Qusais, Deira, Business Bay and across Dubai.
 
-Our company setup service fee starts from AED 2,200. Licence and government fees are extra, and we send the full price before you pay. See our [business setup service](/services/business-setup) to start, or read [business setup in the UAE](/business-setup-uae) for an overview. For more licence ideas by activity, see [small business ideas in Dubai](/guides/small-business-ideas-in-dubai).
+Our company setup service fee starts from AED 2,200. Licence and government fees are extra, and we send the full price before you pay. See our [business setup service](/services/business-setup) to start, or read [business setup in the UAE](/business-setup-uae) for an overview. For more licence ideas by activity, see [small business ideas in Dubai](/guides/small-business-ideas-in-dubai). If your office, shop or warehouse will be in Al Qusais, read our local guide to [business setup in Al Qusais](/guides/business-setup-al-qusais).
 
 <!-- faq -->
 
