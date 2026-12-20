@@ -5,10 +5,12 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import dubaiSkyline from "@/assets/images/dubai-skyline.webp";
+import { site } from "@/config/site";
 import {
   investInDubaiUrl,
   landingBusinessSetup,
   officialBusinessUrl,
+  packagePrices,
 } from "@/data/landingBusinessSetup";
 import { getService } from "@/data/services";
 import { routing } from "@/i18n/routing";
@@ -125,6 +127,17 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
   const service = getService("business-setup");
   const documents = service ? service.documentsNeeded[locale] : [];
   const [mainland, freeZone, offshore] = copy.types;
+
+  // Packages: fills the amounts into the text. The section hides when no starting fee is set.
+  const showPackages = site.setupFeeFrom > 0;
+  const amounts: Record<string, string> = {
+    "{fee}": formatPrice(site.setupFeeFrom),
+    "{zone}": formatPrice(packagePrices.freeZoneLicenceFrom),
+    "{total}": formatPrice(packagePrices.freeZoneLicenceFrom + site.setupFeeFrom),
+    "{name}": formatPrice(packagePrices.tradeName),
+  };
+  const money = (text: string) =>
+    Object.entries(amounts).reduce((result, [token, value]) => result.replaceAll(token, value), text);
 
   const faqItems = copy.faq.map((item) => ({
     question: fill(item.question),
@@ -249,6 +262,57 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
           <path d="M0 66 C 380 104, 880 22, 1440 54 L1440 90 L0 90 Z" fill="#ffffff" />
         </svg>
       </section>
+
+      {/* Packages: the lowest starting price for company formation only */}
+      {showPackages ? (
+        <section id="packages" className="section bg-surface" aria-labelledby="packages-title">
+          <div className="wrap">
+            <Heading id="packages-title" title={copy.packagesTitle} text={copy.packagesSub} />
+            <ul className="mt-10 grid gap-6 lg:grid-cols-2">
+              {copy.packages.map((item) => (
+                <li key={item.title} className="card flex flex-col p-6 shadow-card sm:p-8">
+                  <div className="flex items-center gap-4">
+                    <span aria-hidden="true" className="icon-tile">
+                      <Icon name={item.icon} size={24} />
+                    </span>
+                    <h3 className="text-2xl">{item.title}</h3>
+                  </div>
+                  <p className="mt-3 leading-relaxed text-muted">{item.forWho}</p>
+
+                  <p className="mt-6 text-sm font-semibold text-muted">{item.priceLabel}</p>
+                  <p className="package-price">{money(item.price)}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{item.priceNote}</p>
+
+                  <dl className="quote-slip slip-marked mt-5 max-w-none!">
+                    {item.rows.map((row) => (
+                      <div key={row.label} className={row.strong ? "is-strong" : undefined}>
+                        <dt>{row.label}</dt>
+                        <dd>{money(row.value)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <p className="mt-6 font-semibold">{copy.packagesIncludesTitle}</p>
+                  <CheckList items={item.includes} className="mt-3 text-sm" />
+                  <p className="mt-4 mb-6 text-sm leading-relaxed text-muted">{item.extra}</p>
+
+                  <WhatsAppButton
+                    locale={locale}
+                    variant="outline"
+                    message={money(item.message)}
+                    className="mt-auto w-full"
+                  >
+                    {item.cta}
+                  </WhatsAppButton>
+                </li>
+              ))}
+            </ul>
+            <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted">
+              {copy.packagesNote}
+            </p>
+          </div>
+        </section>
+      ) : null}
 
       {/* 2. Mainland or free zone */}
       <section className="section bg-white" aria-labelledby="types-title">
