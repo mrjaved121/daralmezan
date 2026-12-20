@@ -837,6 +837,42 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         qAr: "هل يحمي الاسم التجاري علامتي؟",
         aAr: "لا. الاسم التجاري في الرخصة والعلامة التجارية أمران مختلفان. العلامة المسجّلة وحدها تحمي علامتك.",
       },
+      {
+        qEn: "How much does trademark registration cost in the UAE?",
+        aEn: "The Ministry of Economy and Tourism lists three government fees for a regular application: AED 750 for examination, AED 750 for publication and AED 5,000 for registration. That is AED 6,500 in total for one mark in one class (checked on 20 December 2026). Our service fee is separate, and we show it to you before you pay.",
+        qAr: "كم تكلفة تسجيل علامة تجارية في الإمارات؟",
+        aAr: "تذكر وزارة الاقتصاد والسياحة ثلاثة رسوم حكومية للطلب العادي: 750 درهماً للفحص، و750 درهماً للنشر، و5,000 درهم للتسجيل، أي 6,500 درهم للعلامة الواحدة في فئة واحدة (تم التحقق في 20 ديسمبر 2026). رسوم خدمتنا منفصلة، ونوضّحها لك قبل الدفع.",
+      },
+      {
+        qEn: "How do I register a trademark in Dubai?",
+        aEn: "Trademarks are registered with the Ministry of Economy and Tourism for the whole UAE, so the steps are the same in Dubai and in every emirate. The application is made online and the examination fee is paid. The ministry examines the mark, an accepted mark is published in the trademark bulletin, and after a 30-day objection period the registration fee is paid and the certificate is issued.",
+        qAr: "كيف أسجّل علامة تجارية في دبي؟",
+        aAr: "تُسجَّل العلامات التجارية لدى وزارة الاقتصاد والسياحة لكل دولة الإمارات، ولذلك فالخطوات واحدة في دبي وفي كل إمارة. يُقدَّم الطلب إلكترونياً وتُدفع رسوم الفحص، ثم تفحص الوزارة العلامة، وتُنشر العلامة المقبولة في نشرة العلامات التجارية، وبعد فترة اعتراض مدتها 30 يوماً تُدفع رسوم التسجيل وتصدر الشهادة.",
+      },
+      {
+        qEn: "Is there a trademark registration office in Dubai?",
+        aEn: "There is no separate trademark registry for Dubai. Registration is a federal service of the Ministry of Economy and Tourism, and the application is made online. BizzAxiss is a private company in Al Qusais 2, Dubai. We prepare your documents, and we follow the application until the decision.",
+        qAr: "هل يوجد مكتب لتسجيل العلامات التجارية في دبي؟",
+        aAr: "لا يوجد سجل خاص بالعلامات التجارية لإمارة دبي. التسجيل خدمة اتحادية تقدّمها وزارة الاقتصاد والسياحة، ويُقدَّم الطلب إلكترونياً. BizzAxiss شركة خاصة في القصيص 2 بدبي، نجهّز مستنداتك ونتابع الطلب حتى صدور القرار.",
+      },
+      {
+        qEn: "What documents does the ministry ask for?",
+        aEn: "The ministry asks for a copy of the mark as a JPEG image, and a copy of the trade licence if the applicant is a company. If the application is made through a registered trademark agent, it also asks for a certified and notarised power of attorney.",
+        qAr: "ما المستندات التي تطلبها الوزارة؟",
+        aAr: "تطلب الوزارة صورة العلامة بصيغة JPEG، وصورة الرخصة التجارية إذا كان مقدّم الطلب شركة. وإذا قُدِّم الطلب عن طريق وكيل تسجيل معتمد، تطلب أيضاً وكالة قانونية موثّقة ومصدّقة.",
+      },
+      {
+        qEn: "How long does trademark registration take?",
+        aEn: "It depends on the examination and on whether anyone objects. The ministry offers a faster examination within one business day for AED 2,250 in place of AED 750. After the mark is published there is a 30-day objection period, and the ministry says the certificate is issued within 30 days from the end of that period, once the registration fee is paid.",
+        qAr: "كم يستغرق تسجيل العلامة التجارية؟",
+        aAr: "يعتمد ذلك على الفحص وعلى وجود اعتراض من عدمه. تتيح الوزارة فحصاً مستعجلاً خلال يوم عمل واحد مقابل 2,250 درهماً بدلاً من 750 درهماً. وبعد نشر العلامة تبدأ فترة اعتراض مدتها 30 يوماً، وتذكر الوزارة أن الشهادة تصدر خلال 30 يوماً من انتهاء هذه الفترة بعد دفع رسوم التسجيل.",
+      },
+      {
+        qEn: "Can someone object to my trademark?",
+        aEn: "Yes. The ministry allows an objection within 30 days from the date the trademark bulletin is issued, and it lists a fee of AED 7,500 for the person who objects. This is why we search for the same or similar marks before the application is filed.",
+        qAr: "هل يمكن لأحد الاعتراض على علامتي التجارية؟",
+        aAr: "نعم. تسمح الوزارة بتقديم اعتراض خلال 30 يوماً من تاريخ صدور نشرة العلامات التجارية، وتحدّد رسماً قدره 7,500 درهم على مقدّم الاعتراض. ولهذا نبحث عن العلامات المطابقة أو المشابهة قبل تقديم الطلب.",
+      },
     ],
   },
 

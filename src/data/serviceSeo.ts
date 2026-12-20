@@ -159,7 +159,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
   },
   "trademark-registration": {
     titleEn: "Trademark Registration in Dubai, UAE",
-    titleAr: "تسجيل العلامة التجارية في الإمارات من دبي",
+    titleAr: "تسجيل علامة تجارية في دبي والإمارات",
     descriptionEn:
       "Register your brand name and logo as a UAE trademark. We check if the mark is free, file with the Ministry of Economy and follow up. Ask us on WhatsApp.",
     descriptionAr:
