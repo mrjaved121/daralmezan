@@ -136,6 +136,11 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
     "{dubai}": formatPrice(packagePrices.dubaiFreeZoneLicenceFrom),
     "{total}": formatPrice(packagePrices.freeZoneLicenceFrom + site.setupFeeFrom),
     "{name}": formatPrice(packagePrices.tradeName),
+    "{etrader}": formatPrice(packagePrices.eTraderLicence),
+    "{chamber}": formatPrice(packagePrices.eTraderChamber),
+    "{mainland}": formatPrice(
+      packagePrices.eTraderLicence + packagePrices.eTraderChamber + site.setupFeeFrom,
+    ),
   };
   const money = (text: string) =>
     Object.entries(amounts).reduce((result, [token, value]) => result.replaceAll(token, value), text);

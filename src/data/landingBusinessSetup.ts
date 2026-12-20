@@ -68,7 +68,8 @@ export type LandingCopy = {
 
   /*
    * Packages: the lowest starting price for company formation only (no visa).
-   * `{fee}`, `{zone}`, `{dubai}`, `{total}` and `{name}` are replaced with the amounts in
+   * `{fee}`, `{zone}`, `{dubai}`, `{total}`, `{etrader}`, `{chamber}`, `{mainland}` and `{name}`
+   * are replaced with the amounts in
    * `packagePrices` below and `setupFeeFrom` in src/config/site.ts.
    */
   packagesTitle: string;
@@ -191,6 +192,12 @@ export type LandingCopy = {
  *   Dubai South Business Hub prints "Zero-visa licenses start from AED 12,500"
  *   (dubaisouthbh.com) and Meydan Free Zone prints "Standard Business License:
  *   AED 12,500" (meydanfz.ae). Both read on 20 December 2026.
+ * - `eTraderLicence`: Dubai's cheapest mainland licence, the eTrader licence for home
+ *   and online sellers (one owner, sole establishment). DET lists AED 1,070 for the
+ *   licence, knowledge and innovation fees (Invest in Dubai, "Request to issue a trade
+ *   licence", read on 19 December 2026).
+ * - `eTraderChamber`: Dubai Chamber membership for e-traders, AED 300 a year
+ *   (dubaichambers.com/en/new-membership, read on 20 December 2026).
  * - `tradeName`: the Dubai (DET) fee to book a trade name, AED 620
  *   (app.invest.dubai.ae/kb/KA-09506, read on 20 December 2026).
  * - Our own fee is `setupFeeFrom` in src/config/site.ts.
@@ -201,6 +208,8 @@ export type LandingCopy = {
 export const packagePrices = {
   freeZoneLicenceFrom: 5760,
   dubaiFreeZoneLicenceFrom: 12500,
+  eTraderLicence: 1070,
+  eTraderChamber: 300,
   tradeName: 620,
 };
 
@@ -272,43 +281,43 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "The lowest starting price for company formation only. Visas, a bigger office or more activities are added only if you ask for them.",
     packagesIncludesTitle: "What you get",
     packagesNote:
-      "Prices are for company formation only, with no visa. The free zone licence prices are the zones' own published starting prices (Sharjah Media City, and Dubai South Business Hub and Meydan Free Zone for Dubai) and the trade name fee is the Dubai government's fee, all read on 20 December 2026. The authorities can change them. You see the full total before you pay.",
+      "Prices are for company formation only, with no visa. The government and free zone amounts are the authorities' own published prices, read on 19 and 20 December 2026: Dubai's licensing department and Dubai Chamber for the mainland, Sharjah Media City for the free zone. They can change. You see the full total before you pay.",
     packages: [
       {
         icon: "building",
         title: "Mainland company",
         forWho: "For shops, services, contracting and any business that sells inside the UAE.",
-        priceLabel: "Our service fee from",
-        price: "AED {fee}",
-        priceNote: "plus the Dubai licence and government fees for your activity",
+        priceLabel: "Price starts from",
+        price: "AED {mainland}",
+        priceNote: "with Dubai's eTrader licence for home and online sellers, with no visa",
         rows: [
-          { label: "Our service fee", value: "from AED {fee}", strong: true },
-          { label: "Trade name (Dubai DET)", value: "AED {name}" },
-          { label: "Trade licence (Dubai DET)", value: "set by your activity" },
-          { label: "Full total", value: "sent before you pay" },
+          { label: "eTrader licence (Dubai DET)", value: "AED {etrader}" },
+          { label: "Dubai Chamber membership", value: "AED {chamber}" },
+          { label: "Our service fee", value: "from AED {fee}" },
+          { label: "Price starts from", value: "AED {mainland}", strong: true },
         ],
         includes: [
-          "Check of your activity and the right company type",
-          "Trade name booking and the first approval",
-          "Company papers prepared for signing",
-          "Trade licence application to the licensing authority",
+          "Check of your activity and the right licence type",
+          "Application prepared and sent to Dubai's licensing department",
+          "Updates on WhatsApp at every step",
+          "The full total sent before you pay",
         ],
-        extra: "Not in the price: office rent and tenancy registration, approvals from other authorities, and visas.",
+        extra: "This starting price is for the eTrader licence: a home-based licence for one owner who sells online or on social media. A company licence (LLC), a shop or an office costs more. The licence fee then depends on your activity, and rent, the trade name (AED {name}), other approvals and visas are extra.",
         cta: "Get my mainland price",
         message:
-          "Hello, I saw the mainland company package on your website (service fee from AED {fee}). Please send me the full price for my activity.",
+          "Hello, I saw the mainland package on your website (price starts from AED {mainland}). Please send me the full price for my activity.",
       },
       {
         icon: "city",
         title: "Free zone company",
         forWho: "For trading, online business, consulting and services for clients abroad.",
-        priceLabel: "Lowest total from",
+        priceLabel: "Price starts from",
         price: "AED {total}",
         priceNote: "free zone licence and our fee together, with no visa",
         rows: [
           { label: "Free zone licence (Sharjah)", value: "from AED {zone}" },
           { label: "Our service fee", value: "from AED {fee}" },
-          { label: "Lowest total", value: "from AED {total}", strong: true },
+          { label: "Price starts from", value: "AED {total}", strong: true },
         ],
         includes: [
           "Free zone trade licence",
@@ -319,7 +328,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         extra: "Not in the price: visas, the establishment card, medical test and Emirates ID. The free zone charges these separately. Prefer a Dubai free zone? Licences there start from AED {dubai}.",
         cta: "Get my free zone price",
         message:
-          "Hello, I saw the free zone company package on your website (from AED {total}). Please send me the full price for my activity.",
+          "Hello, I saw the free zone package on your website (price starts from AED {total}). Please send me the full price for my activity.",
       },
     ],
 
@@ -673,43 +682,43 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "أقل سعر ابتدائي لتأسيس الشركة فقط. التأشيرات أو مكتب أكبر أو أنشطة إضافية تُضاف فقط إذا طلبتها.",
     packagesIncludesTitle: "ما تحصل عليه",
     packagesNote:
-      "الأسعار لتأسيس الشركة فقط، بدون تأشيرة. أسعار رخص المناطق الحرة هي الأسعار الابتدائية المنشورة من المناطق نفسها (مدينة الشارقة للإعلام، ودبي الجنوب بزنس هب وميدان في دبي)، ورسم الاسم التجاري هو رسم حكومة دبي، وقد قُرئت كلها في 20 ديسمبر 2026. يمكن للجهات تغييرها. ترى المجموع الكامل قبل الدفع.",
+      "الأسعار لتأسيس الشركة فقط، بدون تأشيرة. المبالغ الحكومية ومبالغ المناطق الحرة هي الأسعار المنشورة من الجهات نفسها، وقد قُرئت في 19 و20 ديسمبر 2026: جهة الترخيص في دبي وغرفة دبي للبر الرئيسي، ومدينة الشارقة للإعلام للمنطقة الحرة. يمكن أن تتغيّر. ترى المجموع الكامل قبل الدفع.",
     packages: [
       {
         icon: "building",
         title: "شركة في البر الرئيسي",
         forWho: "للمحلات والخدمات والمقاولات وأي نشاط يبيع داخل الإمارات.",
-        priceLabel: "أتعاب خدمتنا ابتداءً من",
-        price: "{fee} درهم",
-        priceNote: "تُضاف إليها رسوم الرخصة والرسوم الحكومية في دبي حسب نشاطك",
+        priceLabel: "السعر يبدأ من",
+        price: "{mainland} درهم",
+        priceNote: "برخصة التاجر الإلكتروني في دبي، للبيع من المنزل وعبر الإنترنت، بدون تأشيرة",
         rows: [
-          { label: "أتعاب خدمتنا", value: "ابتداءً من {fee} درهم", strong: true },
-          { label: "الاسم التجاري (اقتصادية دبي)", value: "{name} درهم" },
-          { label: "الرخصة التجارية (اقتصادية دبي)", value: "تُحدَّد حسب نشاطك" },
-          { label: "المجموع الكامل", value: "نرسله قبل الدفع" },
+          { label: "رخصة التاجر الإلكتروني (اقتصادية دبي)", value: "{etrader} درهم" },
+          { label: "عضوية غرفة دبي", value: "{chamber} درهم" },
+          { label: "أتعاب خدمتنا", value: "ابتداءً من {fee} درهم" },
+          { label: "السعر يبدأ من", value: "{mainland} درهم", strong: true },
         ],
         includes: [
-          "مراجعة نشاطك واختيار نوع الشركة المناسب",
-          "حجز الاسم التجاري والموافقة المبدئية",
-          "تجهيز أوراق الشركة للتوقيع",
-          "تقديم طلب الرخصة التجارية إلى جهة الترخيص",
+          "مراجعة نشاطك واختيار نوع الرخصة المناسب",
+          "تجهيز الطلب وتقديمه إلى جهة الترخيص في دبي",
+          "تحديثات عبر واتساب في كل خطوة",
+          "المجموع الكامل يُرسل قبل الدفع",
         ],
-        extra: "غير مشمول في السعر: إيجار المكتب وتسجيل عقد الإيجار، وموافقات الجهات الأخرى، والتأشيرات.",
+        extra: "هذا السعر الابتدائي لرخصة التاجر الإلكتروني: رخصة منزلية لمالك واحد يبيع عبر الإنترنت أو وسائل التواصل. رخصة الشركة (ذ.م.م) أو المحل أو المكتب تكلّف أكثر: تعتمد رسوم الرخصة عندها على نشاطك، والإيجار والاسم التجاري ({name} درهم) والموافقات الأخرى والتأشيرات إضافية.",
         cta: "أرسلوا لي سعر البر الرئيسي",
         message:
-          "مرحباً، رأيت باقة شركة البر الرئيسي في موقعكم (أتعاب الخدمة ابتداءً من {fee} درهم). أرجو إرسال السعر الكامل لنشاطي.",
+          "مرحباً، رأيت باقة البر الرئيسي في موقعكم (السعر يبدأ من {mainland} درهم). أرجو إرسال السعر الكامل لنشاطي.",
       },
       {
         icon: "city",
         title: "شركة في المنطقة الحرة",
         forWho: "للتجارة والأعمال عبر الإنترنت والاستشارات والخدمات لعملاء خارج الدولة.",
-        priceLabel: "أقل مجموع ابتداءً من",
+        priceLabel: "السعر يبدأ من",
         price: "{total} درهم",
         priceNote: "رخصة المنطقة الحرة وأتعابنا معاً، بدون تأشيرة",
         rows: [
           { label: "رخصة المنطقة الحرة (الشارقة)", value: "ابتداءً من {zone} درهم" },
           { label: "أتعاب خدمتنا", value: "ابتداءً من {fee} درهم" },
-          { label: "أقل مجموع", value: "ابتداءً من {total} درهم", strong: true },
+          { label: "السعر يبدأ من", value: "{total} درهم", strong: true },
         ],
         includes: [
           "رخصة تجارية من المنطقة الحرة",
@@ -720,7 +729,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         extra: "غير مشمول في السعر: التأشيرات وبطاقة المنشأة والفحص الطبي والهوية الإماراتية. تحصّلها المنطقة الحرة بشكل منفصل. تفضّل منطقة حرة في دبي؟ تبدأ الرخص هناك من {dubai} درهم.",
         cta: "أرسلوا لي سعر المنطقة الحرة",
         message:
-          "مرحباً، رأيت باقة شركة المنطقة الحرة في موقعكم (ابتداءً من {total} درهم). أرجو إرسال السعر الكامل لنشاطي.",
+          "مرحباً، رأيت باقة المنطقة الحرة في موقعكم (السعر يبدأ من {total} درهم). أرجو إرسال السعر الكامل لنشاطي.",
       },
     ],
 
