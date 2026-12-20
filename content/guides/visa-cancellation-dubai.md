@@ -5,12 +5,12 @@ description: Visa cancellation in Dubai: who applies, MOHRE and GDRFA steps, doc
 summary: Who can cancel a residence visa in Dubai, the steps for employees, families and investors, how long you can stay afterwards, and the mistakes that cost money.
 keyword: visa cancellation in Dubai
 published: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-20
 service: visa-renewal-cancellation
 ---
 Visa cancellation in Dubai is done by the sponsor, not by the visa holder. For an employee, the company first cancels the labour contract and work permit with the Ministry of Human Resources and Emiratisation (MOHRE), and the employee signs. Then the residence visa is cancelled with the immigration authority, which is GDRFA Dubai for visas issued in Dubai. After cancellation you get a grace period to leave the UAE or to get a new visa. The official UAE portal says it is up to six months, depending on your resident category.
 
-This guide explains the cancellation process for employees, family members and investors, the documents, the grace period, the fines, and what to do before you sign anything. It was checked against official sources on 17 December 2026.
+This guide explains the cancellation process for employees, family members and investors, the documents, the grace period, the fines, and what to do before you sign anything. It was checked against official sources on 17 December 2026, and the sections on online cancellation, fees and free zones were added and checked on 20 December 2026.
 
 > Short answer: the sponsor applies. Employees sign the labour cancellation only after they have received their dues. Dependants' visas are cancelled before the sponsor's own visa. Check your grace period online and act before it ends, because the overstay fine is AED 50 per day.
 
@@ -75,6 +75,50 @@ You can stay in the UAE during the grace period. In that time you can leave the 
 | Exit or new visa | Employee or new sponsor | Within the grace period |
 
 Free zone employees follow the same idea, but the free zone authority handles the employment cancellation through its own portal before the immigration cancellation.
+
+## How to cancel a Dubai visa online
+
+Yes, a Dubai residence visa can be cancelled online, but the sponsor applies, not the visa holder. GDRFA Dubai lists two channels for its service "Cancellation of all types of residence permits": its digital channels (the website and the smart application) and Amer service centers.
+
+For the online channel, GDRFA Dubai gives these steps:
+
+1. Log in to the smart services system with UAE Pass or a username.
+2. Search for the cancellation service.
+3. Fill in the application data.
+4. Pay the service fee, if there is one.
+
+GDRFA Dubai asks for three things: the sponsor's passport, the passport of the sponsored person, and, for a private sector employee, the work permit cancellation issued by MOHRE. This is why the MOHRE step always comes first for employees.
+
+The labour part can be done online too. MOHRE says the cancellation of a work permit and employment contract is available on its website and smart app, and through its business service centres.
+
+### How to get the visa cancellation paper online
+
+The cancellation paper is electronic. It is issued to the person who applied, which is the sponsor: the company, its PRO, or the family sponsor. If you are the employee, ask the company for the PDF on the same day the cancellation is approved, and check that your name, passport number and the last date to leave are correct.
+
+If the company is slow to send it, you can still check your own file status and your grace period online. The steps are in the grace period section below.
+
+## Visa cancellation fees in Dubai
+
+The cost has two parts: the labour cancellation and the immigration cancellation.
+
+| Part | What the authority says |
+|---|---|
+| Work permit and contract cancellation (MOHRE) | Free of charge on the MOHRE website and smart app, except federal charges. A business service centre can charge a commission of up to AED 72. |
+| Residence visa cancellation (GDRFA Dubai), person inside the UAE | GDRFA Dubai's help page lists AED 190 plus Amer center fees for individuals, and AED 225 for companies. |
+
+Sources: MOHRE, "Cancellation of Work Permits and Employment Contracts", and GDRFA Dubai, "What are the residence cancellation procedures?", both checked on 20 December 2026. Fees can change, and the official system shows the exact amount before payment.
+
+A typing center or PRO adds its own service fee for the work. Ask for the government fee and the service fee as two separate lines. Overstay fines, if any, are paid on top and are not part of the cancellation fee.
+
+## Free zone visa cancellation: DMCC, RAKEZ and others
+
+In a free zone, the company does not go to MOHRE. It applies to the free zone authority, and the authority deals with immigration.
+
+- **DMCC (Dubai).** DMCC says a company cancels an employment visa in the DMCC member portal, under employment services. It asks for the employee's passport, the visa page, the resignation or termination letter, the documents for cancelling any dependants' visas, and the e-signed end of service entitlement.
+- **RAKEZ (Ras Al Khaimah).** RAKEZ says the company applies in its Portal 360. Its service page lists 4 working days for the normal service, 2 for urgent and 1 for its fastest service. RAKEZ also says it does not accept an employee visa cancellation without the employee's signature.
+- **Other free zones** work in the same way through their own portals. Ask the free zone for its current checklist, because each one has its own form and fee.
+
+Two rules are the same everywhere: the dependants' visas are cancelled before the sponsor's visa, and the employee signs only after the final dues are settled.
 
 ## Before you sign: your final dues
 
@@ -223,6 +267,14 @@ We are a private company, not a government office. The authority decides every a
 
 <!-- faq -->
 
+### Can I cancel my Dubai visa online?
+
+Yes, but the sponsor applies, not the visa holder. GDRFA Dubai offers the cancellation of residence permits on its website and smart application, with a UAE Pass login, and at Amer service centers. For an employee, the company must first cancel the work permit with MOHRE.
+
+### How much does visa cancellation cost in Dubai?
+
+GDRFA Dubai's help page lists AED 190 plus Amer center fees for individuals and AED 225 for companies, for a person inside the UAE. MOHRE says its work permit cancellation is free on its website and app, except federal charges. These amounts were checked on 20 December 2026.
+
 ### Who can cancel a residence visa in Dubai?
 
 The sponsor. For an employee it is the employer, and for a family member it is the relative who sponsors them. The official UAE portal says you normally cannot process the cancellation of your own sponsored visa yourself.
@@ -273,5 +325,10 @@ Not for the whole grace period. Gulf News reports that in Dubai the employer mus
 - [ICP smart services: File Validity check](https://smartservices.icp.gov.ae/)
 - [Gulf News: how to check your UAE visa grace period online](https://gulfnews.com/living-in-uae/visa-immigration/how-to-check-your-uae-visa-grace-period-online-1.1712320106389)
 - [Gulf News: health insurance during the grace period](https://gulfnews.com/living-in-uae/visa-immigration/uae-visa-cancellation-health-insurance-grace-period-1.500682203)
+- [GDRFA Dubai: cancellation of all types of residence permits](https://gdrfad.gov.ae/en/services/0613ab0e-5858-11ea-0320-0050569629e8)
+- [GDRFA Dubai: what are the residence cancellation procedures?](https://gdrfad.gov.ae/en/node/2106)
+- [MOHRE: cancellation of work permits and employment contracts](https://www.mohre.gov.ae/en/services/cancellation-of-work-permits-and-employment-contracts-2022)
+- [DMCC: employee residence visa cancellation guidelines](https://dmcc.ae/members/support/knowledge-bank/employee-residence-visa-cancellation-guidelines)
+- [RAKEZ: visa cancellation for an employee](https://rakez.com/en/service-cards/visa-services/visa-cancellation-employee)
 - [GDRFA Dubai: services](https://www.gdrfad.gov.ae/en)
 - [Ministry of Human Resources and Emiratisation (MOHRE)](https://www.mohre.gov.ae/en/home.aspx)

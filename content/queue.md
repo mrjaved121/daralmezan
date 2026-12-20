@@ -128,6 +128,17 @@ new guides. Work them into the guide the next time it is updated:
 - family visa dubai documents required, family visa dubai cost: /guides/family-visa-dubai-requirements
 - pro services in dubai, best pro services in dubai: /guides/pro-services-dubai
 
+## Search Console candidates (20 December 2026): waiting for the owner's yes
+
+Real Google searches where bizzaxiss.com already shows (position 50 to 100). No keyword difficulty number yet, so these are not in the queue. Do not write them until the owner approves and they are moved into the queue with a tick box.
+
+- S1. mofa attestation charges in dubai — certificate-attestation — file: mofa-attestation-charges-dubai. Also: marriage certificate attestation uae price, degree certificate attestation in dubai price, mofa attestation services dubai. Fees only from the MOFA service pages.
+- S2. typing center bur dubai — typing-document-clearing — file: typing-center-bur-dubai. Also: al quoz typing center, typing center near me dubai. Same approach as L1, with centres from the official lists.
+- S3. establishment card renewal dubai — pro-services — add a renewal section with official fees to /guides/establishment-card-dubai (upgrade, not a new guide).
+- S4. Arabic trademark page — trademark-registration — the Arabic service page already shows at position 12 to 17 for trademark registration searches in Arabic; make it longer and add questions and answers.
+
+Done from this list: visa-cancellation-dubai upgraded on 20 December 2026 with online cancellation, fees and free zone sections.
+
 ## Done notes
 A. 2026-12-18 – https://bizzaxiss.com/en/guides/establishment-card-dubai
 B. 2026-12-18 – https://bizzaxiss.com/en/guides/labour-card-dubai
