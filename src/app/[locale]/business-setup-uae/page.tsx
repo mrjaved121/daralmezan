@@ -30,7 +30,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
  * Landing page: "Business setup in Dubai".
  * Use /en/business-setup-uae or /ar/business-setup-uae as the address of your adverts.
  * The page is also open to search engines: it is in the sitemap and has its own
- * structured data. It targets Dubai first: Al Qusais, Deira and Business Bay.
+ * structured data. Dubai is its focus; area keywords get their own pages (owner, 20 Dec 2026).
  * Owner's rules (20 Dec 2026): no prices at all, no links to other websites.
  * All of its text is in src/data/landingBusinessSetup.ts.
  */
@@ -360,33 +360,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
               <p className="mt-5 text-sm leading-relaxed text-muted">{route.docsNote}</p>
             </div>
 
-            {route.id === "mainland" ? (
-              /* The three busy Dubai areas the page targets first. The office is in Al Qusais only. */
-              <div id="areas" className="mt-12 scroll-mt-20">
-                <h3 className="text-center text-2xl">{copy.areasTitle}</h3>
-                <p className="mx-auto mt-3 max-w-3xl text-center leading-relaxed text-muted">{copy.areasSub}</p>
-                <ul className="mt-8 grid gap-6 md:grid-cols-3">
-                  {copy.areas.map((area) => (
-                    <li key={area.name} className="card flex flex-col p-6 shadow-card">
-                      <div className="flex items-center gap-3">
-                        <span aria-hidden="true" className="icon-tile">
-                          <Icon name="mapPin" size={22} />
-                        </span>
-                        <h4 className="text-xl">{area.name}</h4>
-                      </div>
-                      <p className="mt-3 mb-4 text-sm leading-relaxed text-muted">{area.text}</p>
-                      <p className="mb-6 text-sm">
-                        <span className="font-semibold">{copy.areasMetroLabel}:</span> {area.metro}
-                      </p>
-                      <WhatsAppButton locale={locale} message={area.message} variant="outline" className="mt-auto w-full">
-                        {area.cta}
-                      </WhatsAppButton>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-relaxed text-muted">{copy.areasNote}</p>
-              </div>
-            ) : (
+            {route.options.length > 0 ? (
               <div className="mt-12">
                 <h3 className="text-center text-2xl">{route.optionsTitle}</h3>
                 <ul className={`mt-8 grid gap-6 sm:grid-cols-2 ${route.options.length > 2 ? "lg:grid-cols-4" : ""}`}>
@@ -402,7 +376,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
                   ))}
                 </ul>
               </div>
-            )}
+            ) : null}
 
             <div className="mt-10 flex justify-center">
               <WhatsAppButton locale={locale} message={route.message} className="w-full sm:w-auto">
@@ -626,7 +600,6 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
           options: copy.routes.map((route) => ({ name: route.title, description: route.description })),
           priceFrom: null, // no prices on this page (owner, 20 Dec 2026)
           area: "dubai",
-          places: ["Al Qusais", "Deira", "Business Bay"],
         })}
       />
       <JsonLd

@@ -8,8 +8,8 @@
  * Owner's rules for this page (20 December 2026):
  * - No prices at all, not ours and not the government's. Visitors ask for a quote on WhatsApp.
  * - No links to other websites. The page keeps its visitors.
- * - Dubai first: Al Qusais, Deira and Business Bay. The office is in Al Qusais ONLY:
- *   never write that there is an office in Deira or Business Bay.
+ * - Dubai is the focus, but we serve clients everywhere. Do not list Dubai areas on this page
+ *   (owner, 20 Dec 2026): area keywords get their own pages.
  * - The layout follows a reference page the owner chose. Every sentence here is our own.
  *   Do not copy text, figures, reviews or claims from any other company's website.
  *
@@ -104,13 +104,6 @@ export type LandingCopy = {
   routes: Route[];
   optionCta: string;
 
-  /** Busy Dubai areas, shown inside the mainland section. */
-  areasTitle: string;
-  areasSub: string;
-  areasNote: string;
-  areasMetroLabel: string;
-  areas: { name: string; text: string; metro: string; cta: string; message: string }[];
-
   compareTitle: string;
   compareFeature: string;
   compareColumns: string[];
@@ -155,19 +148,19 @@ export type LandingCopy = {
 
 export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
   en: {
-    metaTitle: "Business Setup in Dubai: Al Qusais, Deira, Business Bay",
+    metaTitle: "Business Setup in Dubai: Mainland, Free Zone and Offshore",
     metaDescription:
-      "Start a mainland, free zone or offshore company in Dubai. Steps, documents and licence types explained. Free consultation from our Al Qusais office.",
+      "Start a mainland, free zone or offshore company in Dubai. Steps, documents and licence types explained. Free consultation from our Dubai office.",
     pageName: "Business setup in Dubai",
 
-    eyebrow: "Al Qusais · Deira · Business Bay",
+    eyebrow: "Mainland · Free Zone · Offshore",
     heroTitle: "Business Setup in Dubai, Made Simple",
     heroMark: "Made Simple",
     heroSub:
-      "Mainland, free zone or offshore: we explain your options in plain words and handle the paperwork, from our office in Al Qusais, Dubai.",
+      "Mainland, free zone or offshore: we explain your options in plain words and handle the paperwork, from our office in Dubai.",
     heroTrust: [
       { icon: "headset", text: "Free consultation" },
-      { icon: "mapPin", text: "Office in Al Qusais, Dubai" },
+      { icon: "mapPin", text: "Office in Dubai" },
       { icon: "layers", text: "Mainland, free zone and offshore" },
     ],
     cta: "Get a free consultation on WhatsApp",
@@ -212,7 +205,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     introTitle: "How do you start a business in Dubai?",
     intro: [
       "You choose where the company is licensed (the Dubai mainland, a free zone or an offshore registry), pick your business activity, reserve a trade name, get the approvals and receive your trade licence. After the licence come the company's immigration and labour files, residence visas and a bank account.",
-      "{brand} is a private business services company with an office in Al Qusais, Dubai. We help you choose the right route, prepare the documents and follow your file until the licence is in your hands.",
+      "{brand} is a private business services company with an office in Dubai, working with clients in the UAE and from around the world. We help you choose the right route, prepare the documents and follow your file until the licence is in your hands.",
     ],
 
     whyDubaiTitle: "Why start your business in Dubai?",
@@ -275,7 +268,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         title: "Mainland company",
         sub: "Licensed by the Department of Economy and Tourism (DET)",
         description:
-          "A mainland company can trade anywhere in the UAE, work with government clients and open offices or shops across Dubai, from Al Qusais and Deira to Business Bay. It needs a real office or shop address with a tenancy contract registered in Ejari.",
+          "A mainland company can trade anywhere in the UAE, work with government clients and open offices or shops anywhere in Dubai. It needs a real office or shop address with a tenancy contract registered in Ejari.",
         benefitsTitle: "Why choose the mainland",
         benefits: [
           "Sell to customers anywhere in the UAE",
@@ -451,36 +444,6 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     ],
     optionCta: "Ask about this",
 
-    areasTitle: "Business setup in Al Qusais, Deira and Business Bay",
-    areasSub:
-      "Looking for a business setup company in Al Qusais, or business setup consultants in Deira or Business Bay? All three busy areas are on the Dubai mainland.",
-    areasNote:
-      "Our office is in Al Qusais. For companies in Deira and Business Bay we prepare the file from there and keep you updated on WhatsApp.",
-    areasMetroLabel: "Metro",
-    areas: [
-      {
-        name: "Al Qusais",
-        text: "Shops, offices, workshops and warehouses near the Sharjah border. Our office is here, in Al Qusais 2 near Al Tawar Centre.",
-        metro: "Al Qusais station, Green Line",
-        cta: "Set up in Al Qusais",
-        message: "Hello, I want to set up a company in Al Qusais, Dubai. Please send me the steps and a full quote.",
-      },
-      {
-        name: "Deira",
-        text: "Dubai's old trading district around the creek and the souks, popular for trading, general trading, travel and retail.",
-        metro: "Union station, where the Red and Green lines meet",
-        cta: "Set up in Deira",
-        message: "Hello, I want to set up a company in Deira, Dubai. Please send me the steps and a full quote.",
-      },
-      {
-        name: "Business Bay",
-        text: "An office district beside Downtown Dubai, popular with consulting, marketing, real estate and IT firms.",
-        metro: "Business Bay station, Red Line",
-        cta: "Set up in Business Bay",
-        message: "Hello, I want to set up a company in Business Bay, Dubai. Please send me the steps and a full quote.",
-      },
-    ],
-
     compareTitle: "Mainland vs free zone vs offshore",
     compareFeature: "Compare",
     compareColumns: ["Mainland", "Free zone", "Offshore"],
@@ -608,11 +571,6 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
           "Yes. The Federal Tax Authority says a company set up on or after 1 March 2024 must register within three months. This applies to mainland and free zone companies, and registration is done online.",
       },
       {
-        question: "Can you set up a company in Deira or Business Bay?",
-        answer:
-          "Yes. Deira and Business Bay are both on the Dubai mainland, so the licence comes from DET and the office lease is registered in Ejari. Our office is in Al Qusais, and we handle files for Deira and Business Bay from there and on WhatsApp.",
-      },
-      {
         question: "Where is your office in Dubai?",
         answer: "Our office is at {address}. You can also start everything on WhatsApp and visit us when you need to.",
       },
@@ -637,19 +595,19 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
   },
 
   ar: {
-    metaTitle: "تأسيس شركة في دبي: القصيص وديرة والخليج التجاري",
+    metaTitle: "تأسيس شركة في دبي: البر الرئيسي والمناطق الحرة والأوفشور",
     metaDescription:
-      "أسّس شركتك في البر الرئيسي أو منطقة حرة أو أوفشور في دبي. الخطوات والمستندات وأنواع الرخص بشرح واضح، واستشارة مجانية من مكتبنا في القصيص.",
+      "أسّس شركتك في البر الرئيسي أو منطقة حرة أو أوفشور في دبي. الخطوات والمستندات وأنواع الرخص بشرح واضح، واستشارة مجانية من مكتبنا في دبي.",
     pageName: "تأسيس الشركات في دبي",
 
-    eyebrow: "القصيص · ديرة · الخليج التجاري",
+    eyebrow: "بر رئيسي · منطقة حرة · أوفشور",
     heroTitle: "تأسيس شركتك في دبي بكل سهولة",
     heroMark: "بكل سهولة",
     heroSub:
-      "البر الرئيسي أو المنطقة الحرة أو أوفشور: نشرح لك خياراتك بكلمات بسيطة ونتولّى المعاملات، من مكتبنا في القصيص، دبي.",
+      "البر الرئيسي أو المنطقة الحرة أو أوفشور: نشرح لك خياراتك بكلمات بسيطة ونتولّى المعاملات، من مكتبنا في دبي.",
     heroTrust: [
       { icon: "headset", text: "استشارة مجانية" },
-      { icon: "mapPin", text: "مكتبنا في القصيص، دبي" },
+      { icon: "mapPin", text: "مكتبنا في دبي" },
       { icon: "layers", text: "بر رئيسي ومناطق حرة وأوفشور" },
     ],
     cta: "احصل على استشارة مجانية عبر واتساب",
@@ -691,7 +649,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     introTitle: "كيف تبدأ عملك في دبي؟",
     intro: [
       "تختار مكان ترخيص الشركة (البر الرئيسي لدبي أو منطقة حرة أو سجلّ أوفشور)، ثم تحدّد نشاطك التجاري، وتحجز الاسم التجاري، وتحصل على الموافقات، وتستلم رخصتك التجارية. وبعد الرخصة يأتي ملفّا الإقامة والعمل للشركة، وتأشيرات الإقامة، والحساب البنكي.",
-      "{brand} شركة خاصة لخدمات الأعمال ولها مكتب في القصيص، دبي. نساعدك في اختيار المسار المناسب، ونجهّز المستندات، ونتابع ملفك حتى تستلم رخصتك.",
+      "{brand} شركة خاصة لخدمات الأعمال ولها مكتب في دبي، ونعمل مع عملاء داخل الإمارات ومن أنحاء العالم. نساعدك في اختيار المسار المناسب، ونجهّز المستندات، ونتابع ملفك حتى تستلم رخصتك.",
     ],
 
     whyDubaiTitle: "لماذا تبدأ عملك في دبي؟",
@@ -737,7 +695,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         title: "شركة في البر الرئيسي",
         sub: "ترخّصها دائرة الاقتصاد والسياحة",
         description:
-          "يمكن لشركة البر الرئيسي العمل في أي مكان داخل الإمارات، والتعامل مع الجهات الحكومية، وفتح مكاتب أو محلات في أنحاء دبي، من القصيص وديرة إلى الخليج التجاري. وتحتاج إلى عنوان فعلي لمكتب أو محل بعقد إيجار مسجّل في إيجاري.",
+          "يمكن لشركة البر الرئيسي العمل في أي مكان داخل الإمارات، والتعامل مع الجهات الحكومية، وفتح مكاتب أو محلات في أي مكان في دبي. وتحتاج إلى عنوان فعلي لمكتب أو محل بعقد إيجار مسجّل في إيجاري.",
         benefitsTitle: "لماذا تختار البر الرئيسي",
         benefits: [
           "البيع للعملاء في أي مكان داخل الإمارات",
@@ -900,35 +858,6 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     ],
     optionCta: "اسأل عنها",
 
-    areasTitle: "تأسيس الشركات في القصيص وديرة والخليج التجاري",
-    areasSub:
-      "تبحث عن شركة تأسيس أعمال في القصيص، أو مستشاري تأسيس شركات في ديرة أو الخليج التجاري؟ المناطق الثلاث من أكثر مناطق دبي حركة، وجميعها في البر الرئيسي.",
-    areasNote: "مكتبنا في القصيص. وللشركات في ديرة والخليج التجاري نجهّز الملف من هناك ونبقيك على اطلاع عبر واتساب.",
-    areasMetroLabel: "المترو",
-    areas: [
-      {
-        name: "القصيص",
-        text: "محلات ومكاتب وورش ومستودعات قرب حدود الشارقة. مكتبنا هنا، في القصيص 2 قرب مركز الطوار.",
-        metro: "محطة القصيص، الخط الأخضر",
-        cta: "أسّس في القصيص",
-        message: "مرحباً، أرغب في تأسيس شركة في القصيص، دبي. أرجو إرسال الخطوات وعرض سعر كامل.",
-      },
-      {
-        name: "ديرة",
-        text: "حيّ التجارة القديم في دبي حول الخور والأسواق، ويقصده أصحاب التجارة والتجارة العامة والسفر والتجزئة.",
-        metro: "محطة الاتحاد، ملتقى الخطين الأحمر والأخضر",
-        cta: "أسّس في ديرة",
-        message: "مرحباً، أرغب في تأسيس شركة في ديرة، دبي. أرجو إرسال الخطوات وعرض سعر كامل.",
-      },
-      {
-        name: "الخليج التجاري",
-        text: "حيّ مكاتب بجوار وسط مدينة دبي، تختاره شركات الاستشارات والتسويق والعقارات وتقنية المعلومات.",
-        metro: "محطة الخليج التجاري، الخط الأحمر",
-        cta: "أسّس في الخليج التجاري",
-        message: "مرحباً، أرغب في تأسيس شركة في الخليج التجاري، دبي. أرجو إرسال الخطوات وعرض سعر كامل.",
-      },
-    ],
-
     compareTitle: "البر الرئيسي أم المنطقة الحرة أم الأوفشور",
     compareFeature: "المقارنة",
     compareColumns: ["البر الرئيسي", "المنطقة الحرة", "أوفشور"],
@@ -1021,11 +950,6 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         question: "هل يجب أن تسجّل شركتي الجديدة في ضريبة الشركات؟",
         answer:
           "نعم. تقول الهيئة الاتحادية للضرائب إن الشركة التي تأسست في 1 مارس 2024 أو بعده يجب أن تسجّل خلال ثلاثة أشهر. وينطبق ذلك على شركات البر الرئيسي والمناطق الحرة، والتسجيل إلكتروني.",
-      },
-      {
-        question: "هل يمكنكم تأسيس شركة في ديرة أو الخليج التجاري؟",
-        answer:
-          "نعم. ديرة والخليج التجاري كلاهما في البر الرئيسي لدبي، فتصدر الرخصة من دائرة الاقتصاد والسياحة ويُسجَّل عقد إيجار المكتب في إيجاري. مكتبنا في القصيص، ونتولّى ملفات ديرة والخليج التجاري من هناك وعبر واتساب.",
       },
       {
         question: "أين مكتبكم في دبي؟",
