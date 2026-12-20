@@ -1,0 +1,28 @@
+import Link from "next/link";
+import { getGuides } from "@/lib/guides";
+import type { Locale } from "@/i18n/routing";
+import { href } from "@/lib/format";
+
+/**
+ * Dubai areas that have their own local guide. A guide whose slug ends with one of these
+ * (for example "typing-center-al-qusais" or a future "business-setup-deira") is listed
+ * automatically, so new area guides get links from every page that shows this list.
+ */
+const AREA_SLUGS = ["al-qusais", "al-nahda", "deira", "business-bay", "bur-dubai", "al-quoz", "karama"];
+
+/** Links to the local area guides (English only), shown under the "Where we work" text. */
+export default function LocalGuideLinks({ locale, className = "" }: { locale: Locale; className?: string }) {
+  const guides = getGuides().filter((guide) => AREA_SLUGS.some((area) => guide.slug.endsWith(area)));
+  if (guides.length === 0) return null;
+  return (
+    <ul className={className}>
+      {guides.map((guide) => (
+        <li key={guide.slug}>
+          <Link href={href("en", `/guides/${guide.slug}`)} className="link inline-flex min-h-11 items-center">
+            {locale === "ar" ? `دليل محلي (بالإنجليزية): ${guide.h1}` : `Local guide: ${guide.h1}`}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

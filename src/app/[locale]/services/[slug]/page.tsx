@@ -18,6 +18,7 @@ import Faq from "@/components/Faq";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LastChecked from "@/components/LastChecked";
+import LocalGuideLinks from "@/components/LocalGuideLinks";
 import PageHero from "@/components/PageHero";
 import ServiceCard, { ServiceBadges } from "@/components/ServiceCard";
 import Steps from "@/components/Steps";
@@ -222,6 +223,7 @@ export default async function ServicePage({ params }: Props) {
               {tc("areaTitle")}
             </h2>
             <p className="mt-3 leading-relaxed text-muted">{tc("areaText")}</p>
+            <LocalGuideLinks locale={locale} className="mt-2" />
           </section>
         </div>
       </div>

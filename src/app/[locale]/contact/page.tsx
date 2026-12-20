@@ -6,6 +6,7 @@ import { contact } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import ContactDetails from "@/components/ContactDetails";
+import LocalGuideLinks from "@/components/LocalGuideLinks";
 import EnquiryCard from "@/components/EnquiryCard";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
@@ -65,6 +66,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
             <h2 className="section-title mb-8">{t("detailsTitle")}</h2>
             <ContactDetails locale={locale} />
             <p className="mt-6 leading-relaxed text-muted">{tc("areaText")}</p>
+            <LocalGuideLinks locale={locale} className="mt-2" />
           </div>
 
           {/* Map when a Google Maps link is set, otherwise a short invitation */}
