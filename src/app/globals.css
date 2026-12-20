@@ -588,6 +588,7 @@
     font-weight: 700;
     text-align: end;
     justify-content: flex-end;
+    white-space: nowrap;
   }
 
   .quote-slip dd::before {
@@ -620,6 +621,7 @@
     .quote-slip dd {
       justify-content: flex-start;
       text-align: start;
+      white-space: normal;
     }
 
     .quote-slip dd::before {
