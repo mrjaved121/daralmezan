@@ -68,7 +68,7 @@ export type LandingCopy = {
 
   /*
    * Packages: the lowest starting price for company formation only (no visa).
-   * `{fee}`, `{zone}`, `{dubai}`, `{etrader}`, `{chamber}`, `{govmain}`, `{rakez}` and `{name}`
+   * `{fee}`, `{zone}`, `{dubai}`, `{etrader}`, `{chamber}`, `{govmain}`, `{rakez}`, `{ejari}`, `{chamberSimple}`, `{chamberTrading}` and `{name}`
    * are replaced with the amounts in
    * `packagePrices` below and `setupFeeFrom` in src/config/site.ts.
    */
@@ -201,6 +201,16 @@ export type LandingCopy = {
  *   licence", read on 19 December 2026).
  * - `eTraderChamber`: Dubai Chamber membership for e-traders, AED 300 a year
  *   (dubaichambers.com/en/new-membership, read on 20 December 2026).
+ * - `ejariCentre`: registering a tenancy contract at a Dubai Land Department trustee
+ *   centre, AED 220 (dubailand.gov.ae, read on 20 December 2026).
+ * - `chamberSimpleTrade`, `chamberGeneralTradingFrom` / `To`: Dubai Chamber yearly
+ *   membership, AED 500 for "various simple trade" and AED 1,200 to 2,200 for general
+ *   trading (dubaichambers.com/en/new-membership, read on 20 December 2026).
+ * - Not used on the page: Dubai's fee schedule of 2011 (Executive Council Resolution
+ *   No. 13 of 2011, dlp.dubai.gov.ae) lists AED 600 to issue a licence, AED 100 for
+ *   the initial approval, AED 15,000 for a general trading activity and AED 10,000
+ *   for a contracting activity. The portal does not say whether these amounts are
+ *   still current, so the owner must confirm them before they are shown.
  * - `tradeName`: the Dubai (DET) fee to book a trade name, AED 620
  *   (app.invest.dubai.ae/kb/KA-09506, read on 20 December 2026).
  * - Our own fee is `setupFeeFrom` in src/config/site.ts.
@@ -214,6 +224,10 @@ export const packagePrices = {
   dubaiFreeZoneLicenceFrom: 12500,
   eTraderLicence: 1070,
   eTraderChamber: 300,
+  ejariCentre: 220,
+  chamberSimpleTrade: 500,
+  chamberGeneralTradingFrom: 1200,
+  chamberGeneralTradingTo: 2200,
   tradeName: 620,
 };
 
@@ -285,7 +299,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "General starting prices for company formation only, as the authorities publish them. Visas, a bigger office or more activities are added only if you ask for them.",
     packagesIncludesTitle: "What you get",
     packagesNote:
-      "These are the authorities' own published starting prices for company formation, read on 19 and 20 December 2026: Dubai's licensing department, Dubai Chamber and each free zone named above. They can change. Our service fee is separate, and you see the full total before you pay.",
+      "These are the authorities' own published starting prices for company formation, read on 19 and 20 December 2026: Dubai's licensing department, Dubai Chamber, Dubai Land Department and each free zone named above. They can change. Our service fee is separate, and you see the full total before you pay.",
     packages: [
       {
         icon: "building",
@@ -293,12 +307,14 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         forWho: "For shops, services, contracting and any business that sells inside the UAE.",
         priceLabel: "Price starts from",
         price: "AED {govmain}",
-        priceNote: "Dubai's government fees for its smallest licence, with no visa. Our service fee from AED {fee} is added.",
+        priceNote: "Dubai's smallest licence, the eTrader licence: AED {etrader} licence fee plus AED {chamber} Dubai Chamber, with no visa. Our service fee from AED {fee} is added.",
         rows: [
-          { label: "eTrader licence (Dubai DET)", value: "AED {etrader}" },
-          { label: "Dubai Chamber membership", value: "AED {chamber}" },
-          { label: "Government fees start from", value: "AED {govmain}", strong: true },
-          { label: "Company licence (LLC)", value: "set by your activity" },
+          { label: "eTrader licence (online seller)", value: "from AED {govmain}", strong: true },
+          { label: "Trade name booking", value: "AED {name}" },
+          { label: "Chamber fee, simple trade", value: "AED {chamberSimple} a year" },
+          { label: "Chamber fee, general trading", value: "AED {chamberTrading} a year" },
+          { label: "Office lease registration (Ejari)", value: "AED {ejari}" },
+          { label: "Company licence fee (LLC)", value: "set by your activity" },
           { label: "Our service fee", value: "from AED {fee}" },
         ],
         includes: [
@@ -307,7 +323,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
           "Updates on WhatsApp at every step",
           "The full total sent before you pay",
         ],
-        extra: "The starting price is for the eTrader licence: a home-based licence for one owner who sells online or on social media. For a company licence (LLC), a shop or an office, the licence fee depends on your activity, and rent, the trade name (AED {name}), other approvals and visas are extra.",
+        extra: "The starting price is for the eTrader licence: a home-based licence for one owner who sells online or on social media. For a company licence (LLC), a shop or an office, Dubai sets the licence fee by your activity, so it is on your quote. Office rent, other approvals and visas are extra.",
         cta: "Get my mainland price",
         message:
           "Hello, I saw the mainland prices on your website (starting from AED {govmain}). Please send me the full price for my activity.",
@@ -689,7 +705,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "أسعار ابتدائية عامة لتأسيس الشركة فقط، كما تنشرها الجهات نفسها. التأشيرات أو مكتب أكبر أو أنشطة إضافية تُضاف فقط إذا طلبتها.",
     packagesIncludesTitle: "ما تحصل عليه",
     packagesNote:
-      "هذه هي الأسعار الابتدائية المنشورة من الجهات نفسها لتأسيس الشركة، وقد قُرئت في 19 و20 ديسمبر 2026: جهة الترخيص في دبي وغرفة دبي وكل منطقة حرة مذكورة أعلاه. يمكن أن تتغيّر. أتعاب خدمتنا منفصلة، وترى المجموع الكامل قبل الدفع.",
+      "هذه هي الأسعار الابتدائية المنشورة من الجهات نفسها لتأسيس الشركة، وقد قُرئت في 19 و20 ديسمبر 2026: جهة الترخيص في دبي وغرفة دبي ودائرة الأراضي والأملاك في دبي وكل منطقة حرة مذكورة أعلاه. يمكن أن تتغيّر. أتعاب خدمتنا منفصلة، وترى المجموع الكامل قبل الدفع.",
     packages: [
       {
         icon: "building",
@@ -697,12 +713,14 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         forWho: "للمحلات والخدمات والمقاولات وأي نشاط يبيع داخل الإمارات.",
         priceLabel: "السعر يبدأ من",
         price: "{govmain} درهم",
-        priceNote: "الرسوم الحكومية في دبي لأصغر رخصة، بدون تأشيرة. تُضاف أتعاب خدمتنا ابتداءً من {fee} درهم.",
+        priceNote: "أصغر رخصة في دبي، رخصة التاجر الإلكتروني: {etrader} درهم رسوم الرخصة و{chamber} درهم لغرفة دبي، بدون تأشيرة. تُضاف أتعاب خدمتنا ابتداءً من {fee} درهم.",
         rows: [
-          { label: "رخصة التاجر الإلكتروني (اقتصادية دبي)", value: "{etrader} درهم" },
-          { label: "عضوية غرفة دبي", value: "{chamber} درهم" },
-          { label: "الرسوم الحكومية تبدأ من", value: "{govmain} درهم", strong: true },
-          { label: "رخصة الشركة (ذ.م.م)", value: "تُحدَّد حسب نشاطك" },
+          { label: "رخصة التاجر الإلكتروني", value: "ابتداءً من {govmain} درهم", strong: true },
+          { label: "حجز الاسم التجاري", value: "{name} درهم" },
+          { label: "رسوم الغرفة، تجارة بسيطة", value: "{chamberSimple} درهم سنوياً" },
+          { label: "رسوم الغرفة، تجارة عامة", value: "{chamberTrading} درهم سنوياً" },
+          { label: "تسجيل عقد إيجار المكتب (إيجاري)", value: "{ejari} درهم" },
+          { label: "رسوم رخصة الشركة (ذ.م.م)", value: "تُحدَّد حسب نشاطك" },
           { label: "أتعاب خدمتنا", value: "ابتداءً من {fee} درهم" },
         ],
         includes: [
@@ -711,7 +729,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
           "تحديثات عبر واتساب في كل خطوة",
           "المجموع الكامل يُرسل قبل الدفع",
         ],
-        extra: "السعر الابتدائي لرخصة التاجر الإلكتروني: رخصة منزلية لمالك واحد يبيع عبر الإنترنت أو وسائل التواصل. لرخصة الشركة (ذ.م.م) أو المحل أو المكتب تعتمد رسوم الرخصة على نشاطك، والإيجار والاسم التجاري ({name} درهم) والموافقات الأخرى والتأشيرات إضافية.",
+        extra: "السعر الابتدائي لرخصة التاجر الإلكتروني: رخصة منزلية لمالك واحد يبيع عبر الإنترنت أو وسائل التواصل. لرخصة الشركة (ذ.م.م) أو المحل أو المكتب تحدّد دبي رسوم الرخصة حسب نشاطك، فتظهر في عرض السعر. إيجار المكتب والموافقات الأخرى والتأشيرات إضافية.",
         cta: "أرسلوا لي سعر البر الرئيسي",
         message:
           "مرحباً، رأيت أسعار البر الرئيسي في موقعكم (تبدأ من {govmain} درهم). أرجو إرسال السعر الكامل لنشاطي.",

@@ -139,6 +139,9 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
     "{chamber}": formatPrice(packagePrices.eTraderChamber),
     "{govmain}": formatPrice(packagePrices.eTraderLicence + packagePrices.eTraderChamber),
     "{rakez}": formatPrice(packagePrices.rakezBizStarter),
+    "{ejari}": formatPrice(packagePrices.ejariCentre),
+    "{chamberSimple}": formatPrice(packagePrices.chamberSimpleTrade),
+    "{chamberTrading}": `${formatPrice(packagePrices.chamberGeneralTradingFrom)} ${locale === "ar" ? "إلى" : "to"} ${formatPrice(packagePrices.chamberGeneralTradingTo)}`,
   };
   const money = (text: string) =>
     Object.entries(amounts).reduce((result, [token, value]) => result.replaceAll(token, value), text);
