@@ -555,9 +555,9 @@
      joined by a dotted line like a printed receipt. */
   .quote-slip {
     max-width: 31rem;
-    border: 1px solid var(--hero-hair);
+    border: 1px solid var(--hero-hair, var(--color-line));
     border-radius: 0.5rem;
-    background: var(--hero-slip);
+    background: var(--hero-slip, var(--color-surface));
     padding: 0.375rem 1.125rem;
   }
 
@@ -569,11 +569,11 @@
   }
 
   .quote-slip > div + div {
-    border-top: 1px solid var(--hero-hair);
+    border-top: 1px solid var(--hero-hair, var(--color-line));
   }
 
   .quote-slip dt {
-    color: var(--hero-soft);
+    color: var(--hero-soft, var(--color-muted));
     font-size: 0.9375rem;
     font-weight: 500;
   }
@@ -583,7 +583,7 @@
     display: flex;
     align-items: baseline;
     gap: 0.625rem;
-    color: var(--hero-ink);
+    color: var(--hero-ink, var(--color-navy));
     font-size: 0.9375rem;
     font-weight: 700;
     text-align: end;
@@ -594,14 +594,21 @@
     content: "";
     flex: 1;
     min-width: 1rem;
-    border-bottom: 2px dotted var(--hero-hair);
+    border-bottom: 2px dotted var(--hero-hair, var(--color-line));
     transform: translateY(-0.25em);
   }
 
-  .quote-slip > div:first-child dd {
-    color: var(--hero-accent);
+  /* The line that carries the price: the first line in the hero, or the line marked .is-strong. */
+  .quote-slip:not(.slip-marked) > div:first-child dd,
+  .quote-slip > div.is-strong dd {
+    color: var(--hero-accent, var(--color-blue-ink));
     font-size: 1.0625rem;
     font-variant-numeric: tabular-nums;
+  }
+
+  .quote-slip > div.is-strong dt {
+    color: var(--hero-ink, var(--color-navy));
+    font-weight: 700;
   }
 
   @media (max-width: 479px) {
@@ -618,6 +625,16 @@
     .quote-slip dd::before {
       display: none;
     }
+  }
+
+  /* The big starting price on a package card (business setup landing page). */
+  .package-price {
+    color: var(--color-navy);
+    font-size: 2.5rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
   }
 
   .hero-more {

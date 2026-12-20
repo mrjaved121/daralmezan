@@ -66,6 +66,33 @@ export type LandingCopy = {
    */
   msgRef: string;
 
+  /*
+   * Packages: the lowest starting price for company formation only (no visa).
+   * `{fee}`, `{zone}`, `{total}` and `{name}` are replaced with the amounts in
+   * `packagePrices` below and `setupFeeFrom` in src/config/site.ts.
+   */
+  packagesTitle: string;
+  packagesSub: string;
+  packagesIncludesTitle: string;
+  packagesNote: string;
+  packages: {
+    icon: IconKey;
+    title: string;
+    forWho: string;
+    /** Small line above the big price, the big price itself, and the line under it. */
+    priceLabel: string;
+    price: string;
+    priceNote: string;
+    /** The quote slip: what the price is made of. */
+    /** `strong` marks the line that carries the price. */
+    rows: { label: string; value: string; strong?: boolean }[];
+    includes: string[];
+    /** What is not in the price. */
+    extra: string;
+    cta: string;
+    message: string;
+  }[];
+
   /* Company types. The first two are shown as large cards, the third as a line under them. */
   typesTitle: string;
   typesSub: string;
@@ -151,6 +178,26 @@ export type LandingCopy = {
 };
 
 /** Official UAE Government page about business. Shown in the note near the end. */
+/**
+ * Amounts used in the packages section, in AED.
+ *
+ * - `freeZoneLicenceFrom`: the lowest published free zone licence with no visa.
+ *   Dubai South Business Hub prints "Zero-visa licenses start from AED 12,500,
+ *   including flexi-desk and up to five activity groups" (dubaisouthbh.com), and
+ *   Meydan Free Zone prints "Standard Business License: AED 12,500" (meydanfz.ae).
+ *   Both read on 20 December 2026.
+ * - `tradeName`: the Dubai (DET) fee to book a trade name, AED 620
+ *   (app.invest.dubai.ae/kb/KA-09506, read on 20 December 2026).
+ * - Our own fee is `setupFeeFrom` in src/config/site.ts.
+ *
+ * TODO owner: these are the authorities' own prices and they change. Check them,
+ * and change the numbers here, before you run adverts on the packages.
+ */
+export const packagePrices = {
+  freeZoneLicenceFrom: 12500,
+  tradeName: 620,
+};
+
 export const officialBusinessUrl = {
   en: "https://u.ae/en/information-and-services/business",
   ar: "https://u.ae/ar/information-and-services/business",
@@ -213,6 +260,62 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     msgActivity: "Business activity: {activity}",
     msgRoute: "Preferred route: {route}",
     msgRef: "Advert: {ref}",
+
+    packagesTitle: "Company formation packages",
+    packagesSub:
+      "The lowest starting price for company formation only. Visas, a bigger office or more activities are added only if you ask for them.",
+    packagesIncludesTitle: "What you get",
+    packagesNote:
+      "Prices are for company formation only, with no visa. The free zone licence price is the zone's own published price and the trade name fee is the Dubai government's fee, both read on 20 December 2026. The authorities can change them. You see the full total before you pay.",
+    packages: [
+      {
+        icon: "building",
+        title: "Mainland company",
+        forWho: "For shops, services, contracting and any business that sells inside the UAE.",
+        priceLabel: "Our service fee from",
+        price: "AED {fee}",
+        priceNote: "plus the Dubai licence and government fees for your activity",
+        rows: [
+          { label: "Our service fee", value: "from AED {fee}", strong: true },
+          { label: "Trade name (Dubai DET)", value: "AED {name}" },
+          { label: "Trade licence (Dubai DET)", value: "set by your activity" },
+          { label: "Full total", value: "sent before you pay" },
+        ],
+        includes: [
+          "Check of your activity and the right company type",
+          "Trade name booking and the first approval",
+          "Company papers prepared for signing",
+          "Trade licence application to the licensing authority",
+        ],
+        extra: "Not in the price: office rent and tenancy registration, approvals from other authorities, and visas.",
+        cta: "Get my mainland price",
+        message:
+          "Hello, I saw the mainland company package on your website (service fee from AED {fee}). Please send me the full price for my activity.",
+      },
+      {
+        icon: "city",
+        title: "Free zone company",
+        forWho: "For trading, online business, consulting and services for clients abroad.",
+        priceLabel: "Lowest total from",
+        price: "AED {total}",
+        priceNote: "free zone licence and our fee together, with no visa",
+        rows: [
+          { label: "Free zone licence, no visa", value: "from AED {zone}" },
+          { label: "Our service fee", value: "from AED {fee}" },
+          { label: "Lowest total", value: "from AED {total}", strong: true },
+        ],
+        includes: [
+          "One-year free zone licence",
+          "Shared desk (flexi-desk) from the free zone",
+          "Help choosing the zone and the activities",
+          "Application prepared and sent to the free zone",
+        ],
+        extra: "Not in the price: visas, the establishment card, medical test and Emirates ID. The free zone charges these separately.",
+        cta: "Get my free zone price",
+        message:
+          "Hello, I saw the free zone company package on your website (from AED {total}). Please send me the full price for my activity.",
+      },
+    ],
 
     typesTitle: "Choose the right setup route",
     typesSub:
@@ -558,6 +661,62 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     msgActivity: "النشاط التجاري: {activity}",
     msgRoute: "المسار المفضّل: {route}",
     msgRef: "الإعلان: {ref}",
+
+    packagesTitle: "باقات تأسيس الشركات",
+    packagesSub:
+      "أقل سعر ابتدائي لتأسيس الشركة فقط. التأشيرات أو مكتب أكبر أو أنشطة إضافية تُضاف فقط إذا طلبتها.",
+    packagesIncludesTitle: "ما تحصل عليه",
+    packagesNote:
+      "الأسعار لتأسيس الشركة فقط، بدون تأشيرة. سعر رخصة المنطقة الحرة هو السعر المنشور من المنطقة نفسها، ورسم الاسم التجاري هو رسم حكومة دبي، وقد قُرئا في 20 ديسمبر 2026. يمكن للجهات تغييرهما. ترى المجموع الكامل قبل الدفع.",
+    packages: [
+      {
+        icon: "building",
+        title: "شركة في البر الرئيسي",
+        forWho: "للمحلات والخدمات والمقاولات وأي نشاط يبيع داخل الإمارات.",
+        priceLabel: "أتعاب خدمتنا ابتداءً من",
+        price: "{fee} درهم",
+        priceNote: "تُضاف إليها رسوم الرخصة والرسوم الحكومية في دبي حسب نشاطك",
+        rows: [
+          { label: "أتعاب خدمتنا", value: "ابتداءً من {fee} درهم", strong: true },
+          { label: "الاسم التجاري (اقتصادية دبي)", value: "{name} درهم" },
+          { label: "الرخصة التجارية (اقتصادية دبي)", value: "تُحدَّد حسب نشاطك" },
+          { label: "المجموع الكامل", value: "نرسله قبل الدفع" },
+        ],
+        includes: [
+          "مراجعة نشاطك واختيار نوع الشركة المناسب",
+          "حجز الاسم التجاري والموافقة المبدئية",
+          "تجهيز أوراق الشركة للتوقيع",
+          "تقديم طلب الرخصة التجارية إلى جهة الترخيص",
+        ],
+        extra: "غير مشمول في السعر: إيجار المكتب وتسجيل عقد الإيجار، وموافقات الجهات الأخرى، والتأشيرات.",
+        cta: "أرسلوا لي سعر البر الرئيسي",
+        message:
+          "مرحباً، رأيت باقة شركة البر الرئيسي في موقعكم (أتعاب الخدمة ابتداءً من {fee} درهم). أرجو إرسال السعر الكامل لنشاطي.",
+      },
+      {
+        icon: "city",
+        title: "شركة في المنطقة الحرة",
+        forWho: "للتجارة والأعمال عبر الإنترنت والاستشارات والخدمات لعملاء خارج الدولة.",
+        priceLabel: "أقل مجموع ابتداءً من",
+        price: "{total} درهم",
+        priceNote: "رخصة المنطقة الحرة وأتعابنا معاً، بدون تأشيرة",
+        rows: [
+          { label: "رخصة المنطقة الحرة، بدون تأشيرة", value: "ابتداءً من {zone} درهم" },
+          { label: "أتعاب خدمتنا", value: "ابتداءً من {fee} درهم" },
+          { label: "أقل مجموع", value: "ابتداءً من {total} درهم", strong: true },
+        ],
+        includes: [
+          "رخصة منطقة حرة لمدة سنة",
+          "مكتب مشترك (فليكسي ديسك) من المنطقة الحرة",
+          "مساعدتك في اختيار المنطقة والأنشطة",
+          "تجهيز الطلب وتقديمه إلى المنطقة الحرة",
+        ],
+        extra: "غير مشمول في السعر: التأشيرات وبطاقة المنشأة والفحص الطبي والهوية الإماراتية. تحصّلها المنطقة الحرة بشكل منفصل.",
+        cta: "أرسلوا لي سعر المنطقة الحرة",
+        message:
+          "مرحباً، رأيت باقة شركة المنطقة الحرة في موقعكم (ابتداءً من {total} درهم). أرجو إرسال السعر الكامل لنشاطي.",
+      },
+    ],
 
     typesTitle: "اختر مسار التأسيس المناسب",
     typesSub: "يعتمد الخيار الأنسب لك على نشاطك التجاري، ومكان عملائك، وطريقة عملك.",
