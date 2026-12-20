@@ -5,7 +5,7 @@ import { sendGTMEvent } from "@next/third-parties/google";
 import type { Locale } from "@/i18n/routing";
 import { adReference, openInNewTab } from "@/lib/lead";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
-import Icon, { WhatsAppIcon } from "@/components/Icon";
+import Icon, { WhatsAppIcon, type IconKey } from "@/components/Icon";
 
 type Props = {
   locale: Locale;
@@ -29,6 +29,11 @@ type Props = {
     msgRoute: string;
     msgRef: string;
   };
+  /**
+   * Optional extra questions as dropdowns, such as the number of visas or when to start.
+   * Each answer is added to the WhatsApp message as `msg` with "{answer}" replaced.
+   */
+  extra?: { id: string; label: string; options: string[]; msg: string; icon?: IconKey }[];
 };
 
 /** A field with its icon inside, at the start. The label is read by screen readers. */
@@ -53,11 +58,12 @@ function Field({ id, label, icon, children }: { id: string; label: string; icon:
  * Consultation form for the business setup landing page. No backend:
  * on submit it opens WhatsApp with the visitor's answers already typed in.
  */
-export default function SetupConsultForm({ locale, formName, activities, routes, labels }: Props) {
+export default function SetupConsultForm({ locale, formName, activities, routes, labels, extra = [] }: Props) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [activity, setActivity] = useState("");
   const [route, setRoute] = useState("");
+  const [answers, setAnswers] = useState<Record<string, string>>({});
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,6 +73,7 @@ export default function SetupConsultForm({ locale, formName, activities, routes,
       labels.msgPhone.replace("{phone}", phone.trim()),
       activity ? labels.msgActivity.replace("{activity}", activity) : "",
       route ? labels.msgRoute.replace("{route}", route) : "",
+      ...extra.map((item) => (answers[item.id] ? item.msg.replace("{answer}", answers[item.id]) : "")),
       ref ? labels.msgRef.replace("{ref}", ref) : "",
     ].filter((line) => line !== "");
 
@@ -125,6 +132,30 @@ export default function SetupConsultForm({ locale, formName, activities, routes,
           <option value={labels.activityOther}>{labels.activityOther}</option>
         </select>
       </Field>
+
+      {extra.map((item) => (
+        <Field
+          key={item.id}
+          id={`consult-${item.id}`}
+          label={item.label}
+          icon={<Icon name={item.icon ?? "chevronDown"} size={20} />}
+        >
+          <select
+            id={`consult-${item.id}`}
+            name={item.id}
+            value={answers[item.id] ?? ""}
+            onChange={(event) => setAnswers({ ...answers, [item.id]: event.target.value })}
+            className={`field ps-11 ${answers[item.id] ? "" : "text-muted"}`}
+          >
+            <option value="">{item.label}</option>
+            {item.options.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </select>
+        </Field>
+      ))}
 
       <fieldset className="pt-1">
         <legend className="label">{labels.route}</legend>

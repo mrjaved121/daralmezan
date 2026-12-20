@@ -71,13 +71,8 @@ export type LandingCopy = {
    * The amounts are not here. They are in `src/data/setupPrices.ts`.
    * `{fee}` is replaced with `setupFeeFrom` from src/config/site.ts.
    */
-  packagesTitle: string;
-  packagesSub: string;
-  packagesIncludesTitle: string;
   packagesNote: string;
   /** Row labels and words used on the cards and in the list. */
-  feeLabel: string;
-  dubaiZonesLabel: string;
   listTitle: string;
   listSub: string;
   listFreeZones: string;
@@ -87,20 +82,43 @@ export type LandingCopy = {
   visaOne: string;
   setByActivity: string;
   sourceLabel: string;
-  /** The first card is the mainland, the second the free zones. */
-  packages: {
+  /**
+   * "What will I pay the government?": one card for the mainland, one for free zones.
+   * Values may use {fzLow}, {dubaiLow}, {dmcc} and {etrader}, filled from the price data.
+   */
+  costCards: {
     icon: IconKey;
     title: string;
-    forWho: string;
-    /** Small line above the big price, and the line under it. */
-    priceLabel: string;
-    priceNote: string;
-    includes: string[];
-    /** What is not in the price. */
-    extra: string;
+    sub: string;
+    rows: { label: string; value: string }[];
+    foot: string;
     cta: string;
     message: string;
   }[];
+  /** Summary line under the price list toggle. */
+  priceListToggle: string;
+
+  /* "How it works": a short visual timeline of what we do. */
+  processTitle: string;
+  processSub: string;
+  process: { icon: IconKey; title: string; text: string }[];
+
+  /* Words a first-time visitor meets, in plain language. */
+  glossaryTitle: string;
+  glossarySub: string;
+  glossary: { term: string; text: string }[];
+
+  /* Call to action between the steps and the price list. */
+  midTitle: string;
+  midText: string;
+
+  /* Two extra questions in the hero form. */
+  formVisas: string;
+  visaOptions: string[];
+  msgVisas: string;
+  formStart: string;
+  startOptions: string[];
+  msgStart: string;
 
   /* Company types. The first two are shown as large cards, the third as a line under them. */
   typesTitle: string;
@@ -163,12 +181,10 @@ export type LandingCopy = {
 
   /*
    * Short answer near the top of the page, for readers in a hurry and for search
-   * engines and AI assistants. Placeholders: {fee}, {fzLow}, {dubaiLow}, {dmcc}, {address}.
+   * engines and AI assistants. Placeholders: {fzLow}, {dubaiLow}, {dmcc}, {address}.
    */
   quickTitle2: string;
   quickAnswer: string;
-  keyFactsTitle: string;
-  keyFacts: string[];
 
   /* Documents and cost */
   docsTitle: string;
@@ -231,12 +247,12 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     heroTitle: "Business Setup Cost in Dubai: Every Step and Government Fee",
     heroMark: "Government Fee",
     heroSub:
-      "Mainland or free zone? See each step and the fee each authority publishes, then get a clear quote from our team in Al Qusais, Dubai.",
+      "New to business setup? We explain your options in plain words, show you the government fees, and handle the paperwork from our office in Al Qusais, Dubai.",
     // TODO owner: confirm the first consultation is free of charge
     heroTrust: [
       { icon: "headset", text: "Free consultation" },
-      { icon: "layers", text: "Full quote on WhatsApp" },
-      { icon: "fileText", text: "Government fees shown separately" },
+      { icon: "mapPin", text: "Office in Al Qusais, Dubai" },
+      { icon: "fileText", text: "Fees from government websites" },
     ],
     cta: "Get a free consultation on WhatsApp",
     ctaShort: "Get a free consultation",
@@ -271,14 +287,8 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     msgRoute: "Preferred route: {route}",
     msgRef: "Advert: {ref}",
 
-    packagesTitle: "Company formation prices in the UAE",
-    packagesSub:
-      "The starting prices that the UAE's free zones and mainland authorities publish on their own websites, for company formation only. Visas, a bigger office or more activities are added only if you ask for them.",
-    packagesIncludesTitle: "What you get",
     packagesNote:
       "We read every price on the authority's own website on 20 December 2026 (the Dubai eTrader fee on 19 December). They are the authorities' prices, not ours, and they can change at any time. Most pages do not say whether VAT is included. Send us your activity on WhatsApp for your full quote.",
-    feeLabel: "Our service fee",
-    dubaiZonesLabel: "Dubai free zones (Meydan, Dubai South)",
     listTitle: "Complete price list",
     listSub:
       "Every UAE free zone and mainland authority we checked, by emirate, with the cheapest package each one publishes. Each price was read on that authority's own website.",
@@ -289,46 +299,128 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     visaOne: "1 visa",
     setByActivity: "set by your activity",
     sourceLabel: "official page",
-    packages: [
+    costCards: [
       {
         icon: "building",
-        title: "Mainland company",
-        forWho: "For shops, services, contracting and any business that sells inside the UAE.",
-        priceLabel: "Price starts from",
-        priceNote: "the lowest licence price a UAE mainland authority publishes, with no visa.",
-        includes: [
-          "Check of your activity and the right licence type",
-          "Application prepared and sent to the licensing department",
-          "Updates on WhatsApp at every step",
-          "The full total sent before you pay",
+        title: "Mainland company in Dubai",
+        sub: "Government fees you can already count, before the licence itself:",
+        rows: [
+          { label: "Trade name (DET)", value: "AED 620" },
+          { label: "Office lease registered in Ejari (DLD)", value: "AED 177.75 to AED 220" },
+          { label: "Dubai Chambers membership", value: "AED 300 to AED 2,200 a year" },
+          { label: "Establishment card (GDRFA Dubai)", value: "AED 200 + 5% VAT + AED 70" },
+          { label: "Labour file (MOHRE)", value: "AED 406" },
+          { label: "Trade licence (DET)", value: "Depends on your activity" },
         ],
-        extra: "Dubai does not publish one total for a company licence (LLC): the fee depends on your activity, so it is on your quote. Office rent, other approvals and visas are extra.",
-        cta: "Get my mainland price",
+        foot: "The smallest Dubai licence, the eTrader licence for one owner working online or from home, is AED {etrader} with the Dubai Chambers fee. Office rent and visas are extra.",
+        cta: "Get my mainland total",
         message:
-          "Hello, I saw the mainland prices on your website. Please send me the full price for my activity.",
+          "Hello, I saw your business setup page. I want a mainland company in Dubai. Please tell me the full cost for my activity.",
       },
       {
         icon: "city",
         title: "Free zone company",
-        forWho: "For trading, online business, consulting and services for clients abroad.",
-        priceLabel: "Price starts from",
-        priceNote: "the lowest package price a UAE free zone publishes.",
-        includes: [
-          "Free zone trade licence",
-          "Shared desk or address from the free zone, where its package includes one",
-          "Help choosing the zone and the activities",
-          "Application prepared and sent to the free zone",
+        sub: "Each free zone sets one price list. What they publish:",
+        rows: [
+          { label: "Cheapest published package in the UAE", value: "from AED {fzLow}" },
+          { label: "Cheapest Dubai free zone package", value: "from AED {dubaiLow} a year" },
+          { label: "DMCC, all first-year fees before desk and visas", value: "AED {dmcc}" },
+          { label: "Establishment card at DMCC", value: "AED 1,825 a year" },
+          { label: "Employment visa at DMCC", value: "from AED 2,237" },
+          { label: "Corporate tax registration (FTA)", value: "Free" },
         ],
-        extra: "Not in these prices: visas, the establishment card, medical test and Emirates ID. Each free zone charges these separately.",
-        cta: "Get my free zone price",
+        foot: "Prices differ a lot between free zones. Tell us your activity and how many visas you need, and we compare the zones for you.",
+        cta: "Get my free zone total",
         message:
-          "Hello, I saw the free zone prices on your website. Please send me the full price for my activity.",
+          "Hello, I saw your business setup page. I want a free zone company. Please compare the free zones and tell me the full cost for my activity.",
+      },
+    ],
+    priceListToggle: "See every published price, by emirate",
+
+    processTitle: "How it works with BizzAxiss",
+    processSub: "You talk to one person on WhatsApp. We do the paperwork.",
+    process: [
+      {
+        icon: "chat",
+        title: "Message us",
+        text: "Tell us your business idea and how many visas you need. The first consultation is free.",
+      },
+      {
+        icon: "scale",
+        title: "Get a clear plan",
+        text: "We tell you mainland or free zone, the documents you need and the full total before you pay.",
+      },
+      {
+        icon: "fileText",
+        title: "We handle the applications",
+        text: "Trade name, approvals and the licence application, with updates on WhatsApp at every step.",
+      },
+      {
+        icon: "certificate",
+        title: "Receive your licence",
+        text: "Your trade licence is issued and your company can start working.",
+      },
+      {
+        icon: "passport",
+        title: "Visas and next steps",
+        text: "Residence visas, Emirates ID and help with the company bank account, if you need them.",
       },
     ],
 
-    typesTitle: "Choose the right setup route",
+    glossaryTitle: "Words you will hear, explained simply",
+    glossarySub: "New to business setup? These are the terms that come up most.",
+    glossary: [
+      {
+        term: "Mainland company",
+        text: "A company licensed by the emirate's economic department (DET in Dubai). It can sell anywhere in the UAE.",
+      },
+      {
+        term: "Free zone company",
+        text: "A company licensed by a free zone's own authority. It works inside its zone and abroad, and selling on the mainland has limits.",
+      },
+      {
+        term: "Trade licence",
+        text: "The official permit that lists what your company may do. It is renewed every year.",
+      },
+      {
+        term: "Trade name",
+        text: "Your company's registered name. It must show the activity and the legal form, as in \"XYZ Trading LLC\".",
+      },
+      {
+        term: "Initial approval",
+        text: "The government's first yes. It lets you rent an office, but not start trading yet.",
+      },
+      {
+        term: "Ejari",
+        text: "Dubai's system for registering an office or shop tenancy contract, run by Dubai Land Department.",
+      },
+      {
+        term: "Memorandum of association (MoA)",
+        text: "The founding contract of a limited liability company (LLC), signed by the owners in front of a notary.",
+      },
+      {
+        term: "Establishment card",
+        text: "The company's immigration file. Without it, the company cannot sponsor visas.",
+      },
+      {
+        term: "Corporate tax registration",
+        text: "Every new company registers with the Federal Tax Authority within three months. Registration is free.",
+      },
+    ],
+
+    midTitle: "Tell us your activity. We send your exact total.",
+    midText: "Free consultation on WhatsApp, with no payment to ask.",
+
+    formVisas: "How many visas do you need?",
+    visaOptions: ["None", "1", "2 to 3", "4 or more", "Not sure"],
+    msgVisas: "Visas needed: {answer}",
+    formStart: "When do you want to start?",
+    startOptions: ["This month", "In 1 to 3 months", "Just checking prices"],
+    msgStart: "Start: {answer}",
+
+    typesTitle: "Mainland or free zone: which one is right for you?",
     typesSub:
-      "The best option for you depends on your business activity, where your customers are and how you plan to work.",
+      "There are two main ways to open a company in Dubai. The right one depends on where your customers are and what you sell.",
     routesCta: "Help me choose",
     about:
       "Business setup, also called company formation, in the UAE has four parts: you choose the company type (mainland, free zone or offshore), reserve a trade name, get the approvals, and receive your trade licence from the licensing authority. {brand} is a private business services company with an office in Al Qusais, Dubai. We prepare this file and submit it for you.",
@@ -509,15 +601,6 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     quickTitle2: "How much does it cost to set up a company in Dubai?",
     quickAnswer:
       "There is no single government price. On the Dubai mainland, DET charges AED 620 for the trade name, Ejari costs AED 177.75 to AED 220, Dubai Chambers membership is AED 300 to AED 2,200 a year, and the licence fee depends on your activity and legal form. In a free zone, the zone sets one price list: published packages in the UAE start from AED {fzLow}, and in the Dubai free zones from AED {dubaiLow} a year. Visas and the office are added on top. Every figure on this page comes from the authorities' own websites.",
-    keyFactsTitle: "Key facts, checked on 20 December 2026",
-    keyFacts: [
-      "Trade name in Dubai: AED 620, from the Department of Economy and Tourism (DET).",
-      "Ejari office lease registration: AED 177.75 online or AED 220 at a trustee centre (Dubai Land Department).",
-      "Immigration establishment card: AED 200 plus 5% VAT and AED 70 in small fees (GDRFA Dubai).",
-      "Corporate tax registration: free, within three months of incorporation (Federal Tax Authority). Late registration is fined AED 10,000.",
-      "DMCC free zone: AED {dmcc} in one-time and first-year fees, before the desk and the visas.",
-      "Our office: {address}.",
-    ],
 
     docsTitle: "Documents to prepare",
     costTitle: "What does it cost?",
@@ -655,11 +738,11 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     heroTitle: "تكلفة تأسيس شركة في دبي: كل خطوة وكل رسم حكومي",
     heroMark: "كل رسم حكومي",
     heroSub:
-      "البر الرئيسي أم المنطقة الحرة؟ اطّلع على كل خطوة والرسم الذي تنشره كل جهة، ثم احصل على عرض سعر واضح من فريقنا في القصيص، دبي.",
+      "جديد في تأسيس الشركات؟ نشرح لك خياراتك بكلمات بسيطة، ونعرض لك الرسوم الحكومية، ونتولّى المعاملات من مكتبنا في القصيص، دبي.",
     heroTrust: [
       { icon: "headset", text: "استشارة مجانية" },
-      { icon: "layers", text: "عرض سعر كامل عبر واتساب" },
-      { icon: "fileText", text: "الرسوم الحكومية تُعرض منفصلة" },
+      { icon: "mapPin", text: "مكتبنا في القصيص، دبي" },
+      { icon: "fileText", text: "رسوم من المواقع الحكومية" },
     ],
     cta: "احصل على استشارة مجانية عبر واتساب",
     ctaShort: "احصل على استشارة مجانية",
@@ -692,14 +775,8 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     msgRoute: "المسار المفضّل: {route}",
     msgRef: "الإعلان: {ref}",
 
-    packagesTitle: "أسعار تأسيس الشركات في الإمارات",
-    packagesSub:
-      "الأسعار الابتدائية التي تنشرها المناطق الحرة وجهات البر الرئيسي في الإمارات على مواقعها، لتأسيس الشركة فقط. التأشيرات أو مكتب أكبر أو أنشطة إضافية تُضاف فقط إذا طلبتها.",
-    packagesIncludesTitle: "ما تحصل عليه",
     packagesNote:
       "قرأنا كل سعر من موقع الجهة نفسها في 20 ديسمبر 2026 (ورسم رخصة التاجر الإلكتروني في دبي في 19 ديسمبر). هي أسعار الجهات وليست أسعارنا، ويمكن أن تتغيّر في أي وقت. معظم الصفحات لا تذكر إن كانت الضريبة مشمولة. أرسل لنا نشاطك عبر واتساب لتحصل على عرض سعرك الكامل.",
-    feeLabel: "أتعاب خدمتنا",
-    dubaiZonesLabel: "مناطق دبي الحرة (ميدان، دبي الجنوب)",
     listTitle: "قائمة الأسعار الكاملة",
     listSub:
       "كل منطقة حرة وجهة بر رئيسي في الإمارات راجعناها، حسب الإمارة، مع أرخص باقة تنشرها كل جهة. قرأنا كل سعر من موقع الجهة نفسها.",
@@ -710,45 +787,127 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     visaOne: "تأشيرة واحدة",
     setByActivity: "تُحدَّد حسب نشاطك",
     sourceLabel: "الصفحة الرسمية",
-    packages: [
+    costCards: [
       {
         icon: "building",
-        title: "شركة في البر الرئيسي",
-        forWho: "للمحلات والخدمات والمقاولات وأي نشاط يبيع داخل الإمارات.",
-        priceLabel: "السعر يبدأ من",
-        priceNote: "أقل سعر رخصة تنشره جهة بر رئيسي في الإمارات، بدون تأشيرة.",
-        includes: [
-          "مراجعة نشاطك واختيار نوع الرخصة المناسب",
-          "تجهيز الطلب وتقديمه إلى جهة الترخيص",
-          "تحديثات عبر واتساب في كل خطوة",
-          "المجموع الكامل يُرسل قبل الدفع",
+        title: "شركة في البر الرئيسي بدبي",
+        sub: "رسوم حكومية يمكنك حسابها من الآن، قبل رسم الرخصة نفسها:",
+        rows: [
+          { label: "الاسم التجاري (دائرة الاقتصاد والسياحة)", value: "620 درهماً" },
+          { label: "تسجيل عقد إيجار المكتب في إيجاري", value: "من 177.75 إلى 220 درهماً" },
+          { label: "عضوية غرف دبي", value: "من 300 إلى 2,200 درهم سنوياً" },
+          { label: "بطاقة المنشأة (إقامة دبي)", value: "200 درهم + ضريبة 5% + 70 درهماً" },
+          { label: "ملف العمل (وزارة الموارد البشرية)", value: "406 دراهم" },
+          { label: "الرخصة التجارية (دائرة الاقتصاد والسياحة)", value: "تعتمد على نشاطك" },
         ],
-        extra: "لا تنشر دبي مجموعاً واحداً لرخصة الشركة (ذ.م.م): تعتمد الرسوم على نشاطك، فتظهر في عرض السعر. إيجار المكتب والموافقات الأخرى والتأشيرات إضافية.",
-        cta: "أرسلوا لي سعر البر الرئيسي",
+        foot: "أصغر رخصة في دبي، وهي رخصة التاجر الإلكتروني لمالك واحد يعمل عبر الإنترنت أو من المنزل، تكلّف {etrader} درهم مع رسم غرف دبي. إيجار المكتب والتأشيرات إضافية.",
+        cta: "أرسلوا لي مجموع البر الرئيسي",
         message:
-          "مرحباً، رأيت أسعار البر الرئيسي في موقعكم. أرجو إرسال السعر الكامل لنشاطي.",
+          "مرحباً، شاهدت صفحة تأسيس الشركات. أرغب في شركة في البر الرئيسي بدبي. أرجو إخباري بالتكلفة الكاملة لنشاطي.",
       },
       {
         icon: "city",
         title: "شركة في المنطقة الحرة",
-        forWho: "للتجارة والأعمال عبر الإنترنت والاستشارات والخدمات لعملاء خارج الدولة.",
-        priceLabel: "السعر يبدأ من",
-        priceNote: "أقل سعر باقة تنشره منطقة حرة في الإمارات.",
-        includes: [
-          "رخصة تجارية من المنطقة الحرة",
-          "مكتب مشترك أو عنوان من المنطقة الحرة، إذا كانت باقتها تشمله",
-          "مساعدتك في اختيار المنطقة والأنشطة",
-          "تجهيز الطلب وتقديمه إلى المنطقة الحرة",
+        sub: "لكل منطقة حرة قائمة أسعار واحدة. هذا ما تنشره:",
+        rows: [
+          { label: "أرخص باقة منشورة في الإمارات", value: "ابتداءً من {fzLow} درهم" },
+          { label: "أرخص باقة في مناطق دبي الحرة", value: "ابتداءً من {dubaiLow} درهم سنوياً" },
+          { label: "مركز دبي للسلع المتعددة، رسوم السنة الأولى قبل المكتب والتأشيرات", value: "{dmcc} درهم" },
+          { label: "بطاقة المنشأة في المركز", value: "1,825 درهماً سنوياً" },
+          { label: "تأشيرة العمل في المركز", value: "ابتداءً من 2,237 درهماً" },
+          { label: "التسجيل في ضريبة الشركات", value: "مجاني" },
         ],
-        extra: "غير مشمول في هذه الأسعار: التأشيرات وبطاقة المنشأة والفحص الطبي والهوية الإماراتية. تحصّلها كل منطقة حرة بشكل منفصل.",
-        cta: "أرسلوا لي سعر المنطقة الحرة",
+        foot: "تختلف الأسعار كثيراً بين المناطق الحرة. أخبرنا بنشاطك وعدد التأشيرات التي تحتاجها، ونقارن المناطق لك.",
+        cta: "أرسلوا لي مجموع المنطقة الحرة",
         message:
-          "مرحباً، رأيت أسعار المنطقة الحرة في موقعكم. أرجو إرسال السعر الكامل لنشاطي.",
+          "مرحباً، شاهدت صفحة تأسيس الشركات. أرغب في شركة في منطقة حرة. أرجو مقارنة المناطق الحرة وإخباري بالتكلفة الكاملة لنشاطي.",
+      },
+    ],
+    priceListToggle: "اطّلع على كل الأسعار المنشورة حسب الإمارة",
+
+    processTitle: "كيف نعمل معك في BizzAxiss",
+    processSub: "تتحدث مع شخص واحد عبر واتساب، ونتولّى نحن المعاملات.",
+    process: [
+      {
+        icon: "chat",
+        title: "راسلنا",
+        text: "أخبرنا بفكرة مشروعك وعدد التأشيرات التي تحتاجها. الاستشارة الأولى مجانية.",
+      },
+      {
+        icon: "scale",
+        title: "احصل على خطة واضحة",
+        text: "نخبرك بالبر الرئيسي أو المنطقة الحرة، والمستندات المطلوبة، والمجموع الكامل قبل أن تدفع.",
+      },
+      {
+        icon: "fileText",
+        title: "نتولّى الطلبات",
+        text: "الاسم التجاري والموافقات وطلب الرخصة، مع تحديثات عبر واتساب في كل خطوة.",
+      },
+      {
+        icon: "certificate",
+        title: "استلم رخصتك",
+        text: "تصدر رخصتك التجارية وتبدأ شركتك العمل.",
+      },
+      {
+        icon: "passport",
+        title: "التأشيرات وما بعدها",
+        text: "الإقامات والهوية الإماراتية والمساعدة في الحساب البنكي للشركة، إذا احتجت إليها.",
       },
     ],
 
-    typesTitle: "اختر مسار التأسيس المناسب",
-    typesSub: "يعتمد الخيار الأنسب لك على نشاطك التجاري، ومكان عملائك، وطريقة عملك.",
+    glossaryTitle: "مصطلحات ستسمعها، بشرح بسيط",
+    glossarySub: "جديد في تأسيس الشركات؟ هذه أكثر المصطلحات تكراراً.",
+    glossary: [
+      {
+        term: "شركة البر الرئيسي",
+        text: "شركة ترخّصها الدائرة الاقتصادية في الإمارة (دائرة الاقتصاد والسياحة في دبي). يمكنها البيع في أي مكان داخل الدولة.",
+      },
+      {
+        term: "شركة المنطقة الحرة",
+        text: "شركة ترخّصها سلطة المنطقة الحرة. تعمل داخل منطقتها وخارج الدولة، وللبيع في البر الرئيسي قيود.",
+      },
+      {
+        term: "الرخصة التجارية",
+        text: "التصريح الرسمي الذي يحدّد ما يحق لشركتك القيام به، ويُجدَّد كل سنة.",
+      },
+      {
+        term: "الاسم التجاري",
+        text: "الاسم المسجّل لشركتك، ويجب أن يدلّ على النشاط والشكل القانوني، مثل \"XYZ للتجارة ذ.م.م\".",
+      },
+      {
+        term: "الموافقة المبدئية",
+        text: "أول موافقة من الحكومة. تتيح لك استئجار مكتب، لكنها لا تسمح بالبدء في العمل بعد.",
+      },
+      {
+        term: "إيجاري",
+        text: "نظام دبي لتسجيل عقود إيجار المكاتب والمحلات، وتديره دائرة الأراضي والأملاك.",
+      },
+      {
+        term: "عقد التأسيس",
+        text: "العقد الذي تقوم عليه الشركة ذات المسؤولية المحدودة، ويوقّعه الشركاء أمام الكاتب العدل.",
+      },
+      {
+        term: "بطاقة المنشأة",
+        text: "ملف الشركة لدى جهة الإقامة. من دونها لا تستطيع الشركة كفالة التأشيرات.",
+      },
+      {
+        term: "التسجيل في ضريبة الشركات",
+        text: "تسجّل كل شركة جديدة لدى الهيئة الاتحادية للضرائب خلال ثلاثة أشهر، والتسجيل مجاني.",
+      },
+    ],
+
+    midTitle: "أخبرنا بنشاطك، ونرسل لك المجموع الدقيق.",
+    midText: "استشارة مجانية عبر واتساب، دون أي دفع للسؤال.",
+
+    formVisas: "كم تأشيرة تحتاج؟",
+    visaOptions: ["لا شيء", "1", "من 2 إلى 3", "4 أو أكثر", "لست متأكداً"],
+    msgVisas: "عدد التأشيرات: {answer}",
+    formStart: "متى تريد أن تبدأ؟",
+    startOptions: ["هذا الشهر", "خلال 1 إلى 3 أشهر", "أتحقق من الأسعار فقط"],
+    msgStart: "موعد البدء: {answer}",
+
+    typesTitle: "البر الرئيسي أم المنطقة الحرة: أيهما يناسبك؟",
+    typesSub: "هناك طريقتان رئيسيتان لتأسيس شركة في دبي، ويعتمد الأنسب منهما على مكان عملائك وما تبيعه.",
     routesCta: "ساعدني في الاختيار",
     about:
       "تأسيس شركة في الإمارات يمرّ بأربع مراحل: تختار نوع الشركة (البر الرئيسي أو المنطقة الحرة أو أوفشور)، ثم تحجز الاسم التجاري، ثم تحصل على الموافقات، ثم تستلم رخصتك التجارية من الجهة المرخِّصة. {brand} شركة خاصة لخدمات الأعمال ولها مكتب في القصيص، دبي. نجهّز هذا الملف ونقدّمه عنك.",
@@ -924,15 +1083,6 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     quickTitle2: "كم تكلفة تأسيس شركة في دبي؟",
     quickAnswer:
       "لا يوجد سعر حكومي واحد. في البر الرئيسي بدبي تتقاضى دائرة الاقتصاد والسياحة 620 درهماً للاسم التجاري، ويكلّف إيجاري من 177.75 إلى 220 درهماً، وعضوية غرف دبي من 300 إلى 2,200 درهم سنوياً، ويعتمد رسم الرخصة على نشاطك وشكلك القانوني. وفي المنطقة الحرة تضع المنطقة قائمة أسعار واحدة: تبدأ الباقات المنشورة في الإمارات من {fzLow} درهم، وفي مناطق دبي الحرة من {dubaiLow} درهم سنوياً. وتُضاف التأشيرات والمكتب. كل رقم في هذه الصفحة مأخوذ من مواقع الجهات نفسها.",
-    keyFactsTitle: "حقائق أساسية، راجعناها في 20 ديسمبر 2026",
-    keyFacts: [
-      "الاسم التجاري في دبي: 620 درهماً من دائرة الاقتصاد والسياحة.",
-      "تسجيل عقد إيجار المكتب في إيجاري: 177.75 درهماً إلكترونياً أو 220 درهماً في مراكز أمين (دائرة الأراضي والأملاك).",
-      "بطاقة المنشأة: 200 درهم مع ضريبة 5% و70 درهماً رسوماً صغيرة (إقامة دبي).",
-      "التسجيل في ضريبة الشركات: مجاني خلال ثلاثة أشهر من التأسيس (الهيئة الاتحادية للضرائب). والتأخر غرامته 10,000 درهم.",
-      "مركز دبي للسلع المتعددة: {dmcc} درهم رسوماً لمرة واحدة وللسنة الأولى، قبل المكتب والتأشيرات.",
-      "مكتبنا: {address}.",
-    ],
 
     docsTitle: "المستندات المطلوب تجهيزها",
     costTitle: "كم تكلّف؟",
