@@ -435,10 +435,6 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
                           <dd>{card.extraRow.value}</dd>
                         </div>
                       ) : null}
-                      <div>
-                        <dt>{copy.feeLabel}</dt>
-                        <dd>{isAr ? `ابتداءً من ${fee} درهم` : `from AED ${fee}`}</dd>
-                      </div>
                     </dl>
 
                     <p className="mt-6 font-semibold">{copy.packagesIncludesTitle}</p>
@@ -765,12 +761,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
               <h2 id="cost-title" className="mt-5 text-2xl">
                 {copy.costTitle}
               </h2>
-              {/* The starting fee shows only when `priceFrom` is set for "business-setup". */}
-              {service && service.priceFrom !== null ? (
-                <p className="mt-3 text-lg font-bold text-gold-ink">
-                  {tService("priceFrom", { price: formatPrice(service.priceFrom) })}
-                </p>
-              ) : null}
+              {/* The owner asked (20 Dec 2026) that this page shows no BizzAxiss fee, only government fees. */}
               <p className="mt-3 leading-relaxed text-muted">{copy.costText}</p>
               <p className="mt-4 font-semibold">{copy.costListTitle}</p>
               <CheckList items={copy.costList} className="mt-3" />
@@ -899,7 +890,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
           name: copy.pageName,
           description: copy.metaDescription,
           options: copy.types.map((type) => ({ name: type.title, description: type.summary })),
-          priceFrom: service ? service.priceFrom : null,
+          priceFrom: null, // no BizzAxiss fee on this page (owner, 20 Dec 2026)
         })}
       />
       <JsonLd

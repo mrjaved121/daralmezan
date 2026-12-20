@@ -235,7 +235,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     // TODO owner: confirm the first consultation is free of charge
     heroTrust: [
       { icon: "headset", text: "Free consultation" },
-      { icon: "layers", text: "Clear service fees" },
+      { icon: "layers", text: "Full quote on WhatsApp" },
       { icon: "fileText", text: "Government fees shown separately" },
     ],
     cta: "Get a free consultation on WhatsApp",
@@ -276,7 +276,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "The starting prices that the UAE's free zones and mainland authorities publish on their own websites, for company formation only. Visas, a bigger office or more activities are added only if you ask for them.",
     packagesIncludesTitle: "What you get",
     packagesNote:
-      "We read every price on the authority's own website on 20 December 2026 (the Dubai eTrader fee on 19 December). They are the authorities' prices, not ours, and they can change at any time. Most pages do not say whether VAT is included. Our service fee is separate, and you see the full total before you pay.",
+      "We read every price on the authority's own website on 20 December 2026 (the Dubai eTrader fee on 19 December). They are the authorities' prices, not ours, and they can change at any time. Most pages do not say whether VAT is included. Send us your activity on WhatsApp for your full quote.",
     feeLabel: "Our service fee",
     dubaiZonesLabel: "Dubai free zones (Meydan, Dubai South)",
     listTitle: "Complete price list",
@@ -295,7 +295,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         title: "Mainland company",
         forWho: "For shops, services, contracting and any business that sells inside the UAE.",
         priceLabel: "Price starts from",
-        priceNote: "the lowest licence price a UAE mainland authority publishes, with no visa. Our service fee from AED {fee} is added.",
+        priceNote: "the lowest licence price a UAE mainland authority publishes, with no visa.",
         includes: [
           "Check of your activity and the right licence type",
           "Application prepared and sent to the licensing department",
@@ -312,7 +312,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         title: "Free zone company",
         forWho: "For trading, online business, consulting and services for clients abroad.",
         priceLabel: "Price starts from",
-        priceNote: "the lowest package price a UAE free zone publishes. Our service fee from AED {fee} is added.",
+        priceNote: "the lowest package price a UAE free zone publishes.",
         includes: [
           "Free zone trade licence",
           "Shared desk or address from the free zone, where its package includes one",
@@ -504,7 +504,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     stepsFee: "Official fee",
     stepsSource: "Source",
     stepsChecked:
-      "Fees read on each authority's own website on {date}. They are the authorities' fees, not ours, and they can change. Our service fee is separate.",
+      "Fees read on each authority's own website on {date}. They are the authorities' fees, and they can change.",
 
     quickTitle2: "How much does it cost to set up a company in Dubai?",
     quickAnswer:
@@ -516,7 +516,6 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "Immigration establishment card: AED 200 plus 5% VAT and AED 70 in small fees (GDRFA Dubai).",
       "Corporate tax registration: free, within three months of incorporation (Federal Tax Authority). Late registration is fined AED 10,000.",
       "DMCC free zone: AED {dmcc} in one-time and first-year fees, before the desk and the visas.",
-      "{brand} service fee: from AED {fee}, always shown separately from government fees.",
       "Our office: {address}.",
     ],
 
@@ -526,7 +525,6 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "The price depends on your activity, the company type, the number of visas and the office you choose. So there is no single price for everyone.",
     costListTitle: "Your quote shows each part:",
     costList: [
-      "Our service fee",
       "Government and authority fees",
       "Office, desk or tenancy cost, if needed",
       "Visa and Emirates ID costs, if needed",
@@ -546,7 +544,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         // TODO owner: confirm the consultation is free and what you send after it
         question: "What happens during the free consultation?",
         answer:
-          "You tell us on WhatsApp what your business will do, where your customers will be and how many visas you need. We explain the mainland and free zone options for your activity, list the documents and send a quote with our fee and the government fees shown separately. The consultation is free, and you decide later whether to go ahead.",
+          "You tell us on WhatsApp what your business will do, where your customers will be and how many visas you need. We explain the mainland and free zone options for your activity, list the documents and send your full quote. The consultation is free, and you decide later whether to go ahead.",
       },
       {
         question: "How long does it take to set up a company in the UAE?",
@@ -562,7 +560,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       {
         question: "How much does business setup in the UAE cost?",
         answer:
-          "There is no single price. The cost depends on four things: your activity, the company type, the number of visas and the office you choose. The steps and government fees on this page show each part. Your quote lists our service fee and the government fees separately, so you see the full price before you pay.",
+          "There is no single price. The cost depends on four things: your activity, the company type, the number of visas and the office you choose. The steps and government fees on this page show each part. Send us your activity on WhatsApp and we send your full quote before you pay.",
       },
       {
         question: "What government fees do I pay to open a mainland company in Dubai?",
@@ -634,7 +632,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "For Dubai, the Department of Economy and Tourism explains mainland and free zone setup step by step on",
     noteGuideLabel: "Invest in Dubai, its official guide",
     noteFees:
-      "If you use our service, you pay our service fee in addition to the government fees. We show both separately in your quote before you pay.",
+      "Government fees are paid to the authorities. Your quote on WhatsApp shows the full total before you pay.",
 
     relatedTitle: "Services you may need next",
     relatedText: "The same team can handle these for your new company.",
@@ -660,7 +658,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "البر الرئيسي أم المنطقة الحرة؟ اطّلع على كل خطوة والرسم الذي تنشره كل جهة، ثم احصل على عرض سعر واضح من فريقنا في القصيص، دبي.",
     heroTrust: [
       { icon: "headset", text: "استشارة مجانية" },
-      { icon: "layers", text: "رسوم خدمة واضحة" },
+      { icon: "layers", text: "عرض سعر كامل عبر واتساب" },
       { icon: "fileText", text: "الرسوم الحكومية تُعرض منفصلة" },
     ],
     cta: "احصل على استشارة مجانية عبر واتساب",
@@ -699,7 +697,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "الأسعار الابتدائية التي تنشرها المناطق الحرة وجهات البر الرئيسي في الإمارات على مواقعها، لتأسيس الشركة فقط. التأشيرات أو مكتب أكبر أو أنشطة إضافية تُضاف فقط إذا طلبتها.",
     packagesIncludesTitle: "ما تحصل عليه",
     packagesNote:
-      "قرأنا كل سعر من موقع الجهة نفسها في 20 ديسمبر 2026 (ورسم رخصة التاجر الإلكتروني في دبي في 19 ديسمبر). هي أسعار الجهات وليست أسعارنا، ويمكن أن تتغيّر في أي وقت. معظم الصفحات لا تذكر إن كانت الضريبة مشمولة. أتعاب خدمتنا منفصلة، وترى المجموع الكامل قبل الدفع.",
+      "قرأنا كل سعر من موقع الجهة نفسها في 20 ديسمبر 2026 (ورسم رخصة التاجر الإلكتروني في دبي في 19 ديسمبر). هي أسعار الجهات وليست أسعارنا، ويمكن أن تتغيّر في أي وقت. معظم الصفحات لا تذكر إن كانت الضريبة مشمولة. أرسل لنا نشاطك عبر واتساب لتحصل على عرض سعرك الكامل.",
     feeLabel: "أتعاب خدمتنا",
     dubaiZonesLabel: "مناطق دبي الحرة (ميدان، دبي الجنوب)",
     listTitle: "قائمة الأسعار الكاملة",
@@ -718,7 +716,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         title: "شركة في البر الرئيسي",
         forWho: "للمحلات والخدمات والمقاولات وأي نشاط يبيع داخل الإمارات.",
         priceLabel: "السعر يبدأ من",
-        priceNote: "أقل سعر رخصة تنشره جهة بر رئيسي في الإمارات، بدون تأشيرة. تُضاف أتعاب خدمتنا ابتداءً من {fee} درهم.",
+        priceNote: "أقل سعر رخصة تنشره جهة بر رئيسي في الإمارات، بدون تأشيرة.",
         includes: [
           "مراجعة نشاطك واختيار نوع الرخصة المناسب",
           "تجهيز الطلب وتقديمه إلى جهة الترخيص",
@@ -735,7 +733,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         title: "شركة في المنطقة الحرة",
         forWho: "للتجارة والأعمال عبر الإنترنت والاستشارات والخدمات لعملاء خارج الدولة.",
         priceLabel: "السعر يبدأ من",
-        priceNote: "أقل سعر باقة تنشره منطقة حرة في الإمارات. تُضاف أتعاب خدمتنا ابتداءً من {fee} درهم.",
+        priceNote: "أقل سعر باقة تنشره منطقة حرة في الإمارات.",
         includes: [
           "رخصة تجارية من المنطقة الحرة",
           "مكتب مشترك أو عنوان من المنطقة الحرة، إذا كانت باقتها تشمله",
@@ -921,7 +919,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     stepsFee: "الرسم الرسمي",
     stepsSource: "المصدر",
     stepsChecked:
-      "قرأنا الرسوم من موقع كل جهة في {date}. هي رسوم الجهات وليست رسومنا، ويمكن أن تتغيّر. أتعاب خدمتنا منفصلة.",
+      "قرأنا الرسوم من موقع كل جهة في {date}. هي رسوم الجهات، ويمكن أن تتغيّر.",
 
     quickTitle2: "كم تكلفة تأسيس شركة في دبي؟",
     quickAnswer:
@@ -933,7 +931,6 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "بطاقة المنشأة: 200 درهم مع ضريبة 5% و70 درهماً رسوماً صغيرة (إقامة دبي).",
       "التسجيل في ضريبة الشركات: مجاني خلال ثلاثة أشهر من التأسيس (الهيئة الاتحادية للضرائب). والتأخر غرامته 10,000 درهم.",
       "مركز دبي للسلع المتعددة: {dmcc} درهم رسوماً لمرة واحدة وللسنة الأولى، قبل المكتب والتأشيرات.",
-      "أتعاب خدمة {brand}: ابتداءً من {fee} درهم، وتُعرض دائماً منفصلة عن الرسوم الحكومية.",
       "مكتبنا: {address}.",
     ],
 
@@ -943,7 +940,6 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "يعتمد السعر على نشاطك ونوع الشركة وعدد التأشيرات والمكتب الذي تختاره. لذلك لا يوجد سعر واحد للجميع.",
     costListTitle: "عرض السعر يبيّن كل جزء:",
     costList: [
-      "رسوم خدمتنا",
       "الرسوم الحكومية ورسوم الجهة المرخِّصة",
       "تكلفة المكتب أو المكتب المشترك أو عقد الإيجار، عند الحاجة",
       "تكاليف التأشيرة والهوية الإماراتية، عند الحاجة",
@@ -961,7 +957,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       {
         question: "ماذا يحدث خلال الاستشارة المجانية؟",
         answer:
-          "تخبرنا عبر واتساب عن نشاط شركتك، ومكان عملائك، وعدد التأشيرات التي تحتاج إليها. نشرح لك خيارات البر الرئيسي والمنطقة الحرة المناسبة لنشاطك، ونرسل قائمة المستندات وعرض سعر يبيّن رسوم خدمتنا والرسوم الحكومية منفصلة. الاستشارة مجانية، والقرار بعدها لك.",
+          "تخبرنا عبر واتساب عن نشاط شركتك، ومكان عملائك، وعدد التأشيرات التي تحتاج إليها. نشرح لك خيارات البر الرئيسي والمنطقة الحرة المناسبة لنشاطك، ونرسل قائمة المستندات وعرض سعر كاملاً. الاستشارة مجانية، والقرار بعدها لك.",
       },
       {
         question: "كم يستغرق تأسيس شركة في الإمارات؟",
@@ -976,7 +972,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       {
         question: "كم تكلفة تأسيس شركة في الإمارات؟",
         answer:
-          "لا يوجد سعر واحد. تعتمد التكلفة على أربعة أمور: نشاطك، ونوع الشركة، وعدد التأشيرات، والمكتب الذي تختاره. عرض السعر يبيّن رسوم خدمتنا والرسوم الحكومية منفصلتين، فترى السعر الكامل قبل أن تدفع.",
+          "لا يوجد سعر واحد. تعتمد التكلفة على أربعة أمور: نشاطك، ونوع الشركة، وعدد التأشيرات، والمكتب الذي تختاره. أرسل لنا نشاطك عبر واتساب ونرسل لك عرض السعر الكامل قبل أن تدفع.",
       },
       {
         question: "هل يمكن للأجنبي تملّك شركة في الإمارات بنسبة 100%؟",
@@ -1023,7 +1019,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     noteGuide: "وفي دبي، تشرح دائرة الاقتصاد والسياحة خطوات التأسيس في البر الرئيسي والمناطق الحرة في",
     noteGuideLabel: "منصة استثمر في دبي، دليلها الرسمي",
     noteFees:
-      "إذا استخدمت خدمتنا، فستدفع رسوم خدمتنا إضافةً إلى الرسوم الحكومية. نعرض الاثنين منفصلين في عرض السعر قبل أن تدفع.",
+      "تُدفع الرسوم الحكومية إلى الجهات المختصة. ويبيّن عرض السعر عبر واتساب المجموع الكامل قبل أن تدفع.",
 
     relatedTitle: "خدمات قد تحتاج إليها بعد ذلك",
     relatedText: "الفريق نفسه يتولى هذه الخدمات لشركتك الجديدة.",
