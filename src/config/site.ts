@@ -23,13 +23,13 @@ export const site = {
     "بناية الشارقة الإسلامي، مكتب رقم 209-2، القصيص 2، بالقرب من مركز الطوار، دبي، الإمارات العربية المتحدة",
   // Map link used in the data for Google (structured data) and in llms.txt. It follows the written address above.
   googleMapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Sharjah+Islamic+Building+Al+Qusais+2+Dubai",
+    "https://www.google.com/maps/search/?api=1&query=25.2638899,55.3856716",
   // The "Open in Google Maps" link that visitors see next to the address. It opens the same place as the map below.
-  googleMapsLinkUrl:
-    "https://www.google.com/maps/search/?api=1&query=Al+Twar+Centre+Dubai",
+  googleMapsLinkUrl: "", // empty = same place as googleMapsUrl
   // Map shown on the contact page. In Google Maps: Share > Embed a map, copy only the src="..." address.
+  // Pin on the office building (Coastal / Sharjah Islamic Building, Al Nahda St, next to Al Twar Centre), owner 20 Dec.
   googleMapsEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d451.02520920484125!2d55.38591731746062!3d25.263800384826602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5dcc71346669%3A0x3376a6c40cb3577a!2sAl%20Twar%20Centre!5e0!3m2!1sen!2sae!4v1797584875034!5m2!1sen!2sae",
+    "https://www.google.com/maps/embed?origin=mfe&pb=!1m3!2m1!1s25.2638899,55.3856716!6i18",
 
   hours: "Mon – Sat, 9:00 AM – 6:00 PM",
   hoursAr: "الاثنين – السبت، 9:00 صباحاً – 6:00 مساءً",
@@ -63,8 +63,8 @@ export const site = {
   areasServed: ["Dubai"], // TODO owner: add other emirates if you serve them, e.g. "Sharjah"
 
   // Office position on the map. In Google Maps, right-click your office and copy the two numbers.
-  latitude: "", // TODO owner: e.g. "25.2697"
-  longitude: "", // TODO owner: e.g. "55.3095"
+  latitude: "25.2638899", // office building pin in Google Maps
+  longitude: "55.3856716",
 
   // Your public profiles. Paste the full link. Empty ones are skipped.
   // Every one except Google is also shown as a link in the footer and on the contact page.
