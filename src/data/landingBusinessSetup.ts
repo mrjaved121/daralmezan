@@ -489,7 +489,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
 
     stepsTitle: "Steps and government fees to open a company in Dubai",
     stepsSub:
-      "Each step, who you pay and the fee the authority publishes on its own website. Tap a source to open the official page.",
+      "Each step, who you pay and the fee the authority publishes on its own website, with the official source named under each fee.",
     stepsMainlandTitle: "Mainland company in Dubai",
     stepsMainlandSub:
       "For a company licensed by the Department of Economy and Tourism (DET), with an office, shop or workshop in areas such as Al Qusais, Deira or Business Bay.",
@@ -906,7 +906,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
 
     stepsTitle: "خطوات تأسيس شركة في دبي ورسومها الحكومية",
     stepsSub:
-      "كل خطوة، والجهة التي تدفع لها، والرسم الذي تنشره على موقعها. اضغط على المصدر لفتح الصفحة الرسمية.",
+      "كل خطوة، والجهة التي تدفع لها، والرسم الذي تنشره على موقعها، مع اسم المصدر الرسمي تحت كل رسم.",
     stepsMainlandTitle: "شركة في البر الرئيسي بدبي",
     stepsMainlandSub:
       "لشركة ترخّصها دائرة الاقتصاد والسياحة، ولها مكتب أو محل أو ورشة في مناطق مثل القصيص أو ديرة أو الخليج التجاري.",
