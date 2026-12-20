@@ -8,7 +8,7 @@ import { href } from "@/lib/format";
  * (for example "typing-center-al-qusais" or a future "business-setup-deira") is listed
  * automatically, so new area guides get links from every page that shows this list.
  */
-const AREA_SLUGS = ["al-qusais", "al-nahda", "deira", "business-bay", "bur-dubai", "al-quoz", "karama"];
+const AREA_SLUGS = ["al-qusais", "al-twar", "al-nahda", "deira", "business-bay", "bur-dubai", "al-quoz", "karama"];
 
 /** Links to the area guides (English only). No area text is shown on the pages, only these links (owner, 20 Dec 2026). */
 export default function LocalGuideLinks({ locale, className = "" }: { locale: Locale; className?: string }) {
