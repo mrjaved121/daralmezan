@@ -147,7 +147,28 @@ export type LandingCopy = {
   /* Steps */
   stepsTitle: string;
   stepsSub: string;
-  steps: { icon: IconKey; title: string; text: string }[];
+  /** Labels and summaries for the two step lists. The steps are in src/data/setupSteps.ts. */
+  stepsMainlandTitle: string;
+  stepsMainlandSub: string;
+  stepsMainlandSum: string;
+  stepsFreeZoneTitle: string;
+  stepsFreeZoneSub: string;
+  /** `{total}` is the DMCC first-year total, `{dmccPkg}` its cheapest package. */
+  stepsFreeZoneSum: string;
+  stepsPaidTo: string;
+  stepsFee: string;
+  stepsSource: string;
+  /** `{date}` is the date the fees were read. */
+  stepsChecked: string;
+
+  /*
+   * Short answer near the top of the page, for readers in a hurry and for search
+   * engines and AI assistants. Placeholders: {fee}, {fzLow}, {dubaiLow}, {dmcc}, {address}.
+   */
+  quickTitle2: string;
+  quickAnswer: string;
+  keyFactsTitle: string;
+  keyFacts: string[];
 
   /* Documents and cost */
   docsTitle: string;
@@ -200,17 +221,17 @@ export const investInDubaiUrl = {
 
 export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
   en: {
-    metaTitle: "UAE Business Setup & Dubai Company Formation",
+    metaTitle: "Business Setup Cost in Dubai & UAE: Steps and Government Fees",
     metaDescription:
-      "Business setup and company formation in Dubai and across the UAE: mainland or free zone. Free consultation, clear fees and a full quote on WhatsApp.",
+      "Every step and government fee to open a mainland or free zone company in Dubai, from official sites. Free consultation at our Al Qusais office.",
 
     pageName: "Business setup in the UAE",
 
-    eyebrow: "Business setup in UAE",
-    heroTitle: "Start Your Business in the UAE with Confidence",
-    heroMark: "Confidence",
+    eyebrow: "Business setup in Dubai and the UAE",
+    heroTitle: "Business Setup Cost in Dubai: Every Step and Government Fee",
+    heroMark: "Government Fee",
     heroSub:
-      "Mainland or free zone? Get clear guidance, document support and a transparent quote for your business setup.",
+      "Mainland or free zone? See each step and the fee each authority publishes, then get a clear quote from our team in Al Qusais, Dubai.",
     // TODO owner: confirm the first consultation is free of charge
     heroTrust: [
       { icon: "headset", text: "Free consultation" },
@@ -260,7 +281,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     dubaiZonesLabel: "Dubai free zones (Meydan, Dubai South)",
     listTitle: "Complete price list",
     listSub:
-      "Every UAE free zone and mainland authority we checked, by emirate, with the cheapest package each one publishes. Tap a name to open the official page.",
+      "Every UAE free zone and mainland authority we checked, by emirate, with the cheapest package each one publishes. Each price was read on that authority's own website.",
     listFreeZones: "Free zones",
     listMainland: "Mainland",
     listNoPriceTitle: "No price on their websites",
@@ -310,7 +331,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "The best option for you depends on your business activity, where your customers are and how you plan to work.",
     routesCta: "Help me choose",
     about:
-      "Business setup, also called company formation, in the UAE has four parts: you choose the company type (mainland, free zone or offshore), reserve a trade name, get the approvals, and receive your trade licence from the licensing authority. {brand} is a private company in Dubai. We prepare this file and submit it for you.",
+      "Business setup, also called company formation, in the UAE has four parts: you choose the company type (mainland, free zone or offshore), reserve a trade name, get the approvals, and receive your trade licence from the licensing authority. {brand} is a private business services company with an office in Al Qusais, Dubai. We prepare this file and submit it for you.",
     types: [
       {
         icon: "building",
@@ -466,34 +487,37 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       },
     ],
 
-    stepsTitle: "We guide you through the setup",
-    stepsSub: "A simple, clear process from your first message to your business licence.",
-    steps: [
-      {
-        icon: "chat",
-        title: "Discuss your activity",
-        text: "Share your business idea and what you need.",
-      },
-      {
-        icon: "scale",
-        title: "Compare setup options",
-        text: "Get the right recommendation: mainland or free zone.",
-      },
-      {
-        icon: "fileText",
-        title: "Prepare documents",
-        text: "We guide you on the documents you need.",
-      },
-      {
-        icon: "monitorCheck",
-        title: "Name reservation and initial approval",
-        text: "We reserve your trade name and get the approvals needed.",
-      },
-      {
-        icon: "certificate",
-        title: "Licence and next steps",
-        text: "Receive your licence and our help with what comes next, such as visas and a bank account.",
-      },
+    stepsTitle: "Steps and government fees to open a company in Dubai",
+    stepsSub:
+      "Each step, who you pay and the fee the authority publishes on its own website. Tap a source to open the official page.",
+    stepsMainlandTitle: "Mainland company in Dubai",
+    stepsMainlandSub:
+      "For a company licensed by the Department of Economy and Tourism (DET), with an office, shop or workshop in areas such as Al Qusais, Deira or Business Bay.",
+    stepsMainlandSum:
+      "Dubai publishes no single total for a mainland company. The fixed amounts you can count before the licence are AED 620 for the trade name and AED 177.75 to AED 220 for Ejari. The licence fee depends on your activity, so it is on your quote, with the rent and the visas.",
+    stepsFreeZoneTitle: "Free zone company in Dubai",
+    stepsFreeZoneSub:
+      "Each free zone sets its own fees. The amounts below are from DMCC, a free zone of the Government of Dubai, as an example. Zones with lower starting prices are in the price list above.",
+    stepsFreeZoneSum:
+      "At DMCC, the one-time and first-year fees above add up to AED {total}, before the desk, the visas and the AED 20 Knowledge and Innovation Dirham fee that DMCC adds to its charges. DMCC also sells packages with a flexi desk from AED {dmccPkg}.",
+    stepsPaidTo: "Paid to",
+    stepsFee: "Official fee",
+    stepsSource: "Source",
+    stepsChecked:
+      "Fees read on each authority's own website on {date}. They are the authorities' fees, not ours, and they can change. Our service fee is separate.",
+
+    quickTitle2: "How much does it cost to set up a company in Dubai?",
+    quickAnswer:
+      "There is no single government price. On the Dubai mainland, DET charges AED 620 for the trade name, Ejari costs AED 177.75 to AED 220, Dubai Chambers membership is AED 300 to AED 2,200 a year, and the licence fee depends on your activity and legal form. In a free zone, the zone sets one price list: published packages in the UAE start from AED {fzLow}, and in the Dubai free zones from AED {dubaiLow} a year. Visas and the office are added on top. Every figure on this page comes from the authorities' own websites.",
+    keyFactsTitle: "Key facts, checked on 20 December 2026",
+    keyFacts: [
+      "Trade name in Dubai: AED 620, from the Department of Economy and Tourism (DET).",
+      "Ejari office lease registration: AED 177.75 online or AED 220 at a trustee centre (Dubai Land Department).",
+      "Immigration establishment card: AED 200 plus 5% VAT and AED 70 in small fees (GDRFA Dubai).",
+      "Corporate tax registration: free, within three months of incorporation (Federal Tax Authority). Late registration is fined AED 10,000.",
+      "DMCC free zone: AED {dmcc} in one-time and first-year fees, before the desk and the visas.",
+      "{brand} service fee: from AED {fee}, always shown separately from government fees.",
+      "Our office: {address}.",
     ],
 
     docsTitle: "Documents to prepare",
@@ -538,7 +562,22 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       {
         question: "How much does business setup in the UAE cost?",
         answer:
-          "There is no single price. The cost depends on four things: your activity, the company type, the number of visas and the office you choose. Your quote lists our service fee and the government fees separately, so you see the full price before you pay.",
+          "There is no single price. The cost depends on four things: your activity, the company type, the number of visas and the office you choose. The steps and government fees on this page show each part. Your quote lists our service fee and the government fees separately, so you see the full price before you pay.",
+      },
+      {
+        question: "What government fees do I pay to open a mainland company in Dubai?",
+        answer:
+          "DET charges AED 620 to book the trade name. Registering the office lease in Ejari costs AED 177.75 online or AED 220 at a trustee centre. Dubai Chambers membership is AED 300 to AED 2,200 a year. The immigration establishment card is AED 200 plus 5% VAT and small fees. The licence fee itself depends on the licence type, legal form and activities, so DET shows it on your payment voucher. We checked these fees on 20 December 2026.",
+      },
+      {
+        question: "How much does a free zone company cost in Dubai?",
+        answer:
+          "Each free zone sets its own price. The Dubai free zone packages we checked start from AED {dubaiLow} a year. DMCC lists AED {dmcc} in one-time and first-year fees before the desk and the visas. Free zones in other emirates publish lower starting prices. The price list on this page links to each zone's own website.",
+      },
+      {
+        question: "Do I need to register my new company for corporate tax?",
+        answer:
+          "Yes. The Federal Tax Authority says a company incorporated on or after 1 March 2024 must register within three months of its incorporation, and registration is free. The Ministry of Finance says late registration carries a penalty of AED 10,000. This applies to mainland and free zone companies.",
       },
       {
         // TODO owner: confirm this matches the current ownership rules for the activities you handle
@@ -574,6 +613,11 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
           "A mainland or free zone company can sponsor residence visas for its owners and staff. The number of visas depends on the licence and the office. An offshore company does not give visas.",
       },
       {
+        question: "Where is your office in Dubai?",
+        answer:
+          "Our office is at {address}. Al Qusais is on the Dubai mainland, so a company with premises here is licensed by DET. You can also start everything on WhatsApp and visit us only when you need to.",
+      },
+      {
         question: "Is {brand} a government office?",
         answer:
           "No. {brand} is a private business services company in Dubai. We prepare your application and submit it to the licensing authority for you. The authority makes the decision and sets its own fees.",
@@ -584,11 +628,11 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     notePrivate:
       "{brand} is a private company. We are not a government office and we are not linked to any government authority.",
     noteDirect:
-      "You can apply for a trade licence yourself, directly with the licensing authority. Official information is on the UAE Government website:",
-    noteLinkLabel: "u.ae: Business (official platform of the UAE Government)",
+      "You can apply for a trade licence yourself, directly with the licensing authority. Official information is on the UAE Government portal,",
+    noteLinkLabel: "u.ae",
     noteGuide:
-      "For Dubai, the Department of Economy and Tourism explains mainland and free zone setup step by step:",
-    noteGuideLabel: "Invest in Dubai: Business set-up (official guide)",
+      "For Dubai, the Department of Economy and Tourism explains mainland and free zone setup step by step on",
+    noteGuideLabel: "Invest in Dubai, its official guide",
     noteFees:
       "If you use our service, you pay our service fee in addition to the government fees. We show both separately in your quote before you pay.",
 
@@ -597,23 +641,23 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     relatedDubai: "Business setup in Dubai",
     fromService: "Comparing the whole country? See business setup in the UAE: mainland, free zone and offshore",
 
-    endTitle: "Ready to Set Up Your Business in the UAE?",
+    endTitle: "Ready to Set Up Your Business in Dubai?",
     endText: "Book your free consultation on WhatsApp and get clear guidance before you start.",
     endCta: "Get a Free Consultation",
   },
 
   ar: {
-    metaTitle: "تأسيس شركة في الإمارات ودبي: بر رئيسي ومناطق حرة",
+    metaTitle: "تكلفة تأسيس شركة في دبي والإمارات: الخطوات والرسوم الحكومية",
     metaDescription:
-      "تأسيس الشركات في دبي وجميع أنحاء الإمارات: البر الرئيسي أو المنطقة الحرة. استشارة مجانية ورسوم واضحة وعرض سعر كامل عبر واتساب.",
+      "كل خطوة ورسم حكومي لتأسيس شركة في البر الرئيسي أو المنطقة الحرة في دبي، من المواقع الرسمية. استشارة مجانية في مكتبنا بالقصيص.",
 
     pageName: "تأسيس الشركات في الإمارات",
 
-    eyebrow: "تأسيس الشركات في الإمارات",
-    heroTitle: "ابدأ عملك في الإمارات بثقة",
-    heroMark: "بثقة",
+    eyebrow: "تأسيس الشركات في دبي والإمارات",
+    heroTitle: "تكلفة تأسيس شركة في دبي: كل خطوة وكل رسم حكومي",
+    heroMark: "كل رسم حكومي",
     heroSub:
-      "البر الرئيسي أم المنطقة الحرة؟ احصل على إرشاد واضح، ومساعدة في المستندات، وعرض سعر شفاف لتأسيس شركتك.",
+      "البر الرئيسي أم المنطقة الحرة؟ اطّلع على كل خطوة والرسم الذي تنشره كل جهة، ثم احصل على عرض سعر واضح من فريقنا في القصيص، دبي.",
     heroTrust: [
       { icon: "headset", text: "استشارة مجانية" },
       { icon: "layers", text: "رسوم خدمة واضحة" },
@@ -660,7 +704,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     dubaiZonesLabel: "مناطق دبي الحرة (ميدان، دبي الجنوب)",
     listTitle: "قائمة الأسعار الكاملة",
     listSub:
-      "كل منطقة حرة وجهة بر رئيسي في الإمارات راجعناها، حسب الإمارة، مع أرخص باقة تنشرها كل جهة. اضغط على الاسم لفتح الصفحة الرسمية.",
+      "كل منطقة حرة وجهة بر رئيسي في الإمارات راجعناها، حسب الإمارة، مع أرخص باقة تنشرها كل جهة. قرأنا كل سعر من موقع الجهة نفسها.",
     listFreeZones: "المناطق الحرة",
     listMainland: "البر الرئيسي",
     listNoPriceTitle: "لا سعر منشور على مواقعها",
@@ -709,7 +753,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     typesSub: "يعتمد الخيار الأنسب لك على نشاطك التجاري، ومكان عملائك، وطريقة عملك.",
     routesCta: "ساعدني في الاختيار",
     about:
-      "تأسيس شركة في الإمارات يمرّ بأربع مراحل: تختار نوع الشركة (البر الرئيسي أو المنطقة الحرة أو أوفشور)، ثم تحجز الاسم التجاري، ثم تحصل على الموافقات، ثم تستلم رخصتك التجارية من الجهة المرخِّصة. {brand} شركة خاصة في دبي. نجهّز هذا الملف ونقدّمه عنك.",
+      "تأسيس شركة في الإمارات يمرّ بأربع مراحل: تختار نوع الشركة (البر الرئيسي أو المنطقة الحرة أو أوفشور)، ثم تحجز الاسم التجاري، ثم تحصل على الموافقات، ثم تستلم رخصتك التجارية من الجهة المرخِّصة. {brand} شركة خاصة لخدمات الأعمال ولها مكتب في القصيص، دبي. نجهّز هذا الملف ونقدّمه عنك.",
     types: [
       {
         icon: "building",
@@ -860,34 +904,37 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       },
     ],
 
-    stepsTitle: "نرافقك في كل خطوة من التأسيس",
-    stepsSub: "إجراءات بسيطة وواضحة من رسالتك الأولى حتى استلام رخصتك التجارية.",
-    steps: [
-      {
-        icon: "chat",
-        title: "ناقش نشاطك",
-        text: "أخبرنا بفكرة مشروعك وما تحتاج إليه.",
-      },
-      {
-        icon: "scale",
-        title: "قارن خيارات التأسيس",
-        text: "احصل على التوصية المناسبة: البر الرئيسي أو المنطقة الحرة.",
-      },
-      {
-        icon: "fileText",
-        title: "جهّز المستندات",
-        text: "نرشدك إلى المستندات المطلوبة.",
-      },
-      {
-        icon: "monitorCheck",
-        title: "حجز الاسم والموافقة المبدئية",
-        text: "نحجز اسمك التجاري ونحصل على الموافقات اللازمة.",
-      },
-      {
-        icon: "certificate",
-        title: "الرخصة والخطوات التالية",
-        text: "تستلم رخصتك ونساعدك فيما بعدها، مثل التأشيرات والحساب البنكي.",
-      },
+    stepsTitle: "خطوات تأسيس شركة في دبي ورسومها الحكومية",
+    stepsSub:
+      "كل خطوة، والجهة التي تدفع لها، والرسم الذي تنشره على موقعها. اضغط على المصدر لفتح الصفحة الرسمية.",
+    stepsMainlandTitle: "شركة في البر الرئيسي بدبي",
+    stepsMainlandSub:
+      "لشركة ترخّصها دائرة الاقتصاد والسياحة، ولها مكتب أو محل أو ورشة في مناطق مثل القصيص أو ديرة أو الخليج التجاري.",
+    stepsMainlandSum:
+      "لا تنشر دبي مجموعاً واحداً لشركة البر الرئيسي. المبالغ الثابتة التي يمكنك حسابها قبل الرخصة هي 620 درهماً للاسم التجاري ومن 177.75 إلى 220 درهماً لإيجاري. أما رسم الرخصة فيعتمد على نشاطك، فيظهر في عرض السعر مع الإيجار والتأشيرات.",
+    stepsFreeZoneTitle: "شركة في منطقة حرة بدبي",
+    stepsFreeZoneSub:
+      "لكل منطقة حرة رسومها الخاصة. المبالغ أدناه من مركز دبي للسلع المتعددة، وهو منطقة حرة تابعة لحكومة دبي، على سبيل المثال. المناطق ذات الأسعار الابتدائية الأقل في قائمة الأسعار أعلاه.",
+    stepsFreeZoneSum:
+      "في مركز دبي للسلع المتعددة يبلغ مجموع الرسوم أعلاه لمرة واحدة وللسنة الأولى {total} درهم، قبل المكتب والتأشيرات ورسم المعرفة والابتكار البالغ 20 درهماً الذي يضيفه المركز إلى رسومه. ويقدّم المركز أيضاً باقات تشمل مكتباً مرناً ابتداءً من {dmccPkg} درهم.",
+    stepsPaidTo: "يُدفع إلى",
+    stepsFee: "الرسم الرسمي",
+    stepsSource: "المصدر",
+    stepsChecked:
+      "قرأنا الرسوم من موقع كل جهة في {date}. هي رسوم الجهات وليست رسومنا، ويمكن أن تتغيّر. أتعاب خدمتنا منفصلة.",
+
+    quickTitle2: "كم تكلفة تأسيس شركة في دبي؟",
+    quickAnswer:
+      "لا يوجد سعر حكومي واحد. في البر الرئيسي بدبي تتقاضى دائرة الاقتصاد والسياحة 620 درهماً للاسم التجاري، ويكلّف إيجاري من 177.75 إلى 220 درهماً، وعضوية غرف دبي من 300 إلى 2,200 درهم سنوياً، ويعتمد رسم الرخصة على نشاطك وشكلك القانوني. وفي المنطقة الحرة تضع المنطقة قائمة أسعار واحدة: تبدأ الباقات المنشورة في الإمارات من {fzLow} درهم، وفي مناطق دبي الحرة من {dubaiLow} درهم سنوياً. وتُضاف التأشيرات والمكتب. كل رقم في هذه الصفحة مأخوذ من مواقع الجهات نفسها.",
+    keyFactsTitle: "حقائق أساسية، راجعناها في 20 ديسمبر 2026",
+    keyFacts: [
+      "الاسم التجاري في دبي: 620 درهماً من دائرة الاقتصاد والسياحة.",
+      "تسجيل عقد إيجار المكتب في إيجاري: 177.75 درهماً إلكترونياً أو 220 درهماً في مراكز أمين (دائرة الأراضي والأملاك).",
+      "بطاقة المنشأة: 200 درهم مع ضريبة 5% و70 درهماً رسوماً صغيرة (إقامة دبي).",
+      "التسجيل في ضريبة الشركات: مجاني خلال ثلاثة أشهر من التأسيس (الهيئة الاتحادية للضرائب). والتأخر غرامته 10,000 درهم.",
+      "مركز دبي للسلع المتعددة: {dmcc} درهم رسوماً لمرة واحدة وللسنة الأولى، قبل المكتب والتأشيرات.",
+      "أتعاب خدمة {brand}: ابتداءً من {fee} درهم، وتُعرض دائماً منفصلة عن الرسوم الحكومية.",
+      "مكتبنا: {address}.",
     ],
 
     docsTitle: "المستندات المطلوب تجهيزها",
@@ -971,10 +1018,10 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     noteTitle: "معلومات مهمة قبل أن تبدأ",
     notePrivate: "{brand} شركة خاصة. لسنا جهة حكومية ولا نتبع أي جهة حكومية.",
     noteDirect:
-      "يمكنك التقدّم بطلب الرخصة التجارية بنفسك مباشرةً لدى الجهة المرخِّصة. المعلومات الرسمية متوفرة على موقع حكومة الإمارات:",
-    noteLinkLabel: "u.ae: الشركات والأعمال (المنصة الرسمية لحكومة الإمارات)",
-    noteGuide: "وفي دبي، تشرح دائرة الاقتصاد والسياحة خطوات التأسيس في البر الرئيسي والمناطق الحرة:",
-    noteGuideLabel: "استثمر في دبي: تأسيس الشركات (الدليل الرسمي)",
+      "يمكنك التقدّم بطلب الرخصة التجارية بنفسك مباشرةً لدى الجهة المرخِّصة. المعلومات الرسمية متوفرة على بوابة حكومة الإمارات،",
+    noteLinkLabel: "u.ae",
+    noteGuide: "وفي دبي، تشرح دائرة الاقتصاد والسياحة خطوات التأسيس في البر الرئيسي والمناطق الحرة في",
+    noteGuideLabel: "منصة استثمر في دبي، دليلها الرسمي",
     noteFees:
       "إذا استخدمت خدمتنا، فستدفع رسوم خدمتنا إضافةً إلى الرسوم الحكومية. نعرض الاثنين منفصلين في عرض السعر قبل أن تدفع.",
 
@@ -983,7 +1030,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     relatedDubai: "تأسيس شركة في دبي",
     fromService: "تقارن بين خيارات الدولة كلها؟ اقرأ عن تأسيس الشركات في الإمارات: البر الرئيسي والمنطقة الحرة والأوفشور",
 
-    endTitle: "مستعد لتأسيس شركتك في الإمارات؟",
+    endTitle: "مستعد لتأسيس شركتك في دبي؟",
     endText: "احجز استشارتك المجانية عبر واتساب واحصل على إرشاد واضح قبل أن تبدأ.",
     endCta: "احصل على استشارة مجانية",
   },

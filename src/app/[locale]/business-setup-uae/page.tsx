@@ -5,12 +5,15 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import dubaiSkyline from "@/assets/images/dubai-skyline.webp";
-import { site } from "@/config/site";
+import { contact, site } from "@/config/site";
+import { landingBusinessSetup } from "@/data/landingBusinessSetup";
 import {
-  investInDubaiUrl,
-  landingBusinessSetup,
-  officialBusinessUrl,
-} from "@/data/landingBusinessSetup";
+  dmccSetupTotal,
+  freeZoneSteps,
+  mainlandSteps,
+  stepsCheckedOn,
+  type SetupStep,
+} from "@/data/setupSteps";
 import { getService } from "@/data/services";
 import {
   emirateNames,
@@ -191,6 +194,40 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
         : [],
     ),
   );
+  // Numbers for the short answer, the key facts and the questions, taken from the same data
+  // as the price list, so the page never says two different things.
+  const dmccPackage = freeZonePrices.find((row) => row.name.en === "DMCC");
+  const number = (value: number) => (Number.isFinite(value) ? formatPrice(value) : "");
+  const fillAll = (text: string) =>
+    fill(text)
+      .replaceAll("{fee}", fee)
+      .replaceAll("{fzLow}", number(lowest(freeZonePrices)))
+      .replaceAll("{dubaiLow}", number(dubaiZoneLow))
+      .replaceAll("{dmcc}", formatPrice(dmccSetupTotal))
+      .replaceAll("{total}", formatPrice(dmccSetupTotal))
+      .replaceAll(
+        "{dmccPkg}",
+        dmccPackage && typeof dmccPackage.amount === "number" ? formatPrice(dmccPackage.amount) : "",
+      )
+      .replaceAll("{address}", isAr ? contact.addressLineAr : contact.addressLine)
+      .replaceAll("{date}", say(stepsCheckedOn));
+  const stepLists: { id: string; title: string; sub: string; sum: string; steps: SetupStep[] }[] = [
+    {
+      id: "steps-mainland",
+      title: copy.stepsMainlandTitle,
+      sub: copy.stepsMainlandSub,
+      sum: fillAll(copy.stepsMainlandSum),
+      steps: mainlandSteps,
+    },
+    {
+      id: "steps-free-zone",
+      title: copy.stepsFreeZoneTitle,
+      sub: copy.stepsFreeZoneSub,
+      sum: fillAll(copy.stepsFreeZoneSum),
+      steps: freeZoneSteps,
+    },
+  ];
+
   // One card for the mainland, one for the free zones, in the order of copy.packages.
   const cards = [
     { rows: byPrice(mainlandPrices.filter((row) => row.card)), low: lowest(mainlandPrices), extraRow: null },
@@ -209,8 +246,8 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
   ];
 
   const faqItems = copy.faq.map((item) => ({
-    question: fill(item.question),
-    answer: fill(item.answer),
+    question: fillAll(item.question),
+    answer: fillAll(item.answer),
   }));
 
   const related = RELATED.flatMap((slug) => {
@@ -332,6 +369,32 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
         </svg>
       </section>
 
+      {/* Short answer first: what it costs, in a few lines, for readers and AI assistants */}
+      <section className="bg-white pt-14 pb-4 lg:pt-20" aria-labelledby="answer-title">
+        <div className="wrap grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12">
+          <div>
+            <h2 id="answer-title" className="section-title">
+              {copy.quickTitle2}
+            </h2>
+            <GreenBar />
+            <p className="mt-6 text-lg leading-relaxed">{fillAll(copy.quickAnswer)}</p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a href="#quote" className="btn btn-gold w-full sm:w-auto">
+                {copy.formSubmit}
+                <Icon name="arrowRight" size={20} className="shrink-0 rtl:rotate-180" />
+              </a>
+              <a href="#steps" className="btn border border-line text-navy hover:bg-surface w-full sm:w-auto">
+                {copy.stepsTitle}
+              </a>
+            </div>
+          </div>
+          <div className="card p-6 shadow-card sm:p-7">
+            <h3 className="text-lg">{copy.keyFactsTitle}</h3>
+            <CheckList items={copy.keyFacts.map(fillAll)} className="mt-4 text-sm" />
+          </div>
+        </div>
+      </section>
+
       {/* Prices: two summary cards, then the complete list by emirate */}
       {showPackages ? (
         <section id="packages" className="section bg-surface" aria-labelledby="packages-title">
@@ -414,15 +477,8 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
                           {rows.map((row) => (
                             <li key={row.name.en}>
                               <div>
-                                <a
-                                  href={row.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer nofollow"
-                                  className="font-semibold text-navy underline decoration-line underline-offset-4 hover:text-blue-ink"
-                                >
-                                  {say(row.name)}
-                                  <span className="sr-only"> ({copy.sourceLabel})</span>
-                                </a>
+                                {/* Plain text on purpose: this page is for adverts, so it sends no visitor away. */}
+                                <p className="font-semibold text-navy">{say(row.name)}</p>
                                 <p className="mt-0.5 text-sm leading-relaxed text-muted">{detailText(row)}</p>
                               </div>
                               <p className="price-list-amount">{priceText(row)}</p>
@@ -442,6 +498,12 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
             <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted">
               {copy.packagesNote}
             </p>
+            <div className="mt-8 flex justify-center">
+              <WhatsAppButton locale={locale} message={copy.whatsappMessage} className="w-full sm:w-auto">
+                <span className="sm:hidden">{copy.ctaShort}</span>
+                <span className="max-sm:hidden">{copy.cta}</span>
+              </WhatsAppButton>
+            </div>
           </div>
         </section>
       ) : null}
@@ -588,34 +650,51 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 4. Steps */}
+      {/* 4. Steps with the government fee for each, mainland and free zone (src/data/setupSteps.ts) */}
       <section id="steps" className="section bg-gold-soft/45" aria-labelledby="steps-title">
         <div className="wrap">
           <Heading id="steps-title" title={copy.stepsTitle} text={copy.stepsSub} />
-          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-            {copy.steps.map((step, index) => (
-              <li key={step.title} className="relative text-center">
-                <div className="relative mx-auto grid size-20 place-items-center rounded-full bg-white text-gold-ink shadow-card">
-                  <Icon name={step.icon} size={34} strokeWidth={1.6} />
-                  <span
-                    aria-hidden="true"
-                    className="absolute -start-1.5 -top-1.5 grid size-8 place-items-center rounded-full bg-navy text-sm font-bold text-gold-bright ring-4 ring-white"
-                  >
-                    {index + 1}
-                  </span>
-                </div>
-                {index < copy.steps.length - 1 ? (
-                  <Icon
-                    name="arrowRight"
-                    size={22}
-                    className="absolute top-[1.75rem] -end-[1.4rem] hidden text-gold-ink/70 lg:block rtl:rotate-180"
-                  />
-                ) : null}
-                <h3 className="mt-5 text-lg leading-snug">{step.title}</h3>
-                <p className="mx-auto mt-2 max-w-60 text-sm leading-relaxed text-muted">{step.text}</p>
-              </li>
+          <p className="mx-auto mt-4 max-w-3xl text-center text-sm leading-relaxed text-muted">
+            {fillAll(copy.stepsChecked)}
+          </p>
+          <div className="mt-10 grid gap-10 xl:grid-cols-2 xl:items-start">
+            {stepLists.map((list) => (
+              <section key={list.id} aria-labelledby={list.id} className="card p-5 shadow-card sm:p-7">
+                <h3 id={list.id} className="text-2xl">
+                  {list.title}
+                </h3>
+                <p className="mt-2 leading-relaxed text-muted">{list.sub}</p>
+                <ol className="mt-6 divide-y divide-line">
+                  {list.steps.map((step, index) => (
+                    <li key={step.title.en} className="flex gap-4 py-5 first:pt-0 last:pb-0">
+                      <span
+                        aria-hidden="true"
+                        className="grid size-9 shrink-0 place-items-center rounded-full bg-navy text-sm font-bold text-gold-bright"
+                      >
+                        {index + 1}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <h4 className="text-lg leading-snug">{say(step.title)}</h4>
+                        <p className="mt-1.5 text-sm leading-relaxed text-muted">{say(step.text)}</p>
+                        <dl className="mt-3 grid gap-x-4 gap-y-1 rounded-lg bg-surface p-3 text-sm sm:grid-cols-[auto_minmax(0,1fr)]">
+                          <dt className="font-semibold text-muted">{copy.stepsPaidTo}</dt>
+                          <dd>{say(step.authority)}</dd>
+                          <dt className="font-semibold text-muted">{copy.stepsFee}</dt>
+                          <dd className="font-semibold text-navy">{say(step.fee)}</dd>
+                          <dt className="font-semibold text-muted">{copy.stepsSource}</dt>
+                          {/* Named, not linked: the page keeps its visitors. */}
+                          <dd className="text-muted">{say(step.source)}</dd>
+                        </dl>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-6 rounded-lg border border-gold/40 bg-gold-soft/40 p-4 text-sm leading-relaxed">
+                  {list.sum}
+                </p>
+              </section>
             ))}
-          </ol>
+          </div>
           <div className="mt-12 flex justify-center">
             <WhatsAppButton locale={locale} message={copy.whatsappMessage} className="w-full sm:w-auto">
               <span className="sm:hidden">{copy.ctaShort}</span>
@@ -759,26 +838,10 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
               </h2>
               <p className="mt-3 leading-relaxed text-muted">{fill(copy.notePrivate)}</p>
               <p className="mt-3 leading-relaxed text-muted">
-                {copy.noteDirect}{" "}
-                <a
-                  href={officialBusinessUrl[locale]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link inline-flex min-h-11 items-center"
-                >
-                  {copy.noteLinkLabel}
-                </a>
+                {copy.noteDirect} {copy.noteLinkLabel}.
               </p>
               <p className="mt-3 leading-relaxed text-muted">
-                {copy.noteGuide}{" "}
-                <a
-                  href={investInDubaiUrl[locale]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link inline-flex min-h-11 items-center"
-                >
-                  {copy.noteGuideLabel}
-                </a>
+                {copy.noteGuide} {copy.noteGuideLabel}.
               </p>
               <p className="mt-3 leading-relaxed text-muted">{copy.noteFees}</p>
               <LastChecked locale={locale} className="mt-3 text-sm leading-relaxed text-muted" />
