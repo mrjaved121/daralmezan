@@ -46,7 +46,7 @@ Dubai areas" at the top of the queue is written first, one item a day, in its or
 other section. This replaces the order rules above and below for those items only. The new area
 keywords there come from Google's own search suggestions read on 20 December 2026 and have no KD
 number; the owner approved them in that message. Every rule of the "Local" section applies to them:
-BizzAxiss has one office (Sharjah Islamic Building, Office 209, Al Qusais 2, near Al Tawar Center).
+BizzAxiss has one office (Sharjah Islamic Building, Office 209-2, Al Qusais 2, near Al Tawar Center).
 For any other area, say plainly that BizzAxiss serves it from that office, by WhatsApp or a visit;
 never write or suggest an office, branch or address in that area.
 
@@ -103,7 +103,7 @@ These come right after the "Busy Dubai areas" section. Google already shows bizz
 ### Local: Al Qusais and Deira (owner's sheet, 19 December 2026)
 
 For every local item: the reader is a person or a company owner in that area who wants the
-service near them. Say truthfully where BizzAxiss is (Sharjah Islamic Building, Office 209,
+service near them. Say truthfully where BizzAxiss is (Sharjah Islamic Building, Office 209-2,
 Al Qusais 2, near Al Tawar Center, Dubai) and what it does there. Name the government service
 centres of the area only from the authority's own list opened in this run (GDRFA Amer centres,
 MOHRE business service centres, Dubai Land Department Ejari trustee centres, DET service

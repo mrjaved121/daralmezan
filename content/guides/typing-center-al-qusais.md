@@ -106,7 +106,7 @@ Al Qusais is on the Green Line of the Dubai Metro. RTA's station map shows this 
 
 For most people the useful stop is **Al Qusais (G12)**. DLD's own address for its trustee centre is "Al Twar Center, Al Nahda Road, next to Al Qusais Metro Station". MOHRE gives the address of its approved centre as Towar Center, Al Qusais 2. So the Ejari counter and the labour counter are both reached from one station, and several Amer centers on the GDRFA Dubai list are a short ride away. This is why so many typing and business services offices sit on this part of Al Nahda Road.
 
-BizzAxiss is in Sharjah Islamic Building, Office 209, Al Qusais 2, near Al Tawar Center. If you come by car, ask us on WhatsApp about parking before you leave, because the streets around the centre are busy in office hours.
+BizzAxiss is in Sharjah Islamic Building, Office 209-2, Al Qusais 2, near Al Tawar Center. If you come by car, ask us on WhatsApp about parking before you leave, because the streets around the centre are busy in office hours.
 
 ### Typing center in Al Qusais 1
 

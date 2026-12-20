@@ -17,10 +17,10 @@ export const site = {
   email: "info@bizzaxiss.com", // contact email
 
   addressLine:
-    "Sharjah Islamic Building, Office No. 209, Al Qusais 2, Near Al Tawar Center, Dubai, United Arab Emirates",
+    "Sharjah Islamic Building, Office No. 209-2, Al Qusais 2, Near Al Tawar Center, Dubai, United Arab Emirates",
   // TODO owner: check the Arabic building name matches the sign on the building
   addressLineAr:
-    "بناية الشارقة الإسلامي، مكتب رقم 209، القصيص 2، بالقرب من مركز الطوار، دبي، الإمارات العربية المتحدة",
+    "بناية الشارقة الإسلامي، مكتب رقم 209-2، القصيص 2، بالقرب من مركز الطوار، دبي، الإمارات العربية المتحدة",
   // Map link used in the data for Google (structured data) and in llms.txt. It follows the written address above.
   googleMapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Sharjah+Islamic+Building+Al+Qusais+2+Dubai",
@@ -31,9 +31,9 @@ export const site = {
   googleMapsEmbedUrl:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d451.02520920484125!2d55.38591731746062!3d25.263800384826602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f5dcc71346669%3A0x3376a6c40cb3577a!2sAl%20Twar%20Centre!5e0!3m2!1sen!2sae!4v1797584875034!5m2!1sen!2sae",
 
-  hours: "9:00 AM – 6:00 PM", // TODO owner: add the working days, e.g. "Mon – Sat, 9:00 AM – 6:00 PM"
-  hoursAr: "9:00 صباحاً – 6:00 مساءً",
-  hoursSchema: "", // Optional, for Google, once the days are known. Example: "Mo-Sa 09:00-18:00"
+  hours: "Mon – Sat, 9:00 AM – 6:00 PM",
+  hoursAr: "الاثنين – السبت، 9:00 صباحاً – 6:00 مساءً",
+  hoursSchema: "Mo-Sa 09:00-18:00", // Opening hours in the data Google reads
 
   licensedBy: "", // TODO owner: e.g. "Dubai Department of Economy and Tourism"
   licensedByAr: "", // e.g. "دائرة الاقتصاد والسياحة في دبي"

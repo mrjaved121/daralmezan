@@ -54,7 +54,7 @@ People use the name Al Qusais for several districts. They do not suit the same k
 
 RTA finished 32 internal roads, 10 kilometres in total, in the five industrial areas in May 2024. It said the work tripled road capacity from 500 to 1,500 vehicles an hour in both directions. That matters for a workshop or a warehouse that depends on vans and trucks.
 
-BizzAxiss is in the first row: Sharjah Islamic Building, Office 209, Al Qusais 2, near Al Tawar Center.
+BizzAxiss is in the first row: Sharjah Islamic Building, Office 209-2, Al Qusais 2, near Al Tawar Center.
 
 One check before you sign a lease: make sure the unit is in the Emirate of Dubai. DLD says Ejari registers tenancy contracts in the Emirate of Dubai, and DET's licence covers activities in the Emirate of Dubai. A unit in another emirate follows that emirate's rules.
 
@@ -237,7 +237,7 @@ You can also do it yourself. DET says the service is online at any hour, and tha
 
 ## How BizzAxiss helps with business setup in Al Qusais, Deira and Business Bay
 
-BizzAxiss is a private business services company in Al Qusais 2, Dubai. Our office is in Sharjah Islamic Building, Office 209, near Al Tawar Center. We are not a government office. We prepare and submit applications, and the authority decides.
+BizzAxiss is a private business services company in Al Qusais 2, Dubai. Our office is in Sharjah Islamic Building, Office 209-2, near Al Tawar Center. We are not a government office. We prepare and submit applications, and the authority decides.
 
 For a new company in Al Qusais, this is how we work:
 
