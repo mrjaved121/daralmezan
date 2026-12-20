@@ -589,7 +589,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "Dubai publishes no single total for a mainland company. The fixed amounts you can count before the licence are AED 620 for the trade name and AED 177.75 to AED 220 for Ejari. The licence fee depends on your activity, so it is on your quote, with the rent and the visas.",
     stepsFreeZoneTitle: "Free zone company in Dubai",
     stepsFreeZoneSub:
-      "Each free zone sets its own fees. The amounts below are from DMCC, a free zone of the Government of Dubai, as an example. Zones with lower starting prices are in the price list above.",
+      "Each free zone sets its own fees. The amounts below are from DMCC, a free zone of the Government of Dubai, as an example. Zones with lower starting prices are in the price list further down this page.",
     stepsFreeZoneSum:
       "At DMCC, the one-time and first-year fees above add up to AED {total}, before the desk, the visas and the AED 20 Knowledge and Innovation Dirham fee that DMCC adds to its charges. DMCC also sells packages with a flexi desk from AED {dmccPkg}.",
     stepsPaidTo: "Paid to",
@@ -1071,7 +1071,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "لا تنشر دبي مجموعاً واحداً لشركة البر الرئيسي. المبالغ الثابتة التي يمكنك حسابها قبل الرخصة هي 620 درهماً للاسم التجاري ومن 177.75 إلى 220 درهماً لإيجاري. أما رسم الرخصة فيعتمد على نشاطك، فيظهر في عرض السعر مع الإيجار والتأشيرات.",
     stepsFreeZoneTitle: "شركة في منطقة حرة بدبي",
     stepsFreeZoneSub:
-      "لكل منطقة حرة رسومها الخاصة. المبالغ أدناه من مركز دبي للسلع المتعددة، وهو منطقة حرة تابعة لحكومة دبي، على سبيل المثال. المناطق ذات الأسعار الابتدائية الأقل في قائمة الأسعار أعلاه.",
+      "لكل منطقة حرة رسومها الخاصة. المبالغ أدناه من مركز دبي للسلع المتعددة، وهو منطقة حرة تابعة لحكومة دبي، على سبيل المثال. المناطق ذات الأسعار الابتدائية الأقل في قائمة الأسعار أسفل هذه الصفحة.",
     stepsFreeZoneSum:
       "في مركز دبي للسلع المتعددة يبلغ مجموع الرسوم أعلاه لمرة واحدة وللسنة الأولى {total} درهم، قبل المكتب والتأشيرات ورسم المعرفة والابتكار البالغ 20 درهماً الذي يضيفه المركز إلى رسومه. ويقدّم المركز أيضاً باقات تشمل مكتباً مرناً ابتداءً من {dmccPkg} درهم.",
     stepsPaidTo: "يُدفع إلى",

@@ -208,8 +208,8 @@ export const freeZoneSteps: SetupStep[] = [
   {
     title: { en: "Choose the free zone and your activities", ar: "اختر المنطقة الحرة وأنشطتك" },
     text: {
-      en: "Each free zone has its own authority, activity list and prices. Compare the published prices in the complete price list above.",
-      ar: "لكل منطقة حرة سلطتها وقائمة أنشطتها وأسعارها. قارن الأسعار المنشورة في قائمة الأسعار الكاملة أعلاه.",
+      en: "Each free zone has its own authority, activity list and prices. Compare the published prices in the complete price list further down this page.",
+      ar: "لكل منطقة حرة سلطتها وقائمة أنشطتها وأسعارها. قارن الأسعار المنشورة في قائمة الأسعار الكاملة أسفل هذه الصفحة.",
     },
     authority: { en: "The free zone authority", ar: "سلطة المنطقة الحرة" },
     fee: { en: "No payment at this step", ar: "لا دفع في هذه الخطوة" },
