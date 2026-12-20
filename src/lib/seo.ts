@@ -99,6 +99,24 @@ function areasServed(): Json[] {
   );
 }
 
+/**
+ * Dubai areas near the office and busy business areas the business serves (by WhatsApp or a visit).
+ * The office itself is only in Al Qusais 2: these are places served, not branches.
+ */
+const DUBAI_AREAS = ["Al Qusais", "Al Nahda", "Al Twar", "Deira", "Business Bay"];
+
+/** Dubai, plus the Dubai areas above, for the business and its service pages. */
+function localAreasServed(): Json[] {
+  return [
+    ...areasServed(),
+    ...DUBAI_AREAS.map((name) => ({
+      "@type": "Place",
+      name,
+      containedInPlace: { "@type": "City", name: "Dubai" },
+    })),
+  ];
+}
+
 function businessNode(locale: Locale, description: string): Json {
   const address = locale === "ar" ? contact.addressLineAr : contact.addressLine;
   const node: Json = {
@@ -117,7 +135,7 @@ function businessNode(locale: Locale, description: string): Json {
       addressRegion: "Dubai",
       addressCountry: "AE",
     },
-    areaServed: areasServed(),
+    areaServed: localAreasServed(),
     knowsLanguage: site.languages,
     knowsAbout: services.map((service) => pick(locale, service.titleEn, service.titleAr)),
   };
@@ -363,7 +381,7 @@ export function serviceJsonLd(input: {
     url,
     serviceType: input.name,
     ...(input.category ? { category: input.category } : {}),
-    areaServed: areasServed(),
+    areaServed: localAreasServed(),
     provider: {
       "@type": BUSINESS_TYPE,
       "@id": BUSINESS_ID,

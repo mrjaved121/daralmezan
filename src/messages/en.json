@@ -13,7 +13,7 @@
     "aboutTitle": "About Us: Business Services Company in Dubai",
     "aboutDescription": "We are a private business services company in Dubai. We help with company licences, visas, Emirates ID, attestation, translation and typing.",
     "contactTitle": "Contact Us: Business Setup & PRO Services Dubai",
-    "contactDescription": "Chat with us on WhatsApp, call or visit our office in Dubai for business setup, visas, PRO services and document clearing. We reply with a full quote.",
+    "contactDescription": "Chat with us on WhatsApp or visit our office in Al Qusais 2, Dubai, for business setup, visas, PRO services and document clearing. We reply with a full quote.",
     "privacyTitle": "Privacy Policy",
     "privacyDescription": "How we collect, use and protect your personal details and documents when you use our business setup, visa and PRO services in Dubai.",
     "termsTitle": "Terms of Service",
@@ -21,6 +21,8 @@
     "notFoundTitle": "Page not found"
   },
   "Common": {
+    "areaTitle": "Where we work in Dubai",
+    "areaText": "Our office is in Al Qusais 2, near Al Tawar Centre. We help people and companies across Dubai, including Al Qusais, Al Nahda, Al Twar, Deira and Business Bay. You can start on WhatsApp from anywhere in Dubai, or visit our office.",
     "greetingTitle": "Happy Christmas to everyone here in Dubai",
     "greetingWish": "Warm wishes from all of us at BizzAxiss",
     "skipToContent": "Skip to main content",
@@ -261,12 +263,12 @@
     "how4Title": "Care with your documents",
     "how4Text": "We use your documents only for your application and keep them private.",
     "langTitle": "Languages we speak",
-    "langText": "We speak {languages}. Write or call in the language that is easiest for you.",
+    "langText": "We speak {languages}. Write to us in the language that is easiest for you.",
     "licenceTitle": "Our licence",
     "licensedBy": "Licensed by {name}.",
     "licenceNo": "Licence number: {number}",
     "visitTitle": "Visit or message us",
-    "visitText": "Our office is in Dubai. You can also do most things on WhatsApp without a visit.",
+    "visitText": "Our office is in Al Qusais 2, Dubai, near Al Tawar Centre. You can also do most things on WhatsApp without a visit.",
     "contactLink": "Contact details"
   },
   "ContactPage": {

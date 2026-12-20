@@ -212,6 +212,17 @@ export default async function ServicePage({ params }: Props) {
             </h2>
             <Steps layout="list" steps={steps.map((step) => ({ title: step }))} />
           </section>
+
+          {/* Where we work: the office and the Dubai areas served */}
+          <section aria-labelledby="area-title" className="card p-6 shadow-card sm:p-8 md:col-span-2">
+            <span aria-hidden="true" className="icon-tile">
+              <Icon name="mapPin" size={24} />
+            </span>
+            <h2 id="area-title" className="mt-5 text-2xl">
+              {tc("areaTitle")}
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted">{tc("areaText")}</p>
+          </section>
         </div>
       </div>
 
