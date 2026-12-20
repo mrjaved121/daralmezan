@@ -9,10 +9,11 @@ import { absoluteUrl } from "@/lib/seo";
 // "Last changed" is the `lastUpdated` date in src/config/site.ts: a date the
 // owner sets, not the time of the build, so search engines can trust it.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: { path: string; priority: number }[] = [
+  // `updated` overrides `lastUpdated` for a page whose content changed on a known day.
+  const pages: { path: string; priority: number; updated?: string }[] = [
     { path: "/", priority: 1 },
     { path: "/services", priority: 0.9 },
-    { path: "/business-setup-uae", priority: 0.9 },
+    { path: "/business-setup-uae", priority: 0.9, updated: "2026-12-20" },
     { path: "/wps-salary-processing-dubai", priority: 0.9 },
     ...services.map((service) => ({ path: `/services/${service.slug}`, priority: 0.8 })),
     { path: "/prices", priority: 0.7 },
@@ -43,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pageEntries = pages.flatMap((page) =>
     routing.locales.map((locale) => ({
       url: absoluteUrl(locale, page.path),
-      ...(contact.lastUpdated ? { lastModified: contact.lastUpdated } : {}),
+      ...(page.updated ?? contact.lastUpdated ? { lastModified: page.updated ?? contact.lastUpdated } : {}),
       changeFrequency: "monthly" as const,
       priority: page.priority,
       alternates: {

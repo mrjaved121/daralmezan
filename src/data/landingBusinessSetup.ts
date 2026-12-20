@@ -348,7 +348,8 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     priceListToggle: "See every published price in Dubai",
 
     areasTitle: "Business setup in Al Qusais, Deira and Business Bay",
-    areasSub: "Three of Dubai's busiest business areas. All three are on the Dubai mainland.",
+    areasSub:
+      "Looking for a business setup company in Al Qusais, or business setup consultants in Deira or Business Bay? All three busy areas are on the Dubai mainland.",
     areasNote:
       "Our office is in Al Qusais. For companies in Deira and Business Bay we prepare the file from there and keep you updated on WhatsApp.",
     areasMetroLabel: "Metro",
@@ -870,7 +871,8 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     priceListToggle: "اطّلع على كل الأسعار المنشورة في دبي",
 
     areasTitle: "تأسيس الشركات في القصيص وديرة والخليج التجاري",
-    areasSub: "ثلاث من أكثر مناطق الأعمال حركة في دبي، وجميعها في البر الرئيسي لدبي.",
+    areasSub:
+      "تبحث عن شركة تأسيس أعمال في القصيص، أو مستشاري تأسيس شركات في ديرة أو الخليج التجاري؟ المناطق الثلاث من أكثر مناطق دبي حركة، وجميعها في البر الرئيسي.",
     areasNote:
       "مكتبنا في القصيص. وللشركات في ديرة والخليج التجاري نجهّز الملف من هناك ونبقيك على اطلاع عبر واتساب.",
     areasMetroLabel: "المترو",
