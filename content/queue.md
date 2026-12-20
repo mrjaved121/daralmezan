@@ -16,6 +16,9 @@ These apply to every item below. Where they ask for more than an older instructi
   guide by the search and AI-search rules in rule 15. (Owner, 19 December 2026.)
 - Follow `content/GUIDE-RULES.md` (file format, content rules, what BizzAxiss may say).
 - File name: use the slug given in the item (`file: ...`).
+- An item marked "UPGRADE, not a new guide" edits the page named in the item instead of creating
+  a new file. It is the day's work for that day: do it, tick it, add a Done note, and write no
+  other guide that day. (Owner, 20 December 2026.)
 - Internal links are written without the language: `/services/pro-services`,
   `/guides/labour-card-dubai`, `/business-setup-uae`. Never `/en/...`.
 - Before pushing, run `node scripts/check-guides.mjs <slug>`. It must end with
@@ -40,10 +43,24 @@ have no KD number; the items marked "local" show the sheet's competition level i
 measured keyword under 30 and before the 30 to 39 items. The sheet's Sharjah, Abu Dhabi, UAE and other-country keywords are
 parked, because they are not Dubai keywords.
 
+Search Console keywords (owner approved, 20 December 2026, 19:16): the four items S1 to S4 in the
+section "From Search Console" have no KD number and are still approved, because Google already
+shows the site for these searches. They are the only exception to the two rules above (no number,
+order): they are written first, one per day, and then the under-30 list continues in its order.
+
 ## Queue
 - [x] A. establishment card dubai — pro-services — file: establishment-card-dubai.
 - [x] B. labour card dubai — employment-visa — file: labour-card-dubai.
 - [x] 1. (KD 0) business setup dubai — business-setup — file: business-setup-dubai. A comparison guide: mainland vs free zone vs offshore, who each one suits, steps and documents. The site already has /business-setup-uae and /services/business-setup, so do not repeat them; link to both.
+### From Search Console: real searches where the site already shows (owner approved, 20 December 2026)
+
+These come first. Google already shows bizzaxiss.com for these searches at position 50 to 100 (S4: 12 to 17), so a page that answers them exactly is the fastest way up. No keyword difficulty number is needed for this section. One item per day, like any other item.
+
+- [ ] S1. mofa attestation charges in dubai — certificate-attestation — file: mofa-attestation-charges-dubai. Also: marriage certificate attestation uae price, degree certificate attestation in dubai price, mofa attestation fee for marriage certificate, mofa attestation services dubai. Fees and steps only from the Ministry of Foreign Affairs service pages opened now; show personal and commercial documents separately if MOFA does. Link to /services/certificate-attestation.
+- [ ] S2. typing center bur dubai — typing-document-clearing — file: typing-center-bur-dubai. Also: al quoz typing center, typing center near me dubai. Same approach as /guides/typing-center-al-qusais, with the Amer, MOHRE, DLD and ICP centres for Bur Dubai and Al Quoz taken from the official lists. Do not copy that guide: write what is different in these areas, and link to it and to /guides/typing-center-dubai.
+- [ ] S3. UPGRADE, not a new guide: establishment card renewal dubai — file: establishment-card-dubai (edit the existing guide). Also: establishment card services dubai, mohre establishment card, immigration establishment card, establishment card uae sample. Add or extend sections that answer these searches (renewal steps, documents and fees from the GDRFA Dubai and MOHRE service pages opened now, what the card shows), add two questions to the FAQ, add the sources, set `updated` to today and say in the intro which sections were added and checked today. Keep everything already there. Run `node scripts/check-guides.mjs establishment-card-dubai`.
+- [ ] S4. UPGRADE, not a new guide: the Arabic trademark registration service page (/ar/services/trademark-registration). It already shows at position 12 to 17 for Arabic searches such as "تسجيل علامة تجارية دبي" and "مكاتب تسجيل العلامات التجارية في الإمارات". Find where the Arabic text of this service page lives in the code, make it longer and more useful in natural Arabic (who needs it, steps, documents, official fees and timing from the Ministry of Economy trademark service pages opened now, 5 or more questions and answers), and keep the English page in step with the same facts. No guide validator for this item: run `bash scripts/build-offline.sh` (exit 0) and check /ar/services/trademark-registration in the build. Never state a fee that is not on the official page.
+
 ### All Dubai, difficulty under 30, easiest first (owner, 20 December 2026)
 - [ ] 5. (KD 0) instant license dubai — business-setup — file: instant-license-dubai. Also: online trade license dubai. Who can get the DET instant licence, limits, steps, what is still needed afterwards.
 - [ ] 10. (KD 0) technical services license cost in dubai — business-setup — file: technical-services-license-dubai. Also: technical services license in dubai, technical services license activities in dubai. AC, plumbing, electrical and maintenance activities, approvals, what the cost is made of.
@@ -128,18 +145,8 @@ new guides. Work them into the guide the next time it is updated:
 - family visa dubai documents required, family visa dubai cost: /guides/family-visa-dubai-requirements
 - pro services in dubai, best pro services in dubai: /guides/pro-services-dubai
 
-## Search Console candidates (20 December 2026): waiting for the owner's yes
-
-Real Google searches where bizzaxiss.com already shows (position 50 to 100). No keyword difficulty number yet, so these are not in the queue. Do not write them until the owner approves and they are moved into the queue with a tick box.
-
-- S1. mofa attestation charges in dubai — certificate-attestation — file: mofa-attestation-charges-dubai. Also: marriage certificate attestation uae price, degree certificate attestation in dubai price, mofa attestation services dubai. Fees only from the MOFA service pages.
-- S2. typing center bur dubai — typing-document-clearing — file: typing-center-bur-dubai. Also: al quoz typing center, typing center near me dubai. Same approach as L1, with centres from the official lists.
-- S3. establishment card renewal dubai — pro-services — add a renewal section with official fees to /guides/establishment-card-dubai (upgrade, not a new guide).
-- S4. Arabic trademark page — trademark-registration — the Arabic service page already shows at position 12 to 17 for trademark registration searches in Arabic; make it longer and add questions and answers.
-
-Done from this list: visa-cancellation-dubai upgraded on 20 December 2026 with online cancellation, fees and free zone sections.
-
 ## Done notes
+Upgrade. 2026-12-20 – https://bizzaxiss.com/en/guides/visa-cancellation-dubai (online cancellation, fees and free zone sections added from Search Console searches)
 A. 2026-12-18 – https://bizzaxiss.com/en/guides/establishment-card-dubai
 B. 2026-12-18 – https://bizzaxiss.com/en/guides/labour-card-dubai
 1. 2026-12-19 – https://bizzaxiss.com/en/guides/business-setup-dubai
