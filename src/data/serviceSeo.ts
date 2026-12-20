@@ -23,7 +23,7 @@ export type ServiceSeo = {
 export const serviceSeo: Record<string, ServiceSeo> = {
   "pro-services": {
     titleEn: "PRO Services in Dubai: Visas & Approvals",
-    titleAr: "تعقيب المعاملات (PRO) في دبي: تأشيرات ورخص وموافقات",
+    titleAr: "تعقيب المعاملات في دبي (PRO): تجديد الرخصة التجارية والتأشيرات",
     descriptionEn:
       "PRO services in Dubai for companies and individuals. We handle visas, labour files, licence renewals and government approvals for you. Ask us on WhatsApp.",
     descriptionAr:
@@ -31,11 +31,11 @@ export const serviceSeo: Record<string, ServiceSeo> = {
   },
   "business-setup": {
     titleEn: "Business Setup Dubai: Mainland or Free Zone",
-    titleAr: "تأسيس شركة في دبي: البر الرئيسي والمناطق الحرة",
+    titleAr: "تأسيس شركة في دبي للأجانب: البر الرئيسي أو المنطقة الحرة",
     descriptionEn:
       "Planning a Dubai company? Get a free consultation on mainland and free zone options, documents, next steps and a clear quote. Contact us on WhatsApp.",
     descriptionAr:
-      "تخطط لتأسيس شركة في دبي؟ احصل على استشارة مجانية حول البر الرئيسي والمناطق الحرة والمستندات والخطوات وعرض سعر واضح. تواصل معنا عبر واتساب اليوم.",
+      "تأسيس شركة في دبي للأجانب والمقيمين: استشارة مجانية حول البر الرئيسي والمنطقة الحرة والمستندات والخطوات وعرض سعر واضح. تواصل معنا عبر واتساب.",
   },
   "municipality-services": {
     titleEn: "Dubai Municipality Approvals & Ejari",
@@ -71,7 +71,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
   },
   "family-visa": {
     titleEn: "Family Visa in Dubai: Wife, Kids & Parents",
-    titleAr: "تأشيرة العائلة في دبي: إقامة الزوجة والأبناء والوالدين",
+    titleAr: "الإقامة العائلية في دبي: إقامة الزوجة والأبناء والوالدين",
     descriptionEn:
       "Sponsor your wife, husband, children or parents for a UAE family residence visa in Dubai. See the documents and the steps, then ask us on WhatsApp for the price.",
     descriptionAr:
@@ -79,7 +79,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
   },
   "golden-visa": {
     titleEn: "UAE Golden Visa: Application Help in Dubai",
-    titleAr: "الإقامة الذهبية في الإمارات: مساعدة في التقديم من دبي",
+    titleAr: "الإقامة الذهبية في دبي والإمارات: المساعدة في التقديم",
     descriptionEn:
       "Apply for the UAE Golden Visa with help from Dubai. We check which group fits you (investor, business owner, professional or student) and prepare your file.",
     descriptionAr:
@@ -167,7 +167,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
   },
   "company-liquidation": {
     titleEn: "Company Liquidation & Closure in Dubai",
-    titleAr: "تصفية الشركات وإلغاء الرخصة التجارية في دبي",
+    titleAr: "إلغاء رخصة تجارية في دبي وتصفية الشركات",
     descriptionEn:
       "Close your Dubai company the right way: liquidation, trade licence cancellation and staff visa cancellation, with no fines or open files left. Ask on WhatsApp.",
     descriptionAr:
