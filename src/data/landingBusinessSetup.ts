@@ -103,6 +103,16 @@ export type LandingCopy = {
   processSub: string;
   process: { icon: IconKey; title: string; text: string }[];
 
+  /*
+   * The busy Dubai areas the page targets first. The office is in Al Qusais ONLY:
+   * never write that there is an office in Deira or Business Bay.
+   */
+  areasTitle: string;
+  areasSub: string;
+  areasNote: string;
+  areas: { name: string; text: string; metro: string; cta: string; message: string }[];
+  areasMetroLabel: string;
+
   /* Words a first-time visitor meets, in plain language. */
   glossaryTitle: string;
   glossarySub: string;
@@ -237,14 +247,14 @@ export const investInDubaiUrl = {
 
 export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
   en: {
-    metaTitle: "Business Setup Cost in Dubai & UAE: Steps and Government Fees",
+    metaTitle: "Business Setup Cost in Dubai: Al Qusais, Deira, Business Bay",
     metaDescription:
-      "Every step and government fee to open a mainland or free zone company in Dubai, from official sites. Free consultation at our Al Qusais office.",
+      "Every step and government fee to open a company in Dubai, from official sites. Business setup in Al Qusais, Deira and Business Bay from our Al Qusais office.",
 
     pageName: "Business setup in the UAE",
 
-    eyebrow: "Business setup in Dubai and the UAE",
-    heroTitle: "Business Setup Cost in Dubai: Every Step and Government Fee",
+    eyebrow: "Al Qusais · Deira · Business Bay",
+    heroTitle: "Business Setup in Dubai: Every Step and Government Fee",
     heroMark: "Government Fee",
     heroSub:
       "New to business setup? We explain your options in plain words, show you the government fees, and handle the paperwork from our office in Al Qusais, Dubai.",
@@ -291,7 +301,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "We read every price on the authority's own website on 20 December 2026 (the Dubai eTrader fee on 19 December). They are the authorities' prices, not ours, and they can change at any time. Most pages do not say whether VAT is included. Send us your activity on WhatsApp for your full quote.",
     listTitle: "Complete price list",
     listSub:
-      "Every UAE free zone and mainland authority we checked, by emirate, with the cheapest package each one publishes. Each price was read on that authority's own website.",
+      "Every Dubai free zone and the Dubai mainland fees we checked, with the cheapest package each one publishes. Each price was read on that authority's own website.",
     listFreeZones: "Free zones",
     listMainland: "Mainland",
     listNoPriceTitle: "No price on their websites",
@@ -322,8 +332,8 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         title: "Free zone company",
         sub: "Each free zone sets one price list. What they publish:",
         rows: [
-          { label: "Cheapest published package in the UAE", value: "from AED {fzLow}" },
-          { label: "Cheapest Dubai free zone package", value: "from AED {dubaiLow} a year" },
+          { label: "Cheapest Dubai free zone package with a desk", value: "from AED {dubaiLow} a year" },
+          { label: "JAFZA licence fee alone", value: "from AED 5,000 a year" },
           { label: "DMCC, all first-year fees before desk and visas", value: "AED {dmcc}" },
           { label: "Establishment card at DMCC", value: "AED 1,825 a year" },
           { label: "Employment visa at DMCC", value: "from AED 2,237" },
@@ -335,7 +345,36 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
           "Hello, I saw your business setup page. I want a free zone company. Please compare the free zones and tell me the full cost for my activity.",
       },
     ],
-    priceListToggle: "See every published price, by emirate",
+    priceListToggle: "See every published price in Dubai",
+
+    areasTitle: "Business setup in Al Qusais, Deira and Business Bay",
+    areasSub: "Three of Dubai's busiest business areas. All three are on the Dubai mainland.",
+    areasNote:
+      "Our office is in Al Qusais. For companies in Deira and Business Bay we prepare the file from there and keep you updated on WhatsApp.",
+    areasMetroLabel: "Metro",
+    areas: [
+      {
+        name: "Al Qusais",
+        text: "Shops, offices, workshops and warehouses near the Sharjah border. Our office is here, in Al Qusais 2 near Al Tawar Centre. A company here is licensed by DET and registers its lease in Ejari.",
+        metro: "Al Qusais station, Green Line",
+        cta: "Set up in Al Qusais",
+        message: "Hello, I want to set up a company in Al Qusais, Dubai. Please send me the steps and the full price.",
+      },
+      {
+        name: "Deira",
+        text: "Dubai's old trading district around the creek and the souks, popular for trading, general trading, travel and retail. A company here is licensed by DET and registers its lease in Ejari.",
+        metro: "Union station, where the Red and Green lines meet",
+        cta: "Set up in Deira",
+        message: "Hello, I want to set up a company in Deira, Dubai. Please send me the steps and the full price.",
+      },
+      {
+        name: "Business Bay",
+        text: "An office district beside Downtown Dubai, popular with consulting, marketing, real estate and IT firms. A company here is licensed by DET and registers its office lease in Ejari.",
+        metro: "Business Bay station, Red Line",
+        cta: "Set up in Business Bay",
+        message: "Hello, I want to set up a company in Business Bay, Dubai. Please send me the steps and the full price.",
+      },
+    ],
 
     processTitle: "How it works with BizzAxiss",
     processSub: "You talk to one person on WhatsApp. We do the paperwork.",
@@ -600,7 +639,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
 
     quickTitle2: "How much does it cost to set up a company in Dubai?",
     quickAnswer:
-      "There is no single government price. On the Dubai mainland, DET charges AED 620 for the trade name, Ejari costs AED 177.75 to AED 220, Dubai Chambers membership is AED 300 to AED 2,200 a year, and the licence fee depends on your activity and legal form. In a free zone, the zone sets one price list: published packages in the UAE start from AED {fzLow}, and in the Dubai free zones from AED {dubaiLow} a year. Visas and the office are added on top. Every figure on this page comes from the authorities' own websites.",
+      "There is no single government price. On the Dubai mainland, DET charges AED 620 for the trade name, Ejari costs AED 177.75 to AED 220, Dubai Chambers membership is AED 300 to AED 2,200 a year, and the licence fee depends on your activity and legal form. In a Dubai free zone, the zone sets one price list: packages with a desk start from AED {dubaiLow} a year. Visas and the office are added on top. The same rules apply in Al Qusais, Deira and Business Bay, because all three are on the Dubai mainland. Every figure on this page comes from the authorities' own websites.",
 
     docsTitle: "Documents to prepare",
     costTitle: "What does it cost?",
@@ -694,6 +733,11 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
           "A mainland or free zone company can sponsor residence visas for its owners and staff. The number of visas depends on the licence and the office. An offshore company does not give visas.",
       },
       {
+        question: "Can you set up a company in Deira or Business Bay?",
+        answer:
+          "Yes. Deira and Business Bay are both on the Dubai mainland, so the licence comes from DET and the office lease is registered in Ejari, as for any Dubai mainland company. Our office is in Al Qusais, and we handle files for Deira and Business Bay from there and on WhatsApp.",
+      },
+      {
         question: "Where is your office in Dubai?",
         answer:
           "Our office is at {address}. Al Qusais is on the Dubai mainland, so a company with premises here is licensed by DET. You can also start everything on WhatsApp and visit us only when you need to.",
@@ -728,14 +772,14 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
   },
 
   ar: {
-    metaTitle: "تكلفة تأسيس شركة في دبي والإمارات: الخطوات والرسوم الحكومية",
+    metaTitle: "تكلفة تأسيس شركة في دبي: القصيص وديرة والخليج التجاري",
     metaDescription:
-      "كل خطوة ورسم حكومي لتأسيس شركة في البر الرئيسي أو المنطقة الحرة في دبي، من المواقع الرسمية. استشارة مجانية في مكتبنا بالقصيص.",
+      "كل خطوة ورسم حكومي لتأسيس شركة في دبي من المواقع الرسمية. تأسيس الشركات في القصيص وديرة والخليج التجاري من مكتبنا في القصيص.",
 
     pageName: "تأسيس الشركات في الإمارات",
 
-    eyebrow: "تأسيس الشركات في دبي والإمارات",
-    heroTitle: "تكلفة تأسيس شركة في دبي: كل خطوة وكل رسم حكومي",
+    eyebrow: "القصيص · ديرة · الخليج التجاري",
+    heroTitle: "تأسيس شركة في دبي: كل خطوة وكل رسم حكومي",
     heroMark: "كل رسم حكومي",
     heroSub:
       "جديد في تأسيس الشركات؟ نشرح لك خياراتك بكلمات بسيطة، ونعرض لك الرسوم الحكومية، ونتولّى المعاملات من مكتبنا في القصيص، دبي.",
@@ -779,7 +823,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "قرأنا كل سعر من موقع الجهة نفسها في 20 ديسمبر 2026 (ورسم رخصة التاجر الإلكتروني في دبي في 19 ديسمبر). هي أسعار الجهات وليست أسعارنا، ويمكن أن تتغيّر في أي وقت. معظم الصفحات لا تذكر إن كانت الضريبة مشمولة. أرسل لنا نشاطك عبر واتساب لتحصل على عرض سعرك الكامل.",
     listTitle: "قائمة الأسعار الكاملة",
     listSub:
-      "كل منطقة حرة وجهة بر رئيسي في الإمارات راجعناها، حسب الإمارة، مع أرخص باقة تنشرها كل جهة. قرأنا كل سعر من موقع الجهة نفسها.",
+      "كل منطقة حرة في دبي ورسوم البر الرئيسي في دبي التي راجعناها، مع أرخص باقة تنشرها كل جهة. قرأنا كل سعر من موقع الجهة نفسها.",
     listFreeZones: "المناطق الحرة",
     listMainland: "البر الرئيسي",
     listNoPriceTitle: "لا سعر منشور على مواقعها",
@@ -810,8 +854,8 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         title: "شركة في المنطقة الحرة",
         sub: "لكل منطقة حرة قائمة أسعار واحدة. هذا ما تنشره:",
         rows: [
-          { label: "أرخص باقة منشورة في الإمارات", value: "ابتداءً من {fzLow} درهم" },
-          { label: "أرخص باقة في مناطق دبي الحرة", value: "ابتداءً من {dubaiLow} درهم سنوياً" },
+          { label: "أرخص باقة في مناطق دبي الحرة تشمل مكتباً", value: "ابتداءً من {dubaiLow} درهم سنوياً" },
+          { label: "رسم رخصة جافزا وحده", value: "ابتداءً من 5,000 درهم سنوياً" },
           { label: "مركز دبي للسلع المتعددة، رسوم السنة الأولى قبل المكتب والتأشيرات", value: "{dmcc} درهم" },
           { label: "بطاقة المنشأة في المركز", value: "1,825 درهماً سنوياً" },
           { label: "تأشيرة العمل في المركز", value: "ابتداءً من 2,237 درهماً" },
@@ -823,7 +867,36 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
           "مرحباً، شاهدت صفحة تأسيس الشركات. أرغب في شركة في منطقة حرة. أرجو مقارنة المناطق الحرة وإخباري بالتكلفة الكاملة لنشاطي.",
       },
     ],
-    priceListToggle: "اطّلع على كل الأسعار المنشورة حسب الإمارة",
+    priceListToggle: "اطّلع على كل الأسعار المنشورة في دبي",
+
+    areasTitle: "تأسيس الشركات في القصيص وديرة والخليج التجاري",
+    areasSub: "ثلاث من أكثر مناطق الأعمال حركة في دبي، وجميعها في البر الرئيسي لدبي.",
+    areasNote:
+      "مكتبنا في القصيص. وللشركات في ديرة والخليج التجاري نجهّز الملف من هناك ونبقيك على اطلاع عبر واتساب.",
+    areasMetroLabel: "المترو",
+    areas: [
+      {
+        name: "القصيص",
+        text: "محلات ومكاتب وورش ومستودعات قرب حدود الشارقة. مكتبنا هنا، في القصيص 2 قرب مركز الطوار. ترخّص دائرة الاقتصاد والسياحة الشركة هنا، ويُسجَّل عقد إيجارها في إيجاري.",
+        metro: "محطة القصيص، الخط الأخضر",
+        cta: "أسّس في القصيص",
+        message: "مرحباً، أرغب في تأسيس شركة في القصيص، دبي. أرجو إرسال الخطوات والسعر الكامل.",
+      },
+      {
+        name: "ديرة",
+        text: "حيّ التجارة القديم في دبي حول الخور والأسواق، ويقصده أصحاب التجارة والتجارة العامة والسفر والتجزئة. ترخّص دائرة الاقتصاد والسياحة الشركة هنا، ويُسجَّل عقد إيجارها في إيجاري.",
+        metro: "محطة الاتحاد، ملتقى الخطين الأحمر والأخضر",
+        cta: "أسّس في ديرة",
+        message: "مرحباً، أرغب في تأسيس شركة في ديرة، دبي. أرجو إرسال الخطوات والسعر الكامل.",
+      },
+      {
+        name: "الخليج التجاري",
+        text: "حيّ مكاتب بجوار وسط مدينة دبي، تختاره شركات الاستشارات والتسويق والعقارات وتقنية المعلومات. ترخّص دائرة الاقتصاد والسياحة الشركة هنا، ويُسجَّل عقد إيجار مكتبها في إيجاري.",
+        metro: "محطة الخليج التجاري، الخط الأحمر",
+        cta: "أسّس في الخليج التجاري",
+        message: "مرحباً، أرغب في تأسيس شركة في الخليج التجاري، دبي. أرجو إرسال الخطوات والسعر الكامل.",
+      },
+    ],
 
     processTitle: "كيف نعمل معك في BizzAxiss",
     processSub: "تتحدث مع شخص واحد عبر واتساب، ونتولّى نحن المعاملات.",
@@ -1082,7 +1155,7 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
 
     quickTitle2: "كم تكلفة تأسيس شركة في دبي؟",
     quickAnswer:
-      "لا يوجد سعر حكومي واحد. في البر الرئيسي بدبي تتقاضى دائرة الاقتصاد والسياحة 620 درهماً للاسم التجاري، ويكلّف إيجاري من 177.75 إلى 220 درهماً، وعضوية غرف دبي من 300 إلى 2,200 درهم سنوياً، ويعتمد رسم الرخصة على نشاطك وشكلك القانوني. وفي المنطقة الحرة تضع المنطقة قائمة أسعار واحدة: تبدأ الباقات المنشورة في الإمارات من {fzLow} درهم، وفي مناطق دبي الحرة من {dubaiLow} درهم سنوياً. وتُضاف التأشيرات والمكتب. كل رقم في هذه الصفحة مأخوذ من مواقع الجهات نفسها.",
+      "لا يوجد سعر حكومي واحد. في البر الرئيسي بدبي تتقاضى دائرة الاقتصاد والسياحة 620 درهماً للاسم التجاري، ويكلّف إيجاري من 177.75 إلى 220 درهماً، وعضوية غرف دبي من 300 إلى 2,200 درهم سنوياً، ويعتمد رسم الرخصة على نشاطك وشكلك القانوني. وفي مناطق دبي الحرة تضع كل منطقة قائمة أسعار واحدة: تبدأ الباقات التي تشمل مكتباً من {dubaiLow} درهم سنوياً. وتُضاف التأشيرات والمكتب. والقواعد نفسها تنطبق في القصيص وديرة والخليج التجاري، لأنها جميعاً في البر الرئيسي لدبي. كل رقم في هذه الصفحة مأخوذ من مواقع الجهات نفسها.",
 
     docsTitle: "المستندات المطلوب تجهيزها",
     costTitle: "كم تكلّف؟",
@@ -1153,6 +1226,31 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
         question: "هل أحصل على تأشيرة إقامة في الإمارات مع شركتي؟",
         answer:
           "شركة البر الرئيسي أو المنطقة الحرة يمكنها كفالة تأشيرات إقامة لمالكيها وموظفيها. يعتمد عدد التأشيرات على الرخصة والمكتب. شركة الأوفشور لا تمنح تأشيرات.",
+      },
+      {
+        question: "ما الرسوم الحكومية لتأسيس شركة في البر الرئيسي بدبي؟",
+        answer:
+          "تتقاضى دائرة الاقتصاد والسياحة 620 درهماً لحجز الاسم التجاري. ويكلّف تسجيل عقد إيجار المكتب في إيجاري 177.75 درهماً إلكترونياً أو 220 درهماً في مراكز أمين. وعضوية غرف دبي من 300 إلى 2,200 درهم سنوياً. وبطاقة المنشأة 200 درهم مع ضريبة 5% ورسوم صغيرة. أما رسم الرخصة نفسه فيعتمد على نوع الرخصة والشكل القانوني والأنشطة، فيظهر في قسيمة الدفع. راجعنا هذه الرسوم في 20 ديسمبر 2026.",
+      },
+      {
+        question: "كم تكلفة شركة في منطقة حرة بدبي؟",
+        answer:
+          "لكل منطقة حرة سعرها الخاص. تبدأ باقات مناطق دبي الحرة التي راجعناها من {dubaiLow} درهم سنوياً. ويذكر مركز دبي للسلع المتعددة {dmcc} درهم رسوماً لمرة واحدة وللسنة الأولى قبل المكتب والتأشيرات. أرسل لنا نشاطك عبر واتساب ونقارن المناطق لك.",
+      },
+      {
+        question: "هل يجب تسجيل شركتي الجديدة في ضريبة الشركات؟",
+        answer:
+          "نعم. تقول الهيئة الاتحادية للضرائب إن الشركة التي تأسست في 1 مارس 2024 أو بعده يجب أن تسجّل خلال ثلاثة أشهر من تأسيسها، والتسجيل مجاني. وتقول وزارة المالية إن التأخر في التسجيل عليه غرامة 10,000 درهم. وينطبق ذلك على شركات البر الرئيسي والمناطق الحرة.",
+      },
+      {
+        question: "هل يمكنكم تأسيس شركة في ديرة أو الخليج التجاري؟",
+        answer:
+          "نعم. ديرة والخليج التجاري كلاهما في البر الرئيسي لدبي، فتصدر الرخصة من دائرة الاقتصاد والسياحة ويُسجَّل عقد إيجار المكتب في إيجاري، كأي شركة في البر الرئيسي لدبي. مكتبنا في القصيص، ونتولّى ملفات ديرة والخليج التجاري من هناك وعبر واتساب.",
+      },
+      {
+        question: "أين مكتبكم في دبي؟",
+        answer:
+          "مكتبنا في {address}. القصيص في البر الرئيسي لدبي، فالشركة التي لها مقر هنا ترخّصها دائرة الاقتصاد والسياحة. ويمكنك أيضاً البدء بكل شيء عبر واتساب وزيارتنا فقط عند الحاجة.",
       },
       {
         question: "هل {brand} جهة حكومية؟",

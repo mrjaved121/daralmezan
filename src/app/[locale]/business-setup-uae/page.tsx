@@ -20,7 +20,6 @@ import {
   emirateOrder,
   freeZonePrices,
   mainlandPrices,
-  noPublishedPrice,
   type PriceRow,
 } from "@/data/setupPrices";
 import { routing } from "@/i18n/routing";
@@ -486,6 +485,33 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
         </div>
       </section>
 
+      {/* The three busy areas the page targets first. The office is in Al Qusais only. */}
+      <section id="areas" className="section bg-surface" aria-labelledby="areas-title">
+        <div className="wrap">
+          <Heading id="areas-title" title={copy.areasTitle} text={copy.areasSub} />
+          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+            {copy.areas.map((area) => (
+              <li key={area.name} className="card flex flex-col p-6 shadow-card">
+                <div className="flex items-center gap-3">
+                  <span aria-hidden="true" className="icon-tile">
+                    <Icon name="mapPin" size={22} />
+                  </span>
+                  <h3 className="text-xl">{area.name}</h3>
+                </div>
+                <p className="mt-3 mb-4 text-sm leading-relaxed text-muted">{area.text}</p>
+                <p className="mb-6 text-sm">
+                  <span className="font-semibold">{copy.areasMetroLabel}:</span> {area.metro}
+                </p>
+                <WhatsAppButton locale={locale} message={area.message} variant="outline" className="mt-auto w-full">
+                  {area.cta}
+                </WhatsAppButton>
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-relaxed text-muted">{copy.areasNote}</p>
+        </div>
+      </section>
+
       {/* 3. "Help me choose": three taps, no typing */}
       <section id="help" className="section bg-surface" aria-labelledby="quick-title">
         <div className="wrap">
@@ -683,7 +709,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
               {priceGroups.map((group) => (
                 <div key={group.title} className="card p-5 shadow-card sm:p-7">
                   <h3 className="text-xl">{group.title}</h3>
-                  {emirateOrder.map((emirate) => {
+                  {emirateOrder.filter((emirate) => emirate === "dubai").map((emirate) => {
                     const rows = byPrice(group.rows.filter((row) => row.emirate === emirate));
                     if (rows.length === 0) return null;
                     return (
@@ -706,10 +732,6 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
                   })}
                 </div>
               ))}
-            </div>
-            <div className="card mx-auto mt-6 max-w-5xl p-5 sm:p-7">
-              <h3 className="text-lg">{copy.listNoPriceTitle}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{say(noPublishedPrice)}</p>
             </div>
             <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted">
               {copy.packagesNote}
@@ -927,6 +949,8 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
           description: copy.metaDescription,
           options: copy.types.map((type) => ({ name: type.title, description: type.summary })),
           priceFrom: null, // no BizzAxiss fee on this page (owner, 20 Dec 2026)
+          area: "dubai",
+          places: ["Al Qusais", "Deira", "Business Bay"],
         })}
       />
       <JsonLd
