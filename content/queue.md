@@ -40,21 +40,43 @@ have no KD number; the items marked "local" show the sheet's competition level i
 measured keyword under 30 and before the 30 to 39 items. The sheet's Sharjah, Abu Dhabi, UAE and other-country keywords are
 parked, because they are not Dubai keywords.
 
-Search Console keywords (owner approved, 20 December 2026, 19:16): the two items S1 and S2 in the
-section "From Search Console" have no KD number and are still approved, because Google already
+Busy Dubai areas first (owner, 20 December 2026, 20:16: "take any from the crowded business
+areas, Al Qusais, Al Twar, Deira, Business Bay and other top crowded areas"): the section "Busy
+Dubai areas" at the top of the queue is written first, one item a day, in its order, before every
+other section. This replaces the order rules above and below for those items only. The new area
+keywords there come from Google's own search suggestions read on 20 December 2026 and have no KD
+number; the owner approved them in that message. Every rule of the "Local" section applies to them:
+BizzAxiss has one office (Sharjah Islamic Building, Office 209, Al Qusais 2, near Al Tawar Center).
+For any other area, say plainly that BizzAxiss serves it from that office, by WhatsApp or a visit;
+never write or suggest an office, branch or address in that area.
+
+Search Console keywords (owner approved, 20 December 2026, 19:16): the item S1 in the
+section "From Search Console" (S2 moved to "Busy Dubai areas" as A6) have no KD number and are still approved, because Google already
 shows the site for these searches. They are the only exception to the two rules above (no number,
-order): they are written first, one per day, and then the under-30 list continues in its order.
+order): they are written right after the "Busy Dubai areas" items, one per day, and then the under-30 list continues in its order.
 
 ## Queue
 - [x] A. establishment card dubai — pro-services — file: establishment-card-dubai.
 - [x] B. labour card dubai — employment-visa — file: labour-card-dubai.
 - [x] 1. (KD 0) business setup dubai — business-setup — file: business-setup-dubai. A comparison guide: mainland vs free zone vs offshore, who each one suits, steps and documents. The site already has /business-setup-uae and /services/business-setup, so do not repeat them; link to both.
+### Busy Dubai areas (owner, 20 December 2026, 20:16): write these first, in this order
+Competitors that rank for these searches (checked 20 December 2026): Flyingcolour and Shuraa area
+pages of about 700 to 1,450 words with no official sources, directory listings (HiDubai,
+YellowPages-UAE) and Google Business Profiles. Beat them with local detail from official lists,
+official fees with the date checked, and the honest office statement above. Do not copy them.
+- [ ] A1. typing center al twar — typing-document-clearing — file: typing-center-al-twar. Also: typing centre al twar, amer typing center al twar, typing center near al twar 4. The office is near Al Tawar Center, so this is the closest area: say how to reach the office from Al Twar 1 to 5 (roads and stations only from RTA). Official Amer, Tasheel/MOHRE and Ejari centres for the area only from the authorities' own lists opened in this run. Do not copy /guides/typing-center-al-qusais; link to it and to /guides/typing-center-dubai.
+- [ ] A2 (was L4). (local, competition low) typing center deira — typing-document-clearing — file: typing-center-deira. Also: typing center deira city center. The same approach as L1, for Deira. Do not copy L1: write what is different in Deira (areas, stations, centres from the official lists) and link to L1. Also (Google suggestions, 20 Dec): typing center deira dubai, typing center near me deira. Deira's typing searches are led by directory listings, so answer what a person in Deira needs: which official centre for which job, documents, official fees, and when sending the papers by WhatsApp to the Al Qusais office saves a trip.
+- [ ] A3 (was L5). (local, competition medium) business setup in deira — business-setup — file: business-setup-deira. Also: business setup consultants in deira. Starting a trading, general trading or services company in Deira: mainland licence, activities common in Deira's markets, premises and Ejari, steps, what the cost is made of. Do not copy L2; link to it.
+- [ ] A4. business setup business bay — business-setup — file: business-setup-business-bay. Also: business setup in business bay dubai, business setup companies in business bay, business setup consultants in business bay. Who sets up in Business Bay (offices in towers, professional and consulting firms), mainland licence through DET, Ejari for a Business Bay office, flexi desk vs office, steps and what the cost is made of from official fee pages. A Business Bay figure (number of companies, area) only from an official page opened in this run, such as Dubai Media Office or DET. BizzAxiss works with Business Bay clients from its Al Qusais office. Do not repeat /guides/business-setup-dubai or /guides/business-setup-al-qusais; link to both and to /business-setup-uae.
+- [ ] A5. typing center business bay — typing-document-clearing — file: typing-center-business-bay. Also: typing center near business bay metro station, typing center dubai business bay, ejari typing center business bay, amer typing center business bay. Same approach as A1, for Business Bay. Link to A1 if live, to /guides/typing-center-al-qusais and /guides/typing-center-dubai.
+- [ ] A6 (was S2). typing center bur dubai — typing-document-clearing — file: typing-center-bur-dubai. Also: al quoz typing center, typing center near me dubai. Same approach as /guides/typing-center-al-qusais, with the Amer, MOHRE, DLD and ICP centres for Bur Dubai and Al Quoz taken from the official lists. Do not copy that guide: write what is different in these areas, and link to it and to /guides/typing-center-dubai.
+- [ ] A7. typing center karama — typing-document-clearing — file: typing-center-karama. Also: typing center karama dubai, typing center al karama, visa typing center karama, typing center near karama post office. Same approach as A1, for Al Karama. If A6 (Bur Dubai) is live, link to it and write only what is different in Karama.
+- [ ] A8 (was L3). (local, competition high) ejari al qusais — municipality-services — file: ejari-al-qusais. Also: ejari registration al qusais, ejari center al qusais. Ejari for a home or an office in Al Qusais: who registers, documents, official fees, the online ways (Dubai REST, DLD), the trustee centres from DLD's own list, renewal and cancellation, common rejections. If /guides/ejari-registration-dubai exists, link to it and do not repeat it.
 ### From Search Console: real searches where the site already shows (owner approved, 20 December 2026)
 
-These come first. Google already shows bizzaxiss.com for these searches at position 50 to 100 , so a page that answers them exactly is the fastest way up. No keyword difficulty number is needed for this section. One item per day, like any other item.
+These come right after the "Busy Dubai areas" section. Google already shows bizzaxiss.com for these searches at position 50 to 100 , so a page that answers them exactly is the fastest way up. No keyword difficulty number is needed for this section. One item per day, like any other item.
 
 - [ ] S1. mofa attestation charges in dubai — certificate-attestation — file: mofa-attestation-charges-dubai. Also: marriage certificate attestation uae price, degree certificate attestation in dubai price, mofa attestation fee for marriage certificate, mofa attestation services dubai. Fees and steps only from the Ministry of Foreign Affairs service pages opened now; show personal and commercial documents separately if MOFA does. Link to /services/certificate-attestation.
-- [ ] S2. typing center bur dubai — typing-document-clearing — file: typing-center-bur-dubai. Also: al quoz typing center, typing center near me dubai. Same approach as /guides/typing-center-al-qusais, with the Amer, MOHRE, DLD and ICP centres for Bur Dubai and Al Quoz taken from the official lists. Do not copy that guide: write what is different in these areas, and link to it and to /guides/typing-center-dubai.
 
 ### All Dubai, difficulty under 30, easiest first (owner, 20 December 2026)
 - [ ] 5. (KD 0) instant license dubai — business-setup — file: instant-license-dubai. Also: online trade license dubai. Who can get the DET instant licence, limits, steps, what is still needed afterwards.
@@ -90,9 +112,6 @@ rate or describe other private companies. Fees are the official fees, with the d
 Do not repeat the all-Dubai guide on the same service: link to it and write what is local.
 - [x] L1. (local, competition medium) typing center al qusais — typing-document-clearing — file: typing-center-al-qusais. Also: typing center near al qusais metro station, typing center al qusais 1, typing center al nahda dubai, pro services al qusais, document clearing services al qusais. What a typing centre does and does not do, which jobs need an official centre (Amer, Tasheel, Ejari) and which a business services office can prepare, documents to bring, official fees, how to reach Al Qusais 1, Al Qusais 2 and Al Nahda. Link to /guides/typing-center-dubai, /guides/pro-services-dubai and /guides/document-clearing-services-dubai.
 - [x] L2. (local, competition medium) business setup in al qusais — business-setup — file: business-setup-al-qusais. Also: business setup companies in al qusais. Starting a company with an office, shop or warehouse in Al Qusais (including Al Qusais Industrial Area): mainland licence through DET, activities common in the area, Ejari for the premises, approvals, steps, what the cost is made of. Do not repeat /guides/business-setup-dubai; link to it and to /business-setup-uae.
-- [ ] L3. (local, competition high) ejari al qusais — municipality-services — file: ejari-al-qusais. Also: ejari registration al qusais, ejari center al qusais. Ejari for a home or an office in Al Qusais: who registers, documents, official fees, the online ways (Dubai REST, DLD), the trustee centres from DLD's own list, renewal and cancellation, common rejections. If /guides/ejari-registration-dubai exists, link to it and do not repeat it.
-- [ ] L4. (local, competition low) typing center deira — typing-document-clearing — file: typing-center-deira. Also: typing center deira city center. The same approach as L1, for Deira. Do not copy L1: write what is different in Deira (areas, stations, centres from the official lists) and link to L1.
-- [ ] L5. (local, competition medium) business setup in deira — business-setup — file: business-setup-deira. Also: business setup consultants in deira. Starting a trading, general trading or services company in Deira: mainland licence, activities common in Deira's markets, premises and Ejari, steps, what the cost is made of. Do not copy L2; link to it.
 - [ ] L6. (local, all Dubai) visa cancellation dubai grace period — visa-renewal-cancellation — file: visa-grace-period-dubai. Grace period after a residence visa is cancelled or expires, by visa type, only from ICP, GDRFA Dubai and u.ae pages opened in this run; what the person may do in that time, overstay fines, how to check. Do not repeat /guides/visa-cancellation-dubai; link to it.
 
 ### Dubai keywords with difficulty 30 to 39 (after every item above)
