@@ -134,13 +134,11 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
     "{fee}": formatPrice(site.setupFeeFrom),
     "{zone}": formatPrice(packagePrices.freeZoneLicenceFrom),
     "{dubai}": formatPrice(packagePrices.dubaiFreeZoneLicenceFrom),
-    "{total}": formatPrice(packagePrices.freeZoneLicenceFrom + site.setupFeeFrom),
     "{name}": formatPrice(packagePrices.tradeName),
     "{etrader}": formatPrice(packagePrices.eTraderLicence),
     "{chamber}": formatPrice(packagePrices.eTraderChamber),
-    "{mainland}": formatPrice(
-      packagePrices.eTraderLicence + packagePrices.eTraderChamber + site.setupFeeFrom,
-    ),
+    "{govmain}": formatPrice(packagePrices.eTraderLicence + packagePrices.eTraderChamber),
+    "{rakez}": formatPrice(packagePrices.rakezBizStarter),
   };
   const money = (text: string) =>
     Object.entries(amounts).reduce((result, [token, value]) => result.replaceAll(token, value), text);
@@ -287,7 +285,7 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
 
                   <p className="mt-6 text-sm font-semibold text-muted">{item.priceLabel}</p>
                   <p className="package-price">{money(item.price)}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{item.priceNote}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{money(item.priceNote)}</p>
 
                   <dl className="quote-slip slip-marked mt-5 max-w-none!">
                     {item.rows.map((row) => (
