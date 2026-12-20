@@ -67,26 +67,34 @@ export type LandingCopy = {
   msgRef: string;
 
   /*
-   * Packages: the lowest starting price for company formation only (no visa).
-   * `{fee}`, `{zone}`, `{dubai}`, `{etrader}`, `{chamber}`, `{govmain}`, `{rakez}`, `{ejari}`, `{chamberSimple}`, `{chamberTrading}` and `{name}`
-   * are replaced with the amounts in
-   * `packagePrices` below and `setupFeeFrom` in src/config/site.ts.
+   * Prices: two summary cards and the complete price list.
+   * The amounts are not here. They are in `src/data/setupPrices.ts`.
+   * `{fee}` is replaced with `setupFeeFrom` from src/config/site.ts.
    */
   packagesTitle: string;
   packagesSub: string;
   packagesIncludesTitle: string;
   packagesNote: string;
+  /** Row labels and words used on the cards and in the list. */
+  feeLabel: string;
+  dubaiZonesLabel: string;
+  listTitle: string;
+  listSub: string;
+  listFreeZones: string;
+  listMainland: string;
+  listNoPriceTitle: string;
+  visaNone: string;
+  visaOne: string;
+  setByActivity: string;
+  sourceLabel: string;
+  /** The first card is the mainland, the second the free zones. */
   packages: {
     icon: IconKey;
     title: string;
     forWho: string;
-    /** Small line above the big price, the big price itself, and the line under it. */
+    /** Small line above the big price, and the line under it. */
     priceLabel: string;
-    price: string;
     priceNote: string;
-    /** The quote slip: what the price is made of. */
-    /** `strong` marks the line that carries the price. */
-    rows: { label: string; value: string; strong?: boolean }[];
     includes: string[];
     /** What is not in the price. */
     extra: string;
@@ -179,58 +187,6 @@ export type LandingCopy = {
 };
 
 /** Official UAE Government page about business. Shown in the note near the end. */
-/**
- * Amounts used in the packages section, in AED.
- *
- * - `freeZoneLicenceFrom`: the lowest free zone licence price found on a free zone's
- *   own website. Sharjah Media City (Shams) prints "Start your UAE company with
- *   Shams FZ from AED 5,760" (shamsfz.ae/start-with-shams, read on 20 December 2026).
- *   Seen on the same day and not used: Sharjah's SRTIP "Zero Visa Package AED 5,500"
- *   (an article of August 2025) and RAKEZ "Company set-up for only AED 6,000"
- *   (an article of May 2025).
- * - `rakezBizStarter`: RAKEZ (Ras Al Khaimah) prints "Set up your company in the UAE
- *   for only AED 6,000" for its Biz Starter package (rakez.com/en/promotions/
- *   biz-starter-package, read on 20 December 2026).
- * - `dubaiFreeZoneLicenceFrom`: the lowest Dubai free zone licence with no visa.
- *   Dubai South Business Hub prints "Zero-visa licenses start from AED 12,500"
- *   (dubaisouthbh.com) and Meydan Free Zone prints "Standard Business License:
- *   AED 12,500" (meydanfz.ae). Both read on 20 December 2026.
- * - `eTraderLicence`: Dubai's cheapest mainland licence, the eTrader licence for home
- *   and online sellers (one owner, sole establishment). DET lists AED 1,070 for the
- *   licence, knowledge and innovation fees (Invest in Dubai, "Request to issue a trade
- *   licence", read on 19 December 2026).
- * - `eTraderChamber`: Dubai Chamber membership for e-traders, AED 300 a year
- *   (dubaichambers.com/en/new-membership, read on 20 December 2026).
- * - `ejariCentre`: registering a tenancy contract at a Dubai Land Department trustee
- *   centre, AED 220 (dubailand.gov.ae, read on 20 December 2026).
- * - `chamberSimpleTrade`, `chamberGeneralTradingFrom` / `To`: Dubai Chamber yearly
- *   membership, AED 500 for "various simple trade" and AED 1,200 to 2,200 for general
- *   trading (dubaichambers.com/en/new-membership, read on 20 December 2026).
- * - Not used on the page: Dubai's fee schedule of 2011 (Executive Council Resolution
- *   No. 13 of 2011, dlp.dubai.gov.ae) lists AED 600 to issue a licence, AED 100 for
- *   the initial approval, AED 15,000 for a general trading activity and AED 10,000
- *   for a contracting activity. The portal does not say whether these amounts are
- *   still current, so the owner must confirm them before they are shown.
- * - `tradeName`: the Dubai (DET) fee to book a trade name, AED 620
- *   (app.invest.dubai.ae/kb/KA-09506, read on 20 December 2026).
- * - Our own fee is `setupFeeFrom` in src/config/site.ts.
- *
- * TODO owner: these are the authorities' own prices and they change. Check them,
- * and change the numbers here, before you run adverts on the packages.
- */
-export const packagePrices = {
-  freeZoneLicenceFrom: 5760,
-  rakezBizStarter: 6000,
-  dubaiFreeZoneLicenceFrom: 12500,
-  eTraderLicence: 1070,
-  eTraderChamber: 300,
-  ejariCentre: 220,
-  chamberSimpleTrade: 500,
-  chamberGeneralTradingFrom: 1200,
-  chamberGeneralTradingTo: 2200,
-  tradeName: 620,
-};
-
 export const officialBusinessUrl = {
   en: "https://u.ae/en/information-and-services/business",
   ar: "https://u.ae/ar/information-and-services/business",
@@ -294,64 +250,58 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     msgRoute: "Preferred route: {route}",
     msgRef: "Advert: {ref}",
 
-    packagesTitle: "Company formation packages",
+    packagesTitle: "Company formation prices in the UAE",
     packagesSub:
-      "General starting prices for company formation only, as the authorities publish them. Visas, a bigger office or more activities are added only if you ask for them.",
+      "The starting prices that the UAE's free zones and mainland authorities publish on their own websites, for company formation only. Visas, a bigger office or more activities are added only if you ask for them.",
     packagesIncludesTitle: "What you get",
     packagesNote:
-      "These are the authorities' own published starting prices for company formation, read on 19 and 20 December 2026: Dubai's licensing department, Dubai Chamber, Dubai Land Department and each free zone named above. They can change. Our service fee is separate, and you see the full total before you pay.",
+      "We read every price on the authority's own website on 20 December 2026 (the Dubai eTrader fee on 19 December). They are the authorities' prices, not ours, and they can change at any time. Most pages do not say whether VAT is included. Our service fee is separate, and you see the full total before you pay.",
+    feeLabel: "Our service fee",
+    dubaiZonesLabel: "Dubai free zones (Meydan, Dubai South)",
+    listTitle: "Complete price list",
+    listSub:
+      "Every UAE free zone and mainland authority we checked, by emirate, with the cheapest package each one publishes. Tap a name to open the official page.",
+    listFreeZones: "Free zones",
+    listMainland: "Mainland",
+    listNoPriceTitle: "No price on their websites",
+    visaNone: "no visa",
+    visaOne: "1 visa",
+    setByActivity: "set by your activity",
+    sourceLabel: "official page",
     packages: [
       {
         icon: "building",
         title: "Mainland company",
         forWho: "For shops, services, contracting and any business that sells inside the UAE.",
         priceLabel: "Price starts from",
-        price: "AED {govmain}",
-        priceNote: "Dubai's smallest licence, the eTrader licence: AED {etrader} licence fee plus AED {chamber} Dubai Chamber, with no visa. Our service fee from AED {fee} is added.",
-        rows: [
-          { label: "eTrader licence (online seller)", value: "from AED {govmain}", strong: true },
-          { label: "Trade name booking", value: "AED {name}" },
-          { label: "Chamber fee, simple trade", value: "AED {chamberSimple} a year" },
-          { label: "Chamber fee, general trading", value: "AED {chamberTrading} a year" },
-          { label: "Office lease registration (Ejari)", value: "AED {ejari}" },
-          { label: "Company licence fee (LLC)", value: "set by your activity" },
-          { label: "Our service fee", value: "from AED {fee}" },
-        ],
+        priceNote: "the lowest licence price a UAE mainland authority publishes, with no visa. Our service fee from AED {fee} is added.",
         includes: [
           "Check of your activity and the right licence type",
-          "Application prepared and sent to Dubai's licensing department",
+          "Application prepared and sent to the licensing department",
           "Updates on WhatsApp at every step",
           "The full total sent before you pay",
         ],
-        extra: "The starting price is for the eTrader licence: a home-based licence for one owner who sells online or on social media. For a company licence (LLC), a shop or an office, Dubai sets the licence fee by your activity, so it is on your quote. Office rent, other approvals and visas are extra.",
+        extra: "Dubai does not publish one total for a company licence (LLC): the fee depends on your activity, so it is on your quote. Office rent, other approvals and visas are extra.",
         cta: "Get my mainland price",
         message:
-          "Hello, I saw the mainland prices on your website (starting from AED {govmain}). Please send me the full price for my activity.",
+          "Hello, I saw the mainland prices on your website. Please send me the full price for my activity.",
       },
       {
         icon: "city",
         title: "Free zone company",
         forWho: "For trading, online business, consulting and services for clients abroad.",
         priceLabel: "Price starts from",
-        price: "AED {zone}",
-        priceNote: "the lowest licence price a free zone publishes, with no visa. Our service fee from AED {fee} is added.",
-        rows: [
-          { label: "Sharjah Media City", value: "from AED {zone}", strong: true },
-          { label: "RAKEZ, Ras Al Khaimah", value: "AED {rakez}" },
-          { label: "Dubai South Business Hub", value: "from AED {dubai}" },
-          { label: "Meydan Free Zone, Dubai", value: "AED {dubai}" },
-          { label: "Our service fee", value: "from AED {fee}" },
-        ],
+        priceNote: "the lowest package price a UAE free zone publishes. Our service fee from AED {fee} is added.",
         includes: [
           "Free zone trade licence",
-          "Shared desk and lease agreement from the free zone",
+          "Shared desk or address from the free zone, where its package includes one",
           "Help choosing the zone and the activities",
           "Application prepared and sent to the free zone",
         ],
         extra: "Not in these prices: visas, the establishment card, medical test and Emirates ID. Each free zone charges these separately.",
         cta: "Get my free zone price",
         message:
-          "Hello, I saw the free zone prices on your website (starting from AED {zone}). Please send me the full price for my activity.",
+          "Hello, I saw the free zone prices on your website. Please send me the full price for my activity.",
       },
     ],
 
@@ -700,64 +650,58 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
     msgRoute: "المسار المفضّل: {route}",
     msgRef: "الإعلان: {ref}",
 
-    packagesTitle: "باقات تأسيس الشركات",
+    packagesTitle: "أسعار تأسيس الشركات في الإمارات",
     packagesSub:
-      "أسعار ابتدائية عامة لتأسيس الشركة فقط، كما تنشرها الجهات نفسها. التأشيرات أو مكتب أكبر أو أنشطة إضافية تُضاف فقط إذا طلبتها.",
+      "الأسعار الابتدائية التي تنشرها المناطق الحرة وجهات البر الرئيسي في الإمارات على مواقعها، لتأسيس الشركة فقط. التأشيرات أو مكتب أكبر أو أنشطة إضافية تُضاف فقط إذا طلبتها.",
     packagesIncludesTitle: "ما تحصل عليه",
     packagesNote:
-      "هذه هي الأسعار الابتدائية المنشورة من الجهات نفسها لتأسيس الشركة، وقد قُرئت في 19 و20 ديسمبر 2026: جهة الترخيص في دبي وغرفة دبي ودائرة الأراضي والأملاك في دبي وكل منطقة حرة مذكورة أعلاه. يمكن أن تتغيّر. أتعاب خدمتنا منفصلة، وترى المجموع الكامل قبل الدفع.",
+      "قرأنا كل سعر من موقع الجهة نفسها في 20 ديسمبر 2026 (ورسم رخصة التاجر الإلكتروني في دبي في 19 ديسمبر). هي أسعار الجهات وليست أسعارنا، ويمكن أن تتغيّر في أي وقت. معظم الصفحات لا تذكر إن كانت الضريبة مشمولة. أتعاب خدمتنا منفصلة، وترى المجموع الكامل قبل الدفع.",
+    feeLabel: "أتعاب خدمتنا",
+    dubaiZonesLabel: "مناطق دبي الحرة (ميدان، دبي الجنوب)",
+    listTitle: "قائمة الأسعار الكاملة",
+    listSub:
+      "كل منطقة حرة وجهة بر رئيسي في الإمارات راجعناها، حسب الإمارة، مع أرخص باقة تنشرها كل جهة. اضغط على الاسم لفتح الصفحة الرسمية.",
+    listFreeZones: "المناطق الحرة",
+    listMainland: "البر الرئيسي",
+    listNoPriceTitle: "لا سعر منشور على مواقعها",
+    visaNone: "بدون تأشيرة",
+    visaOne: "تأشيرة واحدة",
+    setByActivity: "تُحدَّد حسب نشاطك",
+    sourceLabel: "الصفحة الرسمية",
     packages: [
       {
         icon: "building",
         title: "شركة في البر الرئيسي",
         forWho: "للمحلات والخدمات والمقاولات وأي نشاط يبيع داخل الإمارات.",
         priceLabel: "السعر يبدأ من",
-        price: "{govmain} درهم",
-        priceNote: "أصغر رخصة في دبي، رخصة التاجر الإلكتروني: {etrader} درهم رسوم الرخصة و{chamber} درهم لغرفة دبي، بدون تأشيرة. تُضاف أتعاب خدمتنا ابتداءً من {fee} درهم.",
-        rows: [
-          { label: "رخصة التاجر الإلكتروني", value: "ابتداءً من {govmain} درهم", strong: true },
-          { label: "حجز الاسم التجاري", value: "{name} درهم" },
-          { label: "رسوم الغرفة، تجارة بسيطة", value: "{chamberSimple} درهم سنوياً" },
-          { label: "رسوم الغرفة، تجارة عامة", value: "{chamberTrading} درهم سنوياً" },
-          { label: "تسجيل عقد إيجار المكتب (إيجاري)", value: "{ejari} درهم" },
-          { label: "رسوم رخصة الشركة (ذ.م.م)", value: "تُحدَّد حسب نشاطك" },
-          { label: "أتعاب خدمتنا", value: "ابتداءً من {fee} درهم" },
-        ],
+        priceNote: "أقل سعر رخصة تنشره جهة بر رئيسي في الإمارات، بدون تأشيرة. تُضاف أتعاب خدمتنا ابتداءً من {fee} درهم.",
         includes: [
           "مراجعة نشاطك واختيار نوع الرخصة المناسب",
-          "تجهيز الطلب وتقديمه إلى جهة الترخيص في دبي",
+          "تجهيز الطلب وتقديمه إلى جهة الترخيص",
           "تحديثات عبر واتساب في كل خطوة",
           "المجموع الكامل يُرسل قبل الدفع",
         ],
-        extra: "السعر الابتدائي لرخصة التاجر الإلكتروني: رخصة منزلية لمالك واحد يبيع عبر الإنترنت أو وسائل التواصل. لرخصة الشركة (ذ.م.م) أو المحل أو المكتب تحدّد دبي رسوم الرخصة حسب نشاطك، فتظهر في عرض السعر. إيجار المكتب والموافقات الأخرى والتأشيرات إضافية.",
+        extra: "لا تنشر دبي مجموعاً واحداً لرخصة الشركة (ذ.م.م): تعتمد الرسوم على نشاطك، فتظهر في عرض السعر. إيجار المكتب والموافقات الأخرى والتأشيرات إضافية.",
         cta: "أرسلوا لي سعر البر الرئيسي",
         message:
-          "مرحباً، رأيت أسعار البر الرئيسي في موقعكم (تبدأ من {govmain} درهم). أرجو إرسال السعر الكامل لنشاطي.",
+          "مرحباً، رأيت أسعار البر الرئيسي في موقعكم. أرجو إرسال السعر الكامل لنشاطي.",
       },
       {
         icon: "city",
         title: "شركة في المنطقة الحرة",
         forWho: "للتجارة والأعمال عبر الإنترنت والاستشارات والخدمات لعملاء خارج الدولة.",
         priceLabel: "السعر يبدأ من",
-        price: "{zone} درهم",
-        priceNote: "أقل سعر رخصة تنشره منطقة حرة، بدون تأشيرة. تُضاف أتعاب خدمتنا ابتداءً من {fee} درهم.",
-        rows: [
-          { label: "مدينة الشارقة للإعلام (شمس)", value: "ابتداءً من {zone} درهم", strong: true },
-          { label: "راكز، رأس الخيمة", value: "{rakez} درهم" },
-          { label: "دبي الجنوب بزنس هب", value: "ابتداءً من {dubai} درهم" },
-          { label: "المنطقة الحرة ميدان، دبي", value: "{dubai} درهم" },
-          { label: "أتعاب خدمتنا", value: "ابتداءً من {fee} درهم" },
-        ],
+        priceNote: "أقل سعر باقة تنشره منطقة حرة في الإمارات. تُضاف أتعاب خدمتنا ابتداءً من {fee} درهم.",
         includes: [
           "رخصة تجارية من المنطقة الحرة",
-          "مكتب مشترك وعقد إيجار من المنطقة الحرة",
+          "مكتب مشترك أو عنوان من المنطقة الحرة، إذا كانت باقتها تشمله",
           "مساعدتك في اختيار المنطقة والأنشطة",
           "تجهيز الطلب وتقديمه إلى المنطقة الحرة",
         ],
         extra: "غير مشمول في هذه الأسعار: التأشيرات وبطاقة المنشأة والفحص الطبي والهوية الإماراتية. تحصّلها كل منطقة حرة بشكل منفصل.",
         cta: "أرسلوا لي سعر المنطقة الحرة",
         message:
-          "مرحباً، رأيت أسعار المنطقة الحرة في موقعكم (تبدأ من {zone} درهم). أرجو إرسال السعر الكامل لنشاطي.",
+          "مرحباً، رأيت أسعار المنطقة الحرة في موقعكم. أرجو إرسال السعر الكامل لنشاطي.",
       },
     ],
 

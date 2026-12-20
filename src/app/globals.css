@@ -639,6 +639,37 @@
     line-height: 1.15;
   }
 
+  /* Complete price list: name and detail on one side, the amount on the other. */
+  .price-list > li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.25rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .price-list-amount {
+    flex-shrink: 0;
+    color: var(--color-navy);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 479px) {
+    .price-list > li {
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .price-list-amount {
+      color: var(--color-blue-ink);
+      text-align: start;
+    }
+  }
+
   .hero-more {
     display: inline-flex;
     min-height: 2.75rem;

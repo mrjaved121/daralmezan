@@ -10,9 +10,16 @@ import {
   investInDubaiUrl,
   landingBusinessSetup,
   officialBusinessUrl,
-  packagePrices,
 } from "@/data/landingBusinessSetup";
 import { getService } from "@/data/services";
+import {
+  emirateNames,
+  emirateOrder,
+  freeZonePrices,
+  mainlandPrices,
+  noPublishedPrice,
+  type PriceRow,
+} from "@/data/setupPrices";
 import { routing } from "@/i18n/routing";
 import { brandName, formatPrice, href, pick } from "@/lib/format";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -128,23 +135,78 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
   const documents = service ? service.documentsNeeded[locale] : [];
   const [mainland, freeZone, offshore] = copy.types;
 
-  // Packages: fills the amounts into the text. The section hides when no starting fee is set.
+  // Prices: the cards and the complete list are built from src/data/setupPrices.ts.
   const showPackages = site.setupFeeFrom > 0;
-  const amounts: Record<string, string> = {
-    "{fee}": formatPrice(site.setupFeeFrom),
-    "{zone}": formatPrice(packagePrices.freeZoneLicenceFrom),
-    "{dubai}": formatPrice(packagePrices.dubaiFreeZoneLicenceFrom),
-    "{name}": formatPrice(packagePrices.tradeName),
-    "{etrader}": formatPrice(packagePrices.eTraderLicence),
-    "{chamber}": formatPrice(packagePrices.eTraderChamber),
-    "{govmain}": formatPrice(packagePrices.eTraderLicence + packagePrices.eTraderChamber),
-    "{rakez}": formatPrice(packagePrices.rakezBizStarter),
-    "{ejari}": formatPrice(packagePrices.ejariCentre),
-    "{chamberSimple}": formatPrice(packagePrices.chamberSimpleTrade),
-    "{chamberTrading}": `${formatPrice(packagePrices.chamberGeneralTradingFrom)} ${locale === "ar" ? "إلى" : "to"} ${formatPrice(packagePrices.chamberGeneralTradingTo)}`,
+  const isAr = locale === "ar";
+  const fee = formatPrice(site.setupFeeFrom);
+  const money = (text: string) => text.replaceAll("{fee}", fee);
+  const say = (text: string | { en: string; ar: string }) =>
+    typeof text === "string" ? text : pick(locale, text.en, text.ar);
+
+  /** "from AED 4,444 a year" or "ابتداءً من 4,444 درهماً سنوياً". */
+  const priceText = (row: PriceRow) => {
+    if (row.amount === null) return copy.setByActivity;
+    const usd = row.currency === "USD";
+    const figure = Array.isArray(row.amount)
+      ? `${formatPrice(row.amount[0])} ${isAr ? "إلى" : "to"} ${formatPrice(row.amount[1])}`
+      : formatPrice(row.amount);
+    const period = {
+      year: isAr ? " سنوياً" : " a year",
+      "first-year": isAr ? " للسنة الأولى" : " first year",
+      "two-years": isAr ? " لسنتين" : " for 2 years",
+    };
+    const tail = row.per ? period[row.per] : "";
+    if (isAr) return `${row.from ? "ابتداءً من " : ""}${figure} ${usd ? "دولار" : "درهم"}${tail}`;
+    return `${row.from ? "from " : ""}${usd ? "USD" : "AED"} ${figure}${tail}`;
   };
-  const money = (text: string) =>
-    Object.entries(amounts).reduce((result, [token, value]) => result.replaceAll(token, value), text);
+  /** The small line under a name: package, visa count and note. */
+  const detailText = (row: PriceRow) =>
+    [
+      say(row.pkg),
+      row.visa === 0 ? copy.visaNone : row.visa === 1 ? copy.visaOne : "",
+      row.note ? say(row.note) : "",
+    ]
+      .filter(Boolean)
+      .join(isAr ? "، " : ", ");
+  const lowest = (rows: PriceRow[]) =>
+    Math.min(
+      ...rows.flatMap((row) =>
+        row.card && typeof row.amount === "number" && row.currency !== "USD" ? [row.amount] : [],
+      ),
+    );
+  const byPrice = (rows: PriceRow[]) =>
+    [...rows].sort((one, two) => {
+      // Dirham prices first, cheapest first; prices in dollars and "set by activity" last.
+      const value = (row: PriceRow) => {
+        if (row.amount === null) return Infinity;
+        const figure = Array.isArray(row.amount) ? row.amount[0] : row.amount;
+        return row.currency === "USD" ? 1e9 + figure : figure;
+      };
+      return value(one) - value(two);
+    });
+  const dubaiZoneLow = Math.min(
+    ...freeZonePrices.flatMap((row) =>
+      row.emirate === "dubai" && row.visa === 0 && typeof row.amount === "number" && row.per === "year" && row.amount > 10000
+        ? [row.amount]
+        : [],
+    ),
+  );
+  // One card for the mainland, one for the free zones, in the order of copy.packages.
+  const cards = [
+    { rows: byPrice(mainlandPrices.filter((row) => row.card)), low: lowest(mainlandPrices), extraRow: null },
+    {
+      rows: byPrice(freeZonePrices.filter((row) => row.card)),
+      low: lowest(freeZonePrices),
+      extraRow: {
+        label: copy.dubaiZonesLabel,
+        value: isAr ? `ابتداءً من ${formatPrice(dubaiZoneLow)} درهم سنوياً` : `from AED ${formatPrice(dubaiZoneLow)} a year`,
+      },
+    },
+  ];
+  const priceGroups = [
+    { title: copy.listFreeZones, rows: freeZonePrices },
+    { title: copy.listMainland, rows: mainlandPrices },
+  ];
 
   const faqItems = copy.faq.map((item) => ({
     question: fill(item.question),
@@ -270,50 +332,113 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
         </svg>
       </section>
 
-      {/* Packages: the lowest starting price for company formation only */}
+      {/* Prices: two summary cards, then the complete list by emirate */}
       {showPackages ? (
         <section id="packages" className="section bg-surface" aria-labelledby="packages-title">
           <div className="wrap">
             <Heading id="packages-title" title={copy.packagesTitle} text={copy.packagesSub} />
             <ul className="mt-10 grid gap-6 lg:grid-cols-2">
-              {copy.packages.map((item) => (
-                <li key={item.title} className="card flex flex-col p-6 shadow-card sm:p-8">
-                  <div className="flex items-center gap-4">
-                    <span aria-hidden="true" className="icon-tile">
-                      <Icon name={item.icon} size={24} />
-                    </span>
-                    <h3 className="text-2xl">{item.title}</h3>
-                  </div>
-                  <p className="mt-3 leading-relaxed text-muted">{item.forWho}</p>
+              {copy.packages.map((item, index) => {
+                const card = cards[index];
+                return (
+                  <li key={item.title} className="card flex flex-col p-6 shadow-card sm:p-8">
+                    <div className="flex items-center gap-4">
+                      <span aria-hidden="true" className="icon-tile">
+                        <Icon name={item.icon} size={24} />
+                      </span>
+                      <h3 className="text-2xl">{item.title}</h3>
+                    </div>
+                    <p className="mt-3 leading-relaxed text-muted">{item.forWho}</p>
 
-                  <p className="mt-6 text-sm font-semibold text-muted">{item.priceLabel}</p>
-                  <p className="package-price">{money(item.price)}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{money(item.priceNote)}</p>
+                    <p className="mt-6 text-sm font-semibold text-muted">{item.priceLabel}</p>
+                    <p className="package-price">
+                      {isAr ? `${formatPrice(card.low)} درهم` : `AED ${formatPrice(card.low)}`}
+                    </p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{money(item.priceNote)}</p>
 
-                  <dl className="quote-slip slip-marked mt-5 max-w-none!">
-                    {item.rows.map((row) => (
-                      <div key={row.label} className={row.strong ? "is-strong" : undefined}>
-                        <dt>{row.label}</dt>
-                        <dd>{money(row.value)}</dd>
+                    <dl className="quote-slip slip-marked mt-5 max-w-none!">
+                      {card.rows.map((row) => (
+                        <div
+                          key={row.name.en}
+                          className={row.amount === card.low ? "is-strong" : undefined}
+                        >
+                          <dt>{say(row.name)}</dt>
+                          <dd>{priceText(row)}</dd>
+                        </div>
+                      ))}
+                      {card.extraRow ? (
+                        <div>
+                          <dt>{card.extraRow.label}</dt>
+                          <dd>{card.extraRow.value}</dd>
+                        </div>
+                      ) : null}
+                      <div>
+                        <dt>{copy.feeLabel}</dt>
+                        <dd>{isAr ? `ابتداءً من ${fee} درهم` : `from AED ${fee}`}</dd>
                       </div>
-                    ))}
-                  </dl>
+                    </dl>
 
-                  <p className="mt-6 font-semibold">{copy.packagesIncludesTitle}</p>
-                  <CheckList items={item.includes} className="mt-3 text-sm" />
-                  <p className="mt-4 mb-6 text-sm leading-relaxed text-muted">{money(item.extra)}</p>
+                    <p className="mt-6 font-semibold">{copy.packagesIncludesTitle}</p>
+                    <CheckList items={item.includes} className="mt-3 text-sm" />
+                    <p className="mt-4 mb-6 text-sm leading-relaxed text-muted">{item.extra}</p>
 
-                  <WhatsAppButton
-                    locale={locale}
-                    variant="outline"
-                    message={money(item.message)}
-                    className="mt-auto w-full"
-                  >
-                    {item.cta}
-                  </WhatsAppButton>
-                </li>
-              ))}
+                    <WhatsAppButton
+                      locale={locale}
+                      variant="outline"
+                      message={item.message}
+                      className="mt-auto w-full"
+                    >
+                      {item.cta}
+                    </WhatsAppButton>
+                  </li>
+                );
+              })}
             </ul>
+
+            {/* The complete list: every authority we checked, by emirate */}
+            <div className="mx-auto mt-14 max-w-3xl text-center">
+              <h3 className="text-2xl">{copy.listTitle}</h3>
+              <p className="mt-3 leading-relaxed text-muted">{copy.listSub}</p>
+            </div>
+            <div className="mt-8 grid gap-6 lg:grid-cols-2 lg:items-start">
+              {priceGroups.map((group) => (
+                <div key={group.title} className="card p-5 shadow-card sm:p-7">
+                  <h4 className="text-xl">{group.title}</h4>
+                  {emirateOrder.map((emirate) => {
+                    const rows = byPrice(group.rows.filter((row) => row.emirate === emirate));
+                    if (rows.length === 0) return null;
+                    return (
+                      <div key={emirate} className="mt-5">
+                        <p className="eyebrow">{say(emirateNames[emirate])}</p>
+                        <ul className="price-list mt-2">
+                          {rows.map((row) => (
+                            <li key={row.name.en}>
+                              <div>
+                                <a
+                                  href={row.url}
+                                  target="_blank"
+                                  rel="noopener noreferrer nofollow"
+                                  className="font-semibold text-navy underline decoration-line underline-offset-4 hover:text-blue-ink"
+                                >
+                                  {say(row.name)}
+                                  <span className="sr-only"> ({copy.sourceLabel})</span>
+                                </a>
+                                <p className="mt-0.5 text-sm leading-relaxed text-muted">{detailText(row)}</p>
+                              </div>
+                              <p className="price-list-amount">{priceText(row)}</p>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+            <div className="card mx-auto mt-6 max-w-5xl p-5 sm:p-7">
+              <h4 className="text-lg">{copy.listNoPriceTitle}</h4>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{say(noPublishedPrice)}</p>
+            </div>
             <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted">
               {copy.packagesNote}
             </p>
