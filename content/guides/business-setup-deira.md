@@ -284,7 +284,7 @@ We are not a government office. We prepare and submit applications, and the auth
 3. We prepare the DET application and the trade name, and tell you which documents must be signed and attested and what the landlord must do for Ejari.
 4. After the licence, we prepare the Dubai Chamber, labour file and immigration file applications if you need them.
 
-We work the same way for owners in Al Qusais and Business Bay. Read [business setup in Al Qusais](/guides/business-setup-al-qusais) if you are comparing the two areas, see our [business setup service](/services/business-setup) and the overview of [business setup in the UAE](/business-setup-uae), or open the [contact page](/contact) to message us on WhatsApp.
+We work the same way for owners in Al Qusais and Business Bay. If your office will be in a tower, read [business setup in Business Bay](/guides/business-setup-business-bay). Read [business setup in Al Qusais](/guides/business-setup-al-qusais) if you are comparing the two areas, see our [business setup service](/services/business-setup) and the overview of [business setup in the UAE](/business-setup-uae), or open the [contact page](/contact) to message us on WhatsApp.
 
 <!-- faq -->
 
