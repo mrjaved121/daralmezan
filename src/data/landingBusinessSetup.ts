@@ -50,7 +50,8 @@ export type LandingCopy = {
   pageName: string;
 
   /* Top of the page */
-  eyebrow: string;
+  /** One short line above the main heading that gives a visitor a reason to stop and read. No price and no promise of a result. */
+  heroHook: string;
   /** The main heading (H1). */
   heroTitle: string;
   /** The last word or words of `heroTitle`, shown in gold. */
@@ -153,11 +154,11 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "Start a mainland, free zone or offshore company in Dubai. Steps, documents and licence types explained. Free consultation from our Dubai office.",
     pageName: "Business setup in Dubai",
 
-    eyebrow: "Mainland · Free Zone · Offshore",
+    heroHook: "Before you pay for a trade licence, read this",
     heroTitle: "Business Setup in Dubai, Made Simple",
     heroMark: "Made Simple",
     heroSub:
-      "Mainland, free zone or offshore: we explain your options in plain words and handle the paperwork, from our office in Dubai.",
+      "The wrong company type can limit where you trade and how many visas you get. Tell us your idea, and get a clear answer in one free consultation.",
     heroTrust: [
       { icon: "headset", text: "Free consultation" },
       { icon: "mapPin", text: "Office in Dubai" },
@@ -600,11 +601,11 @@ export const landingBusinessSetup: Record<"en" | "ar", LandingCopy> = {
       "أسّس شركتك في البر الرئيسي أو منطقة حرة أو أوفشور في دبي. الخطوات والمستندات وأنواع الرخص بشرح واضح، واستشارة مجانية من مكتبنا في دبي.",
     pageName: "تأسيس الشركات في دبي",
 
-    eyebrow: "بر رئيسي · منطقة حرة · أوفشور",
+    heroHook: "قبل أن تدفع مقابل رخصة تجارية، اقرأ هذا أولاً",
     heroTitle: "تأسيس شركتك في دبي بكل سهولة",
     heroMark: "بكل سهولة",
     heroSub:
-      "البر الرئيسي أو المنطقة الحرة أو أوفشور: نشرح لك خياراتك بكلمات بسيطة ونتولّى المعاملات، من مكتبنا في دبي.",
+      "نوع الشركة غير المناسب قد يحدّ من مكان تجارتك ومن عدد التأشيرات التي تحصل عليها. أخبرنا بفكرتك، واحصل على جواب واضح في استشارة مجانية واحدة.",
     heroTrust: [
       { icon: "headset", text: "استشارة مجانية" },
       { icon: "mapPin", text: "مكتبنا في دبي" },

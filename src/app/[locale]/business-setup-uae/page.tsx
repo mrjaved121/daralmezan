@@ -143,10 +143,14 @@ export default async function BusinessSetupLandingPage({ params }: Props) {
 
         {/* Phones: text, form, then the three promises. Wide screens: text and promises left, form right. */}
         <div className="wrap grid gap-x-12 gap-y-8 pt-10 pb-20 lg:grid-cols-[minmax(0,1fr)_27rem] lg:grid-rows-[1fr_auto] lg:pt-16 lg:pb-28">
-          <div className="lg:self-end">
-            <p className="flex items-center gap-4 text-sm font-bold tracking-[0.25em] uppercase rtl:tracking-normal">
-              {copy.eyebrow}
-              <span aria-hidden="true" className="h-0.5 w-14 shrink-0 rounded-full bg-gold" />
+          <div className="lg:self-center">
+            {/* The hook: one line that gives a visitor a reason to stop. The dot pulses unless the visitor asked for less motion. */}
+            <p className="inline-flex items-center gap-3 rounded-full bg-white/10 py-2 ps-3.5 pe-5 text-base leading-snug font-bold text-white ring-1 ring-gold-bright/60 backdrop-blur-sm sm:text-lg">
+              <span aria-hidden="true" className="relative flex size-3 shrink-0">
+                <span className="absolute inline-flex size-full rounded-full bg-gold-bright opacity-75 motion-safe:animate-ping" />
+                <span className="relative inline-flex size-3 rounded-full bg-gold-bright" />
+              </span>
+              {copy.heroHook}
             </p>
             <h1 id="hero-title" className="h-hero mt-5 max-w-xl lg:text-[3.5rem]">
               <HeroTitle title={copy.heroTitle} mark={copy.heroMark} />
