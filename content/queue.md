@@ -53,12 +53,18 @@ never write or suggest an office, branch or address in that area.
 Search Console keywords (owner approved, 20 December 2026, 19:16): the item S1 in the
 section "From Search Console" (S2 moved to "Busy Dubai areas" as A6) have no KD number and are still approved, because Google already
 shows the site for these searches. They are the only exception to the two rules above (no number,
-order): they are written right after the "Busy Dubai areas" items, one per day, and then the under-30 list continues in its order.
+order): S1 is written next (owner, 21 December 2026, 10:51: the attestation guide was promised for 21 December and was pushed back by the area guides), then the remaining "Busy Dubai areas" items continue, one per day, and then the under-30 list in its order.
 
 ## Queue
 - [x] A. establishment card dubai — pro-services — file: establishment-card-dubai.
 - [x] B. labour card dubai — employment-visa — file: labour-card-dubai.
 - [x] 1. (KD 0) business setup dubai — business-setup — file: business-setup-dubai. A comparison guide: mainland vs free zone vs offshore, who each one suits, steps and documents. The site already has /business-setup-uae and /services/business-setup, so do not repeat them; link to both.
+### From Search Console: real searches where the site already shows (owner approved, 20 December 2026)
+
+This item is written next, before the remaining "Busy Dubai areas" items (owner, 21 December 2026, 10:51). Google already shows bizzaxiss.com for these searches at position 50 to 100 , so a page that answers them exactly is the fastest way up. No keyword difficulty number is needed for this section. One item per day, like any other item.
+
+- [ ] S1. mofa attestation charges in dubai — certificate-attestation — file: mofa-attestation-charges-dubai. Also: marriage certificate attestation uae price, degree certificate attestation in dubai price, mofa attestation fee for marriage certificate, mofa attestation services dubai. Fees and steps only from the Ministry of Foreign Affairs service pages opened now; show personal and commercial documents separately if MOFA does. Link to /services/certificate-attestation.
+
 ### Busy Dubai areas (owner, 20 December 2026, 20:16): write these first, in this order
 Competitors that rank for these searches (checked 20 December 2026): Flyingcolour and Shuraa area
 pages of about 700 to 1,450 words with no official sources, directory listings (HiDubai,
@@ -72,12 +78,6 @@ official fees with the date checked, and the honest office statement above. Do n
 - [ ] A6 (was S2). typing center bur dubai — typing-document-clearing — file: typing-center-bur-dubai. Also: al quoz typing center, typing center near me dubai. Same approach as /guides/typing-center-al-qusais, with the Amer, MOHRE, DLD and ICP centres for Bur Dubai and Al Quoz taken from the official lists. Do not copy that guide: write what is different in these areas, and link to it and to /guides/typing-center-dubai.
 - [ ] A7. typing center karama — typing-document-clearing — file: typing-center-karama. Also: typing center karama dubai, typing center al karama, visa typing center karama, typing center near karama post office. Same approach as A1, for Al Karama. If A6 (Bur Dubai) is live, link to it and write only what is different in Karama.
 - [ ] A8 (was L3). (local, competition high) ejari al qusais — municipality-services — file: ejari-al-qusais. Also: ejari registration al qusais, ejari center al qusais. Ejari for a home or an office in Al Qusais: who registers, documents, official fees, the online ways (Dubai REST, DLD), the trustee centres from DLD's own list, renewal and cancellation, common rejections. If /guides/ejari-registration-dubai exists, link to it and do not repeat it.
-### From Search Console: real searches where the site already shows (owner approved, 20 December 2026)
-
-These come right after the "Busy Dubai areas" section. Google already shows bizzaxiss.com for these searches at position 50 to 100 , so a page that answers them exactly is the fastest way up. No keyword difficulty number is needed for this section. One item per day, like any other item.
-
-- [ ] S1. mofa attestation charges in dubai — certificate-attestation — file: mofa-attestation-charges-dubai. Also: marriage certificate attestation uae price, degree certificate attestation in dubai price, mofa attestation fee for marriage certificate, mofa attestation services dubai. Fees and steps only from the Ministry of Foreign Affairs service pages opened now; show personal and commercial documents separately if MOFA does. Link to /services/certificate-attestation.
-
 ### All Dubai, difficulty under 30, easiest first (owner, 20 December 2026)
 - [ ] 5. (KD 0) instant license dubai — business-setup — file: instant-license-dubai. Also: online trade license dubai. Who can get the DET instant licence, limits, steps, what is still needed afterwards.
 - [ ] 10. (KD 0) technical services license cost in dubai — business-setup — file: technical-services-license-dubai. Also: technical services license in dubai, technical services license activities in dubai. AC, plumbing, electrical and maintenance activities, approvals, what the cost is made of.
