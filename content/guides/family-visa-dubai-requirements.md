@@ -99,7 +99,7 @@ MOFA lists its fee for personal documents as AED 150 per document.
 
 If the certificate is not in Arabic, it also needs a **legal translation** by a translator licensed in the UAE. Some applications accept English documents, but a marriage certificate is normally asked for in Arabic or with a legal Arabic translation.
 
-Start this early. Attestation in the home country is the slowest step in the whole family visa process, and nothing else can be submitted without it. We handle [certificate attestation](/services/certificate-attestation) and [legal translation](/services/legal-translation) as part of the same file.
+Start this early. Attestation in the home country is the slowest step in the whole family visa process, and nothing else can be submitted without it. For the fees, see our guide to [MOFA attestation charges in Dubai](/guides/mofa-attestation-charges-dubai). We handle [certificate attestation](/services/certificate-attestation) and [legal translation](/services/legal-translation) as part of the same file.
 
 ## Family visa process in Dubai, step by step
 

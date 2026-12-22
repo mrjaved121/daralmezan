@@ -63,7 +63,7 @@ order): S1 is written next (owner, 21 December 2026, 10:51: the attestation guid
 
 This item is written next, before the remaining "Busy Dubai areas" items (owner, 21 December 2026, 10:51). Google already shows bizzaxiss.com for these searches at position 50 to 100 , so a page that answers them exactly is the fastest way up. No keyword difficulty number is needed for this section. One item per day, like any other item.
 
-- [ ] S1. mofa attestation charges in dubai — certificate-attestation — file: mofa-attestation-charges-dubai. Also: marriage certificate attestation uae price, degree certificate attestation in dubai price, mofa attestation fee for marriage certificate, mofa attestation services dubai. Fees and steps only from the Ministry of Foreign Affairs service pages opened now; show personal and commercial documents separately if MOFA does. Link to /services/certificate-attestation.
+- [x] S1. mofa attestation charges in dubai — certificate-attestation — file: mofa-attestation-charges-dubai. Also: marriage certificate attestation uae price, degree certificate attestation in dubai price, mofa attestation fee for marriage certificate, mofa attestation services dubai. Fees and steps only from the Ministry of Foreign Affairs service pages opened now; show personal and commercial documents separately if MOFA does. Link to /services/certificate-attestation.
 
 ### Busy Dubai areas (owner, 20 December 2026, 20:16): write these first, in this order
 Competitors that rank for these searches (checked 20 December 2026): Flyingcolour and Shuraa area
@@ -160,6 +160,7 @@ new guides. Work them into the guide the next time it is updated:
 - pro services in dubai, best pro services in dubai: /guides/pro-services-dubai
 
 ## Done notes
+S1. 2026-12-22 – https://bizzaxiss.com/en/guides/mofa-attestation-charges-dubai (competitors checked: blog.wego.com about 875 words, takweenadvisory.ae about 3,300 but a PRO services page, bayut.com about 1,400, propertyfinder.ae about 1,100, egsh.ae about 4,000; MOFA's fees guide page and verify.mofa.gov.ae did not load, fees taken from MOFA's live questions page)
 A4. 2026-12-21 – https://bizzaxiss.com/en/guides/business-setup-business-bay (competitors checked: startanybusiness.ae about 400 words, flyingcolour.net about 400, filings.ae about 2,100, shuraa.com about 600, arnifi.com about 1,950)
 A1. 2026-12-20 – https://bizzaxiss.com/en/guides/typing-center-al-twar (written for households; GDRFA site did not load, so no Amer centres named: recheck and add)
 A2. 2026-12-20 – https://bizzaxiss.com/en/guides/typing-center-deira (GDRFA site did not load, so no Amer centres named: recheck and add)

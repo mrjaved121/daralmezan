@@ -94,7 +94,7 @@ Attestation is the proof that a document is real, so that another country accept
 
 **For a document issued in the UAE** that will be used abroad, the chain runs the other way: the UAE issuing authority, then MOFA, then the embassy of the country where it will be used.
 
-MOFA publishes its attestation fees: **AED 150** for a personal document, such as a birth, marriage or education certificate, and **AED 2,000** for a commercial document. MOFA notes that a commercial contract can count as more than one document. Commercial invoices have their own fee scale and are handled in MOFA's electronic system.
+MOFA publishes its attestation fees: **AED 150** for a personal document, such as a birth, marriage or education certificate, and **AED 2,000** for a commercial document. MOFA notes that a commercial contract can count as more than one document. Commercial invoices have their own fee scale and are handled in MOFA's electronic system. Our guide to [MOFA attestation charges in Dubai](/guides/mofa-attestation-charges-dubai) lists every fee and the courier prices.
 
 These are only the MOFA fees. Home-country attestation, embassy fees, courier and the office's service fee are extra. Choosing the wrong category, personal or commercial, changes the fee and can get the request returned, so say clearly what the document is and why you need it.
 
