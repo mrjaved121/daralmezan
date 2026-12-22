@@ -55,6 +55,27 @@ section "From Search Console" (S2 moved to "Busy Dubai areas" as A6) have no KD 
 shows the site for these searches. They are the only exception to the two rules above (no number,
 order): S1 is written next (owner, 21 December 2026, 10:51: the attestation guide was promised for 21 December and was pushed back by the area guides), then the remaining "Busy Dubai areas" items continue, one per day, and then the under-30 list in its order.
 
+Owner's keyword list of 22 December 2026 (owner, in chat, 22 December 2026: "i want to get ranking in
+alqusais alnahda dubai and all other crowded areas Diera dubai also", then a list of 28 area keywords
+with "use these keywords and generate the posts and que them"): every item marked W, P, F or V below
+comes from that list and is approved by the owner himself as a local Dubai area keyword. They have no
+KD number; they are long area phrases, so the line says "local, competition not measured". Keywords
+with the same intent are joined into one item. Order: the Al Qusais, Al Nahda and Deira items are
+written first, then the other busy areas, then the measured under-30 list. One guide a day.
+Rules for every W, P, F and V item, on top of the "Local" rules further down:
+- BizzAxiss has one office (Sharjah Islamic Building, Office 209-2, Al Qusais 2, near Al Tawar Center).
+  For any other area say plainly that BizzAxiss serves it from that office, by WhatsApp or a visit.
+  Never write or suggest an office, branch or address in that area.
+- The owner's phrases contain "best", "fast", "affordable", "low-cost", "same-day" and "dedicated".
+  Target the search without making the claim: no "best", no promised time, no price that the site
+  does not state (GUIDE-RULES 5 and 10). A free zone's prices come only from its own price page.
+- The rules of a federal service (WPS, work permits, labour contracts, Emirates ID) are the same in
+  every area. Do not rewrite /guides/wps-uae-wage-protection-system or another all-Dubai guide with
+  the area name swapped: link to it, and fill the guide with what is local, from official pages
+  opened in the run (the area's kind of companies, mainland or free zone, the authority's centres on
+  its own list, stations and roads from RTA). If there is not enough official local detail for 2,500
+  useful words, skip the item with a Done note instead of padding.
+
 ## Queue
 - [x] A. establishment card dubai — pro-services — file: establishment-card-dubai.
 - [x] B. labour card dubai — employment-visa — file: labour-card-dubai.
@@ -65,7 +86,14 @@ This item is written next, before the remaining "Busy Dubai areas" items (owner,
 
 - [x] S1. mofa attestation charges in dubai — certificate-attestation — file: mofa-attestation-charges-dubai. Also: marriage certificate attestation uae price, degree certificate attestation in dubai price, mofa attestation fee for marriage certificate, mofa attestation services dubai. Fees and steps only from the Ministry of Foreign Affairs service pages opened now; show personal and commercial documents separately if MOFA does. Link to /services/certificate-attestation.
 
-### Busy Dubai areas (owner, 20 December 2026, 20:16): write these first, in this order
+### Al Qusais, Al Nahda and Deira first (owner, 22 December 2026): write these before the other areas
+- [ ] A8 (was L3). (local, competition high) ejari al qusais — municipality-services — file: ejari-al-qusais. Also: ejari registration al qusais, ejari center al qusais, ejari al nahda dubai (owner, 22 Dec: cover Al Nahda too). Ejari for a home or an office in Al Qusais: who registers, documents, official fees, the online ways (Dubai REST, DLD), the trustee centres from DLD's own list, renewal and cancellation, common rejections. If /guides/ejari-registration-dubai exists, link to it and do not repeat it.
+- [ ] W1. (local, competition not measured) wps services al qusais industrial area — wps-payroll — file: wps-services-al-qusais. Also: monthly WPS processing company in Al Qusais Industrial Area, wps al qusais. Monthly salary files for workshops, warehouses and contracting firms in Al Qusais Industrial Area 1 to 5: who must use WPS, the monthly steps and dates, what a processing office does and does not do, MOHRE's penalties from the official page. This is the office's own area: say how to reach the office from the industrial area (RTA only). Link to /guides/wps-uae-wage-protection-system and /wps-salary-processing-dubai and do not repeat them.
+- [ ] V1. (local, competition not measured) labour contract typing al qusais — typing-document-clearing — file: labour-contract-typing-al-qusais. Also: MOHRE labor contract typing center in Al Qusais, mohre typing center al qusais. Job offer, labour contract and work permit typing for Al Qusais companies: what MOHRE asks for, the fees MOHRE lists, the approved business service centre(s) for the area from MOHRE's own list, what can be done online. Link to /guides/labour-card-dubai and /guides/typing-center-al-qusais and do not repeat them.
+- [ ] P1. (local, competition not measured) trade license renewal deira — business-setup — file: trade-license-renewal-deira. Also: fast trade license renewal in Deira Dubai. Renewing a DET licence for a Deira shop or trading office: Ejari first, DET steps and fees from the official page, late renewal, what happens to visas and the establishment card. Give DET's own stated time; promise no time. If /guides/renew-trade-license-dubai is live, link to it and write only what is local.
+- [ ] P2. (local, competition not measured) document clearing services al rigga — typing-document-clearing — file: document-clearing-al-rigga-port-saeed. Also: document clearing services near Al Rigga and Port Saeed, document clearing port saeed. For offices, travel and cargo companies around Al Rigga, Al Muraqqabat and Port Saeed: which authority handles which paper, official fees, stations from RTA. Do not copy /guides/typing-center-deira or /guides/document-clearing-services-dubai; link to both.
+
+### Busy Dubai areas (owner, 20 December 2026, 20:16): written after the Al Qusais, Al Nahda and Deira section above
 Competitors that rank for these searches (checked 20 December 2026): Flyingcolour and Shuraa area
 pages of about 700 to 1,450 words with no official sources, directory listings (HiDubai,
 YellowPages-UAE) and Google Business Profiles. Beat them with local detail from official lists,
@@ -77,7 +105,29 @@ official fees with the date checked, and the honest office statement above. Do n
 - [ ] A5. typing center business bay — typing-document-clearing — file: typing-center-business-bay. Also: typing center near business bay metro station, typing center dubai business bay, ejari typing center business bay, amer typing center business bay. Same approach as A1, for Business Bay. Link to A1 if live, to /guides/typing-center-al-qusais and /guides/typing-center-dubai.
 - [ ] A6 (was S2). typing center bur dubai — typing-document-clearing — file: typing-center-bur-dubai. Also: al quoz typing center, typing center near me dubai. Same approach as /guides/typing-center-al-qusais, with the Amer, MOHRE, DLD and ICP centres for Bur Dubai and Al Quoz taken from the official lists. Do not copy that guide: write what is different in these areas, and link to it and to /guides/typing-center-dubai.
 - [ ] A7. typing center karama — typing-document-clearing — file: typing-center-karama. Also: typing center karama dubai, typing center al karama, visa typing center karama, typing center near karama post office. Same approach as A1, for Al Karama. If A6 (Bur Dubai) is live, link to it and write only what is different in Karama.
-- [ ] A8 (was L3). (local, competition high) ejari al qusais — municipality-services — file: ejari-al-qusais. Also: ejari registration al qusais, ejari center al qusais. Ejari for a home or an office in Al Qusais: who registers, documents, official fees, the online ways (Dubai REST, DLD), the trustee centres from DLD's own list, renewal and cancellation, common rejections. If /guides/ejari-registration-dubai exists, link to it and do not repeat it.
+### Owner's keyword list of 22 December 2026: other busy areas (after the items above, before the under-30 list)
+- [ ] W2. (local, competition not measured) how to avoid wps fines in dubai — wps-payroll — file: wps-fines-dubai. Also: how to avoid WPS fines in Dubai for contracting companies, wps penalties dubai. Only the penalties and how a company avoids them: late and unpaid salary steps from MOHRE and the published resolution, what contracting companies with site labour get wrong, a monthly checklist. Link to /guides/wps-uae-wage-protection-system and do not repeat its basics.
+- [ ] P3. (local, competition not measured) pro services business bay — pro-services — file: pro-services-business-bay. Also: corporate PRO services in Business Bay Dubai. What a PRO does for an office-tower company in Business Bay: licence, labour and immigration files, renewals calendar. Link to /guides/pro-services-dubai and /guides/business-setup-business-bay; write only what is local.
+- [ ] W3. (local, competition not measured) wps registration al quoz — wps-payroll — file: wps-registration-al-quoz. Also: WPS registration services in Al Quoz. Registering a company in WPS for Al Quoz workshops, warehouses and showrooms (Al Quoz Industrial Areas 1 to 4): steps, bank or exchange house agent, first salary file.
+- [ ] V2. (local, competition not measured) employment visa al quoz — employment-visa — file: employment-visa-al-quoz. Also: bulk employment visa processing Al Quoz. Hiring many workers at once for an Al Quoz company: quota, work permits, entry permits, medical test and Emirates ID in batches, fees from MOHRE and GDRFA Dubai pages. Link to /guides/employment-visa-dubai.
+- [ ] P4. (local, competition not measured) pro services bur dubai — pro-services — file: pro-services-bur-dubai. Also: dedicated PRO officer for companies in Bur Dubai. In-house PRO or an outside PRO office for a Bur Dubai company, what each handles, official centres for the area from the authorities' lists. If /guides/typing-center-bur-dubai is live, link to it.
+- [ ] V3. (local, competition not measured) family visa typing oud metha — family-visa — file: family-visa-typing-oud-metha. Also: family visa typing and PRO services near Oud Metha. Family visa file for residents of Oud Metha, Umm Hurair and Al Karama: documents, fees from GDRFA Dubai, medical and Emirates ID points from the official lists. Link to /guides/family-visa-dubai-requirements.
+- [ ] P5. (local, competition not measured) ejari and trade license renewal al garhoud — municipality-services — file: ejari-trade-license-renewal-al-garhoud. Also: Ejari and trade license renewal services Al Garhoud. The two renewals a Garhoud office does every year, in the right order, with DLD and DET fees.
+- [ ] P6. (local, competition not measured) license amendment sheikh zayed road — business-setup — file: license-amendment-sheikh-zayed-road. Also: DET mainland license amendment services Sheikh Zayed Road. Changing a licence (name, activity, partner, manager, address) for a company in a Sheikh Zayed Road tower: DET steps and fees. If /guides/add-activities-trade-license-dubai is live, link to it.
+- [ ] P7. (local, competition not measured) establishment card renewal al barsha — pro-services — file: establishment-card-renewal-al-barsha. Also: company immigration card renewal Al Barsha 1. Renewing the GDRFA Dubai establishment (immigration) card for an Al Barsha company. Link to /guides/establishment-card-dubai and write only what is local.
+- [ ] P8. (local, competition not measured) pro services downtown dubai — pro-services — file: pro-services-downtown-dubai. Also: affordable monthly PRO packages for SMEs in Downtown Dubai, monthly pro packages dubai. How a monthly PRO package is built (what is included, government fees outside it, what to ask). No prices: the site states none for PRO work.
+- [ ] W4. (local, competition not measured) wps payroll dubai investment park — wps-payroll — file: wps-payroll-dubai-investment-park. Also: MOHRE WPS payroll setup Dubai Investment Park (DIP). WPS setup for DIP factories and warehouses.
+- [ ] V4. (local, competition not measured) visa quota increase dubai investment park — employment-visa — file: visa-quota-increase-dubai-investment-park. Also: company visa quota increase services Dubai Investment Park. How a mainland company asks MOHRE for more quota, what MOHRE looks at, documents, fees from the official page.
+- [ ] W5. (local, competition not measured) wps payroll jebel ali industrial area — wps-payroll — file: wps-payroll-jebel-ali. Also: corporate payroll and WPS services Jebel Ali Industrial Area. Say clearly which Jebel Ali companies are mainland (MOHRE and WPS) and which are in the free zone (JAFZA's own rules, from JAFZA's own page).
+- [ ] V5. (local, competition not measured) emirates id and medical typing jebel ali — emirates-id — file: emirates-id-medical-typing-jebel-ali. Also: Emirates ID and medical typing for corporate staff Jebel Ali. Medical fitness test and Emirates ID for a company's staff in Jebel Ali: ICP fees, Dubai Health centres from the official list, group handling.
+- [ ] W6. (local, competition not measured) wps services ras al khor — wps-payroll — file: wps-services-ras-al-khor. Also: WPS compliance and salary transfer agents Ras Al Khor.
+- [ ] W7. (local, competition not measured) wps for factories dubai industrial city — wps-payroll — file: wps-dubai-industrial-city. Also: WPS service provider for factories in Dubai Industrial City (DIC). Do not use the word "best".
+- [ ] V6. (local, competition not measured) investor visa business bay — pro-services — file: investor-visa-business-bay. Also: investor and partner visa services Business Bay. If /guides/investor-visa-dubai is live, link to it and write only what is local.
+- [ ] F1. (local, competition not measured) dmcc company formation jlt — business-setup — file: dmcc-company-formation-jlt. Also: low-cost free zone company formation JLT DMCC. Only DMCC's own price and steps pages opened in the run, with the date. Do not call it low-cost: show the prices and let the reader judge.
+- [ ] F2. (local, competition not measured) ecommerce license meydan free zone — business-setup — file: ecommerce-license-meydan-free-zone. Also: e-commerce license setup in Meydan Free Zone. Only Meydan Free Zone's own pages. If /guides/meydan-free-zone-license-cost or /guides/ecommerce-license-dubai is live, link to it and do not repeat it.
+- [ ] F3. (local, competition not measured) business setup dubai silicon oasis — business-setup — file: business-setup-dubai-silicon-oasis. Also: tech startup business setup Dubai Silicon Oasis (DSO). Only the free zone's own pages.
+- [ ] F4. (local, competition not measured) logistics company formation dubai south — business-setup — file: logistics-company-dubai-south. Also: logistics company formation in Dubai South. Only Dubai South's own pages. Link to /guides/dubai-south-business-hub-free-zone and do not repeat it.
+- [ ] F5. (local, competition not measured) trading company setup dafza — business-setup — file: trading-company-setup-dafza. Also: trading company setup in DAFZA Dubai. Only DAFZA's own pages.
 ### All Dubai, difficulty under 30, easiest first (owner, 20 December 2026)
 - [ ] 5. (KD 0) instant license dubai — business-setup — file: instant-license-dubai. Also: online trade license dubai. Who can get the DET instant licence, limits, steps, what is still needed afterwards.
 - [ ] 10. (KD 0) technical services license cost in dubai — business-setup — file: technical-services-license-dubai. Also: technical services license in dubai, technical services license activities in dubai. AC, plumbing, electrical and maintenance activities, approvals, what the cost is made of.
@@ -151,6 +201,11 @@ to the queue when he wants it.
 - family visa dubai requirements: /guides/family-visa-dubai-requirements
 - visa cancellation dubai: /guides/visa-cancellation-dubai
 - WPS: /guides/wps-uae-wage-protection-system
+
+Keywords from the owner's list of 22 December 2026 whose guide is already live (not new guides; work
+them into the guide the next time it is updated):
+- mainland business setup consultants in business bay: /guides/business-setup-business-bay
+- llc company formation consultants in deira dubai: /guides/business-setup-deira
 
 Keywords from the owner's sheet of 19 December 2026 whose guide is already live. They are not
 new guides. Work them into the guide the next time it is updated:
