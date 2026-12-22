@@ -79,17 +79,23 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 
   "pro-services": {
     aboutEn:
-      "A PRO (Public Relations Officer) handles a company's government paperwork. This includes visas, labour files, licence renewals and approvals. We act as your PRO. We go to the offices, submit the papers and follow up until the job is done.",
+      "A PRO (Public Relations Officer) handles a company's government paperwork. This includes visas, labour files, licence renewals and approvals. We act as your PRO. We go to the offices, submit the papers and follow up until the job is done. Use us for one job, or for all the renewals of your company through the year. Send your trade licence on WhatsApp and we reply with the documents we need and the full price in writing before you pay.",
     aboutAr:
-      "مندوب العلاقات العامة (المعقّب) هو من ينجز معاملات الشركة لدى الجهات الحكومية، مثل التأشيرات وملفات العمل وتجديد الرخص والموافقات. نقوم نحن بهذا الدور عنك: نراجع الجهات، ونقدّم الأوراق، ونتابع حتى تنتهي المعاملة.",
+      "مندوب العلاقات العامة (المعقّب) هو من ينجز معاملات الشركة لدى الجهات الحكومية، مثل التأشيرات وملفات العمل وتجديد الرخص والموافقات. نقوم نحن بهذا الدور عنك: نراجع الجهات، ونقدّم الأوراق، ونتابع حتى تنتهي المعاملة. يمكنك الاستعانة بنا لمعاملة واحدة، أو لجميع تجديدات شركتك على مدار السنة. أرسل رخصتك التجارية عبر واتساب، ونردّ عليك بالمستندات المطلوبة والسعر الكامل مكتوباً قبل أن تدفع.",
     whoForEn: [
+      "Contracting and technical services companies that renew labour cards and staff visas through the year",
+      "Cleaning companies that want one monthly arrangement for visas, labour files and salary files",
+      "Restaurants, cafés, salons and laundries renewing a trade licence and staff visas",
+      "Transport and trading companies with a licence renewal coming up",
       "Small companies with no PRO of their own",
-      "Busy owners who cannot spend days at government offices",
       "Companies that need one-time help with an approval",
     ],
     whoForAr: [
+      "شركات المقاولات والخدمات الفنية التي تجدّد بطاقات العمل وإقامات الموظفين على مدار السنة",
+      "شركات التنظيف التي تريد ترتيباً شهرياً واحداً للإقامات وملفات العمل وملفات الرواتب",
+      "المطاعم والمقاهي والصالونات والمغاسل التي تجدّد الرخصة التجارية وإقامات الموظفين",
+      "شركات النقل والشركات التجارية التي اقترب موعد تجديد رخصتها",
       "الشركات الصغيرة التي ليس لديها معقّب خاص",
-      "أصحاب الأعمال المشغولون الذين لا يملكون وقتاً لمراجعة الجهات الحكومية",
       "الشركات التي تحتاج مساعدة لمرة واحدة في موافقة معيّنة",
     ],
     stepsEn: [
@@ -119,6 +125,24 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         aEn: "For most work, no. Some steps need the owner in person, such as a signature or fingerprints. We tell you before we start.",
         qAr: "هل يجب أن أحضر معكم إلى الجهة الحكومية؟",
         aAr: "في معظم المعاملات لا. بعض الخطوات تتطلب حضور المالك شخصياً، مثل التوقيع أو البصمة. نخبرك بذلك قبل البدء.",
+      },
+      {
+        qEn: "How do I get a price for PRO work?",
+        aEn: "Send us your trade licence on WhatsApp and tell us the job. We reply with the documents we need and the full price in writing. The government fees are shown separately from our fee, and you see the price before you pay anything.",
+        qAr: "كيف أحصل على سعر لمعاملات التعقيب؟",
+        aAr: "أرسل لنا رخصتك التجارية عبر واتساب وأخبرنا بالمعاملة المطلوبة. نردّ عليك بالمستندات المطلوبة والسعر الكامل مكتوباً. نعرض الرسوم الحكومية منفصلة عن رسومنا، وترى السعر قبل أن تدفع أي مبلغ.",
+      },
+      {
+        qEn: "Can you look after all our renewals through the year?",
+        aEn: "Yes. Send us the expiry dates of your trade licence, tenancy contract (Ejari), establishment card and staff visas. We keep the dates on your file and message you before each one. Every job is still priced in writing before it starts.",
+        qAr: "هل يمكنكم متابعة جميع تجديدات شركتنا على مدار السنة؟",
+        aAr: "نعم. أرسل لنا تواريخ انتهاء الرخصة التجارية وعقد الإيجار (إيجاري) وبطاقة المنشأة وإقامات الموظفين. نحفظ التواريخ في ملفك ونراسلك قبل كل موعد. ومع ذلك نرسل سعر كل معاملة مكتوباً قبل البدء بها.",
+      },
+      {
+        qEn: "What does a PRO usually handle for a contracting, cleaning or restaurant company?",
+        aEn: "Mostly the same yearly list: the trade licence renewal, the tenancy contract (Ejari), the establishment card, work permits and labour contracts, staff visas and Emirates IDs, and the monthly salary file. Some activities also need an approval from another authority. We tell you which one before we start.",
+        qAr: "ما المعاملات التي يتولاها المعقّب عادةً لشركة مقاولات أو تنظيف أو لمطعم؟",
+        aAr: "القائمة السنوية متشابهة في الغالب: تجديد الرخصة التجارية، وعقد الإيجار (إيجاري)، وبطاقة المنشأة، وتصاريح وعقود العمل، وإقامات الموظفين وهوياتهم، وملف الرواتب الشهري. بعض الأنشطة تحتاج أيضاً إلى موافقة من جهة أخرى، ونخبرك بها قبل البدء.",
       },
     ],
   },
@@ -260,15 +284,21 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 
   "employment-visa": {
     aboutEn:
-      "A company must sponsor each worker it hires. The process has several steps: work permit, entry permit, medical test, Emirates ID and the residence visa. We handle each step and tell you when the employee needs to be present.",
+      "A company must sponsor each worker it hires. The process has several steps: work permit, entry permit, medical test, Emirates ID and the residence visa. We handle each step and tell you when the employee needs to be present. If you are hiring several workers at once, send the whole list in one message and we plan the steps for the group. You get the full price in writing before you pay.",
     aboutAr:
-      "على الشركة كفالة كل موظف تعيّنه. تمرّ المعاملة بعدة خطوات: تصريح العمل، إذن الدخول، الفحص الطبي، الهوية الإماراتية، ثم الإقامة. نتولى كل خطوة ونخبرك متى يلزم حضور الموظف.",
+      "على الشركة كفالة كل موظف تعيّنه. تمرّ المعاملة بعدة خطوات: تصريح العمل، إذن الدخول، الفحص الطبي، الهوية الإماراتية، ثم الإقامة. نتولى كل خطوة ونخبرك متى يلزم حضور الموظف. إذا كنت توظّف عدة عمال دفعة واحدة، أرسل القائمة كاملة في رسالة واحدة ونرتّب الخطوات للمجموعة كلها. يصلك السعر الكامل مكتوباً قبل أن تدفع.",
     whoForEn: [
+      "Contracting, technical services and cleaning companies hiring several workers at once",
+      "Restaurants, cafés, salons and laundries adding staff",
+      "Transport companies getting visas for drivers",
       "Companies hiring staff from outside the UAE",
       "Companies hiring someone already in the UAE",
       "New companies getting visas for the owners and first staff",
     ],
     whoForAr: [
+      "شركات المقاولات والخدمات الفنية والتنظيف التي توظّف عدة عمال دفعة واحدة",
+      "المطاعم والمقاهي والصالونات والمغاسل التي تضيف موظفين",
+      "شركات النقل التي تستخرج تأشيرات للسائقين",
       "الشركات التي توظّف من خارج الإمارات",
       "الشركات التي توظّف شخصاً موجوداً داخل الدولة",
       "الشركات الجديدة التي تستخرج تأشيرات الملّاك والموظفين الأوائل",
@@ -299,6 +329,18 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         aEn: "Only for some job titles. We check the job title and tell you before we apply.",
         qAr: "هل يحتاج الموظف إلى شهادة مصدّقة؟",
         aAr: "لبعض المسميات الوظيفية فقط. نتحقق من المسمى الوظيفي ونخبرك قبل التقديم.",
+      },
+      {
+        qEn: "Can you process visas for several workers at the same time?",
+        aEn: "Yes. Send the passport copies and photos for the whole group, with your trade licence. We first check that your company has enough quota. Then we apply for the group and tell you on which days the workers must attend the medical test and the fingerprints.",
+        qAr: "هل يمكنكم إنجاز تأشيرات عدة عمال في الوقت نفسه؟",
+        aAr: "نعم. أرسل صور جوازات السفر والصور الشخصية للمجموعة كلها مع رخصتك التجارية. نتحقق أولاً من توفر الحصة الكافية لشركتك، ثم نقدّم الطلبات للمجموعة ونخبرك بالأيام التي يجب أن يحضر فيها العمال للفحص الطبي والبصمة.",
+      },
+      {
+        qEn: "How do I get a price for staff visas?",
+        aEn: "Tell us on WhatsApp how many workers you need, their job titles, and whether they are inside or outside the UAE. We reply with the documents and the full price in writing, with the government fees shown separately from our fee.",
+        qAr: "كيف أحصل على سعر لتأشيرات الموظفين؟",
+        aAr: "أخبرنا عبر واتساب بعدد العمال ومسمياتهم الوظيفية، وهل هم داخل الإمارات أم خارجها. نردّ عليك بالمستندات والسعر الكامل مكتوباً، مع عرض الرسوم الحكومية منفصلة عن رسومنا.",
       },
     ],
   },
@@ -396,15 +438,19 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 
   "visa-renewal-cancellation": {
     aboutEn:
-      "A residence visa must be renewed before it ends. If a person leaves a job or leaves the UAE, the visa must be cancelled properly. Doing this late can lead to daily fines. We handle the renewal or the cancellation and tell you the dates to watch.",
+      "A residence visa must be renewed before it ends. If a person leaves a job or leaves the UAE, the visa must be cancelled properly. Doing this late can lead to daily fines. We handle the renewal or the cancellation and tell you the dates to watch. For a company, send one list of your staff with their expiry dates. We put the renewals in date order and send the full price in writing before we start.",
     aboutAr:
-      "يجب تجديد الإقامة قبل انتهائها. وإذا ترك الشخص عمله أو غادر الإمارات، وجب إلغاء الإقامة بالطريقة الصحيحة. التأخير قد يؤدي إلى غرامات يومية. نتولى التجديد أو الإلغاء ونخبرك بالمواعيد المهمة.",
+      "يجب تجديد الإقامة قبل انتهائها. وإذا ترك الشخص عمله أو غادر الإمارات، وجب إلغاء الإقامة بالطريقة الصحيحة. التأخير قد يؤدي إلى غرامات يومية. نتولى التجديد أو الإلغاء ونخبرك بالمواعيد المهمة. إذا كنت صاحب شركة، أرسل قائمة واحدة بموظفيك وتواريخ انتهاء إقاماتهم. نرتّب التجديدات حسب التاريخ ونرسل السعر الكامل مكتوباً قبل البدء.",
     whoForEn: [
+      "Contracting, technical services and cleaning companies with many labour cards and visas ending in the same months",
+      "Restaurants, salons and transport companies that want their renewal dates watched",
       "Companies renewing staff visas",
       "Residents renewing a family visa",
       "Employers and staff ending a job",
     ],
     whoForAr: [
+      "شركات المقاولات والخدمات الفنية والتنظيف التي تنتهي فيها بطاقات عمل وإقامات كثيرة في الأشهر نفسها",
+      "المطاعم والصالونات وشركات النقل التي تريد من يتابع مواعيد التجديد",
       "الشركات التي تجدّد إقامات موظفيها",
       "المقيمون الذين يجدّدون إقامة العائلة",
       "أصحاب العمل والموظفون عند انتهاء العمل",
@@ -435,6 +481,18 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         aEn: "There is a grace period after cancellation. Its length depends on the visa type. We tell you the exact last day when we cancel the visa.",
         qAr: "كم يمكن البقاء بعد إلغاء الإقامة؟",
         aAr: "هناك مهلة بعد الإلغاء تختلف مدتها حسب نوع الإقامة. نخبرك باليوم الأخير بالتحديد عند الإلغاء.",
+      },
+      {
+        qEn: "Can you renew the labour cards and visas of all our staff together?",
+        aEn: "Yes. Send one list with each worker's name and expiry dates, or send the documents themselves. We put the renewals in date order, tell you which ones are urgent, and send the full price in writing before we start.",
+        qAr: "هل يمكنكم تجديد بطاقات العمل والإقامات لجميع موظفينا معاً؟",
+        aAr: "نعم. أرسل قائمة واحدة بأسماء العمال وتواريخ الانتهاء، أو أرسل المستندات نفسها. نرتّب التجديدات حسب التاريخ، ونخبرك بما هو عاجل منها، ونرسل السعر الكامل مكتوباً قبل البدء.",
+      },
+      {
+        qEn: "What does a renewal include for a company employee?",
+        aEn: "For a mainland company it is usually the work permit (labour card) and the labour contract, the medical test, the Emirates ID and the new residence visa. We handle the steps in order and tell you when the worker must be present.",
+        qAr: "ماذا يشمل التجديد لموظف في شركة؟",
+        aAr: "في شركات البر الرئيسي يشمل عادةً تصريح العمل (بطاقة العمل) وعقد العمل، والفحص الطبي، والهوية الإماراتية، ثم الإقامة الجديدة. نتولى الخطوات بالترتيب ونخبرك متى يلزم حضور العامل.",
       },
     ],
   },
@@ -707,15 +765,19 @@ export const serviceDetails: Record<string, ServiceDetail> = {
 
   "wps-payroll": {
     aboutEn:
-      "WPS is the Wages Protection System. Companies registered with the labour ministry must pay staff salaries through it. Late or missing payments can block new work permits and bring fines. We set up WPS for you and prepare the salary file each month.",
+      "WPS is the Wages Protection System. Companies registered with the labour ministry must pay staff salaries through it. Late or missing payments can block new work permits and bring fines. We set up WPS for you and prepare the salary file each month. Tell us your number of staff on WhatsApp and we reply with the documents and the price in writing before you start.",
     aboutAr:
-      "نظام حماية الأجور هو النظام الذي تدفع الشركات المسجّلة لدى وزارة الموارد البشرية والتوطين رواتب موظفيها من خلاله. التأخر في الدفع أو عدمه قد يوقف تصاريح العمل الجديدة ويؤدي إلى غرامات. نُعدّ لك النظام ونجهّز ملف الرواتب كل شهر.",
+      "نظام حماية الأجور هو النظام الذي تدفع الشركات المسجّلة لدى وزارة الموارد البشرية والتوطين رواتب موظفيها من خلاله. التأخر في الدفع أو عدمه قد يوقف تصاريح العمل الجديدة ويؤدي إلى غرامات. نُعدّ لك النظام ونجهّز ملف الرواتب كل شهر. أخبرنا بعدد موظفيك عبر واتساب، ونردّ عليك بالمستندات والسعر مكتوباً قبل البدء.",
     whoForEn: [
+      "Cleaning, contracting and technical services companies that pay many workers every month",
+      "Transport companies paying drivers, and restaurants and cafés paying shift staff",
       "New companies paying staff for the first time",
       "Companies with a WPS block or fine",
       "Owners who want payroll done for them each month",
     ],
     whoForAr: [
+      "شركات التنظيف والمقاولات والخدمات الفنية التي تدفع رواتب عدد كبير من العمال كل شهر",
+      "شركات النقل التي تدفع رواتب السائقين، والمطاعم والمقاهي التي تدفع رواتب موظفي الورديات",
       "الشركات الجديدة التي تدفع الرواتب لأول مرة",
       "الشركات التي عليها إيقاف أو غرامة بسبب نظام حماية الأجور",
       "أصحاب الأعمال الذين يريدون من يتولى الرواتب شهرياً",
@@ -746,6 +808,18 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         aEn: "The labour ministry may stop new work permits for the company and may issue fines. We help you fix the problem and get the block removed.",
         qAr: "ماذا يحدث إذا تأخر دفع الرواتب؟",
         aAr: "قد توقف الوزارة إصدار تصاريح عمل جديدة للشركة وقد تفرض غرامات. نساعدك على حل المشكلة ورفع الإيقاف.",
+      },
+      {
+        qEn: "Can you run WPS every month for a company with many workers?",
+        aEn: "Yes. Each month you send the salary sheet, with overtime, deductions and any workers who joined or left. We prepare the salary file, send it for payment through your bank or exchange house, and send you the proof.",
+        qAr: "هل يمكنكم تولّي نظام حماية الأجور شهرياً لشركة لديها عدد كبير من العمال؟",
+        aAr: "نعم. ترسل لنا كل شهر كشف الرواتب مع العمل الإضافي والخصومات وأسماء من التحق أو غادر من العمال. نجهّز ملف الرواتب ونرسله للدفع عبر بنكك أو شركة الصرافة، ثم نرسل لك ما يثبت الدفع.",
+      },
+      {
+        qEn: "How do I get a price for monthly WPS work?",
+        aEn: "Tell us on WhatsApp how many staff you have and whether the company is already registered in WPS. We reply with the documents we need and the price in writing before you start.",
+        qAr: "كيف أحصل على سعر لخدمة نظام حماية الأجور الشهرية؟",
+        aAr: "أخبرنا عبر واتساب بعدد موظفيك، وهل الشركة مسجّلة في نظام حماية الأجور أم لا. نردّ عليك بالمستندات المطلوبة والسعر مكتوباً قبل البدء.",
       },
     ],
   },

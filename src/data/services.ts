@@ -123,8 +123,9 @@ export const services: Service[] = [
     },
     featured: true,
     whatsappMessageEn:
-      "Hello, I need PRO services for my company. Please send me the price and the documents needed.",
-    whatsappMessageAr: "مرحباً، أحتاج خدمات تعقيب المعاملات لشركتي. أرجو إرسال السعر والمستندات المطلوبة.",
+      "Hello, I need PRO services for my company. Please send me the price and the documents needed. My business type and number of staff:",
+    whatsappMessageAr:
+      "مرحباً، أحتاج خدمات تعقيب المعاملات لشركتي. أرجو إرسال السعر والمستندات المطلوبة. نوع نشاطي وعدد الموظفين:",
   },
   {
     slug: "business-setup",
@@ -284,8 +285,9 @@ export const services: Service[] = [
     },
     featured: true,
     whatsappMessageEn:
-      "Hello, I need an employment visa. Please send me the price and the documents needed.",
-    whatsappMessageAr: "مرحباً، أحتاج تأشيرة عمل. أرجو إرسال السعر والمستندات المطلوبة.",
+      "Hello, I need work visas for my staff. Please send me the price and the documents needed. Number of workers and their job titles:",
+    whatsappMessageAr:
+      "مرحباً، أحتاج تأشيرات عمل لموظفيّ. أرجو إرسال السعر والمستندات المطلوبة. عدد العمال ومسمياتهم الوظيفية:",
   },
   {
     slug: "family-visa",
@@ -378,8 +380,9 @@ export const services: Service[] = [
     },
     featured: false,
     whatsappMessageEn:
-      "Hello, I need to renew or cancel a visa. Please send me the price and the documents needed.",
-    whatsappMessageAr: "مرحباً، أحتاج تجديد أو إلغاء تأشيرة. أرجو إرسال السعر والمستندات المطلوبة.",
+      "Hello, I need to renew or cancel a visa. Please send me the price and the documents needed. Number of people and the expiry dates:",
+    whatsappMessageAr:
+      "مرحباً، أحتاج تجديد أو إلغاء تأشيرة. أرجو إرسال السعر والمستندات المطلوبة. عدد الأشخاص وتواريخ الانتهاء:",
   },
   {
     slug: "emirates-id",
@@ -590,9 +593,9 @@ export const services: Service[] = [
     },
     featured: false,
     whatsappMessageEn:
-      "Hello, I need help with WPS and staff salaries. Please send me the price and the documents needed.",
+      "Hello, I need help with WPS and staff salaries. Please send me the price and the documents needed. Number of staff:",
     whatsappMessageAr:
-      "مرحباً، أحتاج مساعدة في نظام حماية الأجور ورواتب الموظفين. أرجو إرسال السعر والمستندات المطلوبة.",
+      "مرحباً، أحتاج مساعدة في نظام حماية الأجور ورواتب الموظفين. أرجو إرسال السعر والمستندات المطلوبة. عدد الموظفين:",
   },
   {
     slug: "bank-account-opening",
