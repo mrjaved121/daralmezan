@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { GuideBlock } from "@/lib/guides";
 
 /** Turns [text](url) and **bold** inside a line into links and bold text. */
-function inline(text: string): ReactNode[] {
+function inline(text: string, locale: string): ReactNode[] {
   const out: ReactNode[] = [];
   const pattern = /\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*/g;
   let last = 0;
@@ -13,9 +13,10 @@ function inline(text: string): ReactNode[] {
     if (match[3]) {
       out.push(<strong key={match.index}>{match[3]}</strong>);
     } else if (match[2].startsWith("/")) {
-      // Guides are in English, so links inside them go to the English pages.
+      // Guides exist in English only, so a link to a guide always goes to /en.
+      const language = match[2].startsWith("/guides") ? "en" : locale;
       out.push(
-        <Link key={match.index} href={`/en${match[2]}`}>
+        <Link key={match.index} href={`/${language}${match[2]}`}>
           {match[1]}
         </Link>,
       );
@@ -32,8 +33,8 @@ function inline(text: string): ReactNode[] {
   return out;
 }
 
-/** The text of a guide. Styles are in globals.css under ".guide". */
-export default function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
+/** The text of a guide or of a long service page. Styles are in globals.css under ".guide". */
+export default function GuideBody({ blocks, locale = "en" }: { blocks: GuideBlock[]; locale?: string }) {
   return (
     <div className="guide">
       {blocks.map((block, index) => {
@@ -47,18 +48,18 @@ export default function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
           case "h3":
             return <h3 key={index}>{block.text}</h3>;
           case "p":
-            return <p key={index}>{inline(block.text)}</p>;
+            return <p key={index}>{inline(block.text, locale)}</p>;
           case "note":
             return (
               <p key={index} className="guide-note">
-                {inline(block.text)}
+                {inline(block.text, locale)}
               </p>
             );
           case "ul":
             return (
               <ul key={index}>
                 {block.items.map((item) => (
-                  <li key={item}>{inline(item)}</li>
+                  <li key={item}>{inline(item, locale)}</li>
                 ))}
               </ul>
             );
@@ -66,7 +67,7 @@ export default function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
             return (
               <ol key={index}>
                 {block.items.map((item) => (
-                  <li key={item}>{inline(item)}</li>
+                  <li key={item}>{inline(item, locale)}</li>
                 ))}
               </ol>
             );
@@ -87,7 +88,7 @@ export default function GuideBody({ blocks }: { blocks: GuideBlock[] }) {
                     {block.rows.map((row) => (
                       <tr key={row.join("|")}>
                         {row.map((cell, cellIndex) => (
-                          <td key={cellIndex}>{inline(cell)}</td>
+                          <td key={cellIndex}>{inline(cell, locale)}</td>
                         ))}
                       </tr>
                     ))}

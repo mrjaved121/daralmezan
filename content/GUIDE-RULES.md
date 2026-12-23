@@ -44,7 +44,7 @@ The answer, in one short paragraph.
 
 ## Rules for the content
 
-1. 2,500 words or more, and normally about 3,000, from facts and useful detail. No padding
+1. 3,000 words or more (owner, 23 December 2026), from facts and useful detail. No padding
    and no repeated paragraphs.
 2. Every rule, fee, deadline and document list comes from an official or primary source that
    was opened on the day of writing: u.ae, mohre.gov.ae, gdrfad.gov.ae, icp.gov.ae,
@@ -81,7 +81,7 @@ The answer, in one short paragraph.
     note: its word count, its headings, the questions it answers, and the keywords and
     phrases it uses for the topic. Then write a guide that covers every useful point they
     cover and what they leave out, and that is at least as long as the longest useful one
-    (but 2,500 words at the least, and no padding to get there). Use the phrases that several
+    (but 3,000 words at the least, and no padding to get there). Use the phrases that several
     of them share in your headings and sentences, where they are true and fit. Never copy a
     sentence and never take a fee or a fact from a competitor: facts come only from rule 2.
     In the report of the run, give the five pages with their word counts.

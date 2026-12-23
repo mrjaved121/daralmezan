@@ -147,6 +147,162 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
   },
 
+  "trade-license-renewal": {
+    aboutEn:
+      "A trade licence has an expiry date, and a company must renew it to keep working. We check your licence, your tenancy contract and any approval your activity needs. Then we submit the renewal and send you the new licence.",
+    aboutAr:
+      "للرخصة التجارية تاريخ انتهاء، وعلى الشركة تجديدها لتواصل عملها. نراجع رخصتك وعقد الإيجار وأي موافقة يحتاجها نشاطك، ثم نقدّم طلب التجديد ونرسل لك الرخصة الجديدة.",
+    whoForEn: [
+      "Companies whose licence expires soon",
+      "Companies whose licence has already expired",
+      "Owners who want one person to follow the renewal every year",
+    ],
+    whoForAr: [
+      "الشركات التي تقترب رخصتها من الانتهاء",
+      "الشركات التي انتهت رخصتها",
+      "أصحاب الأعمال الذين يريدون من يتابع التجديد كل عام",
+    ],
+    stepsEn: [
+      "Send us a copy of your trade licence.",
+      "We check the expiry date, the Ejari and any approval you need.",
+      "We send you the full price, with government fees shown separately.",
+      "We submit the renewal and follow it up.",
+      "You receive the renewed licence.",
+    ],
+    stepsAr: [
+      "أرسل لنا صورة من رخصتك التجارية.",
+      "نراجع تاريخ الانتهاء وعقد إيجاري والموافقات المطلوبة.",
+      "نرسل لك السعر الكامل مع توضيح الرسوم الحكومية بشكل منفصل.",
+      "نقدّم طلب التجديد ونتابعه.",
+      "تستلم الرخصة المجدّدة.",
+    ],
+    faqs: [
+      {
+        qEn: "Can you renew an expired trade licence?",
+        aEn: "Send us a copy of the licence. We check its status and tell you what must be paid and which papers are missing before you decide.",
+        qAr: "هل يمكنكم تجديد رخصة منتهية؟",
+        aAr: "أرسل لنا صورة الرخصة، وسنراجع حالتها ونخبرك بالمبالغ المطلوبة والمستندات الناقصة قبل أن تقرّر.",
+      },
+    ],
+  },
+
+  "company-amendments": {
+    aboutEn:
+      "When something changes in your company, the licence must show it. Examples are a new partner, a new activity, a new trade name, a new manager or a new address. We tell you which papers the change needs, prepare them and submit the request.",
+    aboutAr:
+      "عندما يتغيّر شيء في شركتك يجب أن يظهر ذلك في الرخصة، مثل دخول شريك جديد أو إضافة نشاط أو تغيير الاسم التجاري أو المدير أو العنوان. نوضّح لك المستندات المطلوبة للتعديل ونجهّزها ونقدّم الطلب.",
+    whoForEn: [
+      "Companies adding or removing a partner",
+      "Companies adding or changing an activity",
+      "Companies changing their name, manager or address",
+    ],
+    whoForAr: [
+      "الشركات التي تضيف شريكاً أو تخرج شريكاً",
+      "الشركات التي تضيف نشاطاً أو تغيّره",
+      "الشركات التي تغيّر اسمها أو مديرها أو عنوانها",
+    ],
+    stepsEn: [
+      "Tell us what you want to change and send your licence copy.",
+      "We tell you the papers, the approvals and the full price.",
+      "We prepare the documents for signature.",
+      "We submit the request and follow it up.",
+      "You receive the updated licence.",
+    ],
+    stepsAr: [
+      "أخبرنا بالتعديل المطلوب وأرسل صورة الرخصة.",
+      "نوضّح لك المستندات والموافقات والسعر الكامل.",
+      "نجهّز المستندات للتوقيع.",
+      "نقدّم الطلب ونتابعه.",
+      "تستلم الرخصة المعدّلة.",
+    ],
+    faqs: [
+      {
+        qEn: "Can I make two changes at the same time?",
+        aEn: "Often yes, but it depends on the changes. Tell us all of them together, and we will tell you whether they can go in one request.",
+        qAr: "هل يمكنني إجراء تعديلين في الوقت نفسه؟",
+        aAr: "غالباً نعم، لكن ذلك يعتمد على نوع التعديلات. أخبرنا بها كلها وسنوضّح لك إن كان يمكن تقديمها في طلب واحد.",
+      },
+    ],
+  },
+
+  "ejari-registration": {
+    aboutEn:
+      "Ejari is the system of Dubai Land Department that registers tenancy contracts in Dubai. You need the Ejari certificate for many other jobs, such as a trade licence or a family visa. We check your contract, prepare the request and send you the certificate.",
+    aboutAr:
+      "إيجاري هو نظام دائرة الأراضي والأملاك في دبي لتسجيل عقود الإيجار. تحتاج شهادة إيجاري في معاملات كثيرة مثل الرخصة التجارية وتأشيرة العائلة. نراجع عقدك ونجهّز الطلب ونرسل لك الشهادة.",
+    whoForEn: [
+      "Tenants with a new or renewed contract",
+      "Companies that need Ejari for a trade licence",
+      "People who move out and must cancel an old Ejari",
+    ],
+    whoForAr: [
+      "المستأجرون الذين لديهم عقد جديد أو مجدّد",
+      "الشركات التي تحتاج إيجاري للرخصة التجارية",
+      "من ينتقلون من المكان ويحتاجون إلى إلغاء إيجاري القديم",
+    ],
+    stepsEn: [
+      "Send us your signed tenancy contract.",
+      "We check the details and tell you what is missing.",
+      "We send you the full price.",
+      "We submit the request, or tell you if you must visit a centre.",
+      "You receive the Ejari certificate.",
+    ],
+    stepsAr: [
+      "أرسل لنا عقد الإيجار الموقّع.",
+      "نراجع البيانات ونخبرك بما ينقص.",
+      "نرسل لك السعر الكامل.",
+      "نقدّم الطلب أو نخبرك إذا كان عليك زيارة مركز.",
+      "تستلم شهادة إيجاري.",
+    ],
+    faqs: [
+      {
+        qEn: "Is Ejari only for Dubai?",
+        aEn: "Yes. Ejari registers tenancy contracts for property in Dubai. A contract in another emirate is registered with the authority of that emirate.",
+        qAr: "هل إيجاري خاص بدبي فقط؟",
+        aAr: "نعم. يسجّل نظام إيجاري عقود الإيجار للعقارات في دبي. أما العقد في إمارة أخرى فيُسجَّل لدى الجهة المختصة في تلك الإمارة.",
+      },
+    ],
+  },
+
+  "investor-partner-visa": {
+    aboutEn:
+      "An investor or partner visa is a residence visa for a person who owns a company or a share in one. We check your licence and your share papers first. Then we prepare the application, the medical test and the Emirates ID steps. The authority makes the decision.",
+    aboutAr:
+      "تأشيرة المستثمر أو الشريك هي تأشيرة إقامة لمن يملك شركة أو حصة فيها. نراجع أولاً الرخصة وأوراق الحصص، ثم نجهّز الطلب وخطوات الفحص الطبي والهوية الإماراتية. والقرار للجهة المختصة.",
+    whoForEn: [
+      "Owners of a new company",
+      "Partners who hold a share in a company",
+      "Owners who want to renew their residence",
+    ],
+    whoForAr: [
+      "أصحاب الشركات الجديدة",
+      "الشركاء الذين يملكون حصة في شركة",
+      "أصحاب الشركات الذين يريدون تجديد إقامتهم",
+    ],
+    stepsEn: [
+      "Send us your licence, share papers and passport copy.",
+      "We check whether your papers fit the rules.",
+      "We send you the full price and the document list.",
+      "We submit the application and guide you through the medical test and Emirates ID.",
+      "You receive the decision and the residence details.",
+    ],
+    stepsAr: [
+      "أرسل لنا الرخصة وأوراق الحصص وصورة جواز السفر.",
+      "نراجع مدى توافق أوراقك مع الشروط.",
+      "نرسل لك السعر الكامل وقائمة المستندات.",
+      "نقدّم الطلب ونرشدك في الفحص الطبي والهوية الإماراتية.",
+      "تستلم القرار وبيانات الإقامة.",
+    ],
+    faqs: [
+      {
+        qEn: "Is an investor visa the same as a Golden Visa?",
+        aEn: "No. They are different residence permits with different conditions. Tell us about your company, and we will explain which one fits your case.",
+        qAr: "هل تأشيرة المستثمر هي نفسها الإقامة الذهبية؟",
+        aAr: "لا. هما نوعان مختلفان من الإقامة ولكل منهما شروطه. أخبرنا عن شركتك وسنوضّح لك ما يناسب حالتك.",
+      },
+    ],
+  },
+
   "municipality-services": {
     aboutEn:
       "Many businesses need a permit before they can open or change their place. Examples are food shops, salons, signboards and fit-out work. Your tenancy contract must also be registered in Ejari. We prepare these requests, submit them and follow up for you.",

@@ -37,6 +37,38 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     descriptionAr:
       "تأسيس شركة في دبي للأجانب والمقيمين: استشارة مجانية حول البر الرئيسي والمنطقة الحرة والمستندات والخطوات وعرض سعر واضح. تواصل معنا عبر واتساب.",
   },
+  "trade-license-renewal": {
+    titleEn: "Trade License Renewal in Dubai",
+    titleAr: "تجديد الرخصة التجارية في دبي",
+    descriptionEn:
+      "Trade license renewal in Dubai: we check your Ejari and approvals, submit the renewal and follow it up. Send your licence copy on WhatsApp for a clear price.",
+    descriptionAr:
+      "تجديد الرخصة التجارية في دبي: نراجع عقد إيجاري والموافقات المطلوبة، ونقدّم طلب التجديد ونتابعه. أرسل صورة الرخصة عبر واتساب لتحصل على سعر واضح.",
+  },
+  "company-amendments": {
+    titleEn: "Trade License Amendment in Dubai",
+    titleAr: "تعديل الرخصة التجارية في دبي",
+    descriptionEn:
+      "Trade license amendment in Dubai: change your trade name, activity, partners, manager or address. We prepare the papers and submit them. Ask on WhatsApp.",
+    descriptionAr:
+      "تعديل الرخصة التجارية في دبي: تغيير الاسم التجاري أو النشاط أو الشركاء أو المدير أو العنوان. نجهّز المستندات ونقدّم الطلب. راسلنا عبر واتساب.",
+  },
+  "ejari-registration": {
+    titleEn: "Ejari Registration in Dubai",
+    titleAr: "تسجيل إيجاري في دبي",
+    descriptionEn:
+      "Ejari registration in Dubai for homes, shops, offices and warehouses: new contracts, renewal and cancellation. Send your contract on WhatsApp for a quote.",
+    descriptionAr:
+      "تسجيل إيجاري في دبي للمنازل والمحلات والمكاتب والمستودعات: عقود جديدة وتجديد وإلغاء. أرسل عقد الإيجار عبر واتساب لتحصل على عرض السعر.",
+  },
+  "investor-partner-visa": {
+    titleEn: "Investor & Partner Visa in Dubai",
+    titleAr: "تأشيرة المستثمر والشريك في دبي",
+    descriptionEn:
+      "Investor and partner visa in Dubai for company owners: we check your licence and share papers, prepare the application and follow it up. Ask us on WhatsApp.",
+    descriptionAr:
+      "تأشيرة المستثمر والشريك في دبي لأصحاب الشركات: نراجع الرخصة وأوراق الحصص، ونجهّز الطلب ونتابعه حتى صدور القرار. راسلنا عبر واتساب.",
+  },
   "municipality-services": {
     titleEn: "Dubai Municipality Approvals & Ejari",
     titleAr: "موافقات بلدية دبي وتسجيل عقد الإيجار (إيجاري)",

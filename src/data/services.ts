@@ -161,6 +161,96 @@ export const services: Service[] = [
     whatsappMessageAr: "مرحباً، أرغب في استشارة مجانية لتأسيس شركة في دبي. نشاطي التجاري المقترح هو:",
   },
   {
+    slug: "trade-license-renewal",
+    category: "company",
+    titleEn: "Trade License Renewal",
+    titleAr: "تجديد الرخصة التجارية",
+    shortEn: "We renew your Dubai trade licence and prepare the papers it needs.",
+    shortAr: "نجدّد رخصتك التجارية في دبي ونجهّز المستندات المطلوبة.",
+    icon: "refresh",
+    priceFrom: null, // TODO owner: set starting fee in AED
+    durationDays: null, // TODO owner: set usual time
+    documentsNeeded: {
+      en: [
+        "Trade licence copy",
+        "Tenancy contract and Ejari certificate",
+        "Passport and Emirates ID copy of the owner or partners",
+        "Approval from another authority (if your activity needs one)",
+      ],
+      ar: [
+        "صورة الرخصة التجارية",
+        "عقد الإيجار وشهادة إيجاري",
+        "صورة جواز السفر والهوية الإماراتية للمالك أو الشركاء",
+        "موافقة جهة أخرى (إذا كان نشاطك يحتاج إليها)",
+      ],
+    },
+    featured: false,
+    whatsappMessageEn:
+      "Hello, I need to renew my trade licence in Dubai. Please send me the price and the documents needed.",
+    whatsappMessageAr:
+      "مرحباً، أحتاج إلى تجديد رخصتي التجارية في دبي. أرجو إرسال السعر والمستندات المطلوبة.",
+  },
+  {
+    slug: "company-amendments",
+    category: "company",
+    titleEn: "Company Changes & License Amendments",
+    titleAr: "تعديل الرخصة وبيانات الشركة",
+    shortEn: "Change your trade name, activity, partners, manager or address.",
+    shortAr: "تغيير الاسم التجاري أو النشاط أو الشركاء أو المدير أو العنوان.",
+    icon: "fileText",
+    priceFrom: null, // TODO owner: set starting fee in AED
+    durationDays: null, // TODO owner: set usual time
+    documentsNeeded: {
+      en: [
+        "Trade licence copy",
+        "Memorandum of association (if the company has one)",
+        "Passport and Emirates ID copies of the partners and the manager",
+        "Ejari certificate of the new place (for a change of address)",
+      ],
+      ar: [
+        "صورة الرخصة التجارية",
+        "عقد التأسيس (إن وُجد)",
+        "صور جوازات السفر والهوية الإماراتية للشركاء والمدير",
+        "شهادة إيجاري للمقر الجديد (عند تغيير العنوان)",
+      ],
+    },
+    featured: false,
+    whatsappMessageEn:
+      "Hello, I want to make a change in my company licence. Please send me the price and the documents needed.",
+    whatsappMessageAr:
+      "مرحباً، أريد تعديل رخصة شركتي. أرجو إرسال السعر والمستندات المطلوبة.",
+  },
+  {
+    slug: "ejari-registration",
+    category: "company",
+    titleEn: "Ejari Registration",
+    titleAr: "تسجيل إيجاري",
+    shortEn: "Register, renew or cancel the Ejari of your home, shop or office.",
+    shortAr: "تسجيل عقد إيجاري لمنزلك أو محلك أو مكتبك أو تجديده أو إلغاؤه.",
+    icon: "certificate",
+    priceFrom: null, // TODO owner: set starting fee in AED
+    durationDays: null, // TODO owner: set usual time
+    documentsNeeded: {
+      en: [
+        "Signed tenancy contract",
+        "Emirates ID copy of the tenant",
+        "Trade licence copy (for a company)",
+        "Power of attorney (if someone else applies for you)",
+      ],
+      ar: [
+        "عقد الإيجار الموقّع",
+        "صورة الهوية الإماراتية للمستأجر",
+        "صورة الرخصة التجارية (للشركات)",
+        "وكالة قانونية (إذا قدّم الطلب شخص آخر عنك)",
+      ],
+    },
+    featured: false,
+    whatsappMessageEn:
+      "Hello, I need Ejari registration in Dubai. Please send me the price and the documents needed.",
+    whatsappMessageAr:
+      "مرحباً، أحتاج إلى تسجيل إيجاري في دبي. أرجو إرسال السعر والمستندات المطلوبة.",
+  },
+  {
     slug: "municipality-services",
     category: "company",
     titleEn: "Municipality Services",
@@ -321,6 +411,36 @@ export const services: Service[] = [
     whatsappMessageEn:
       "Hello, I need a family visa. Please send me the price and the documents needed.",
     whatsappMessageAr: "مرحباً، أحتاج تأشيرة عائلة. أرجو إرسال السعر والمستندات المطلوبة.",
+  },
+  {
+    slug: "investor-partner-visa",
+    category: "visa",
+    titleEn: "Investor & Partner Visa",
+    titleAr: "تأشيرة المستثمر والشريك",
+    shortEn: "Residence visa for owners and partners of a company in Dubai.",
+    shortAr: "تأشيرة إقامة لأصحاب الشركات والشركاء في دبي.",
+    icon: "briefcase",
+    priceFrom: null, // TODO owner: set starting fee in AED
+    durationDays: null, // TODO owner: set usual time
+    documentsNeeded: {
+      en: [
+        "Passport copy",
+        "Passport-size photo with white background",
+        "Trade licence copy",
+        "Memorandum of association or partnership papers",
+      ],
+      ar: [
+        "صورة جواز السفر",
+        "صورة شخصية بخلفية بيضاء",
+        "صورة الرخصة التجارية",
+        "عقد التأسيس أو أوراق الشراكة",
+      ],
+    },
+    featured: false,
+    whatsappMessageEn:
+      "Hello, I need an investor or partner visa in Dubai. Please send me the price and the documents needed.",
+    whatsappMessageAr:
+      "مرحباً، أحتاج إلى تأشيرة مستثمر أو شريك في دبي. أرجو إرسال السعر والمستندات المطلوبة.",
   },
   {
     slug: "golden-visa",

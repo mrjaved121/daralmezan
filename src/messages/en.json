@@ -206,7 +206,11 @@
     "ctaTitle": "Ready to start?",
     "ctaText": "Message us on WhatsApp. We reply with the document list and the full price.",
     "relatedTitle": "Related services",
-    "h1": "{title} in Dubai"
+    "h1": "{title} in Dubai",
+    "longChecked": "Checked against official sources on",
+    "longToc": "On this page",
+    "longSources": "Official sources we checked",
+    "longNote": "Rules and government fees change. BizzAxiss is a private company, not a government office. Please confirm your own case with the authority or ask us before you pay anything."
   },
   "PricesPage": {
     "h1": "Service prices in Dubai",

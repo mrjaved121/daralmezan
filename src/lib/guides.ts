@@ -46,7 +46,7 @@ const DIR = path.join(process.cwd(), "content", "guides");
 function slugify(text: string): string {
   return text
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "");
 }
 
@@ -55,7 +55,7 @@ export function plainText(text: string): string {
   return text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*\*/g, "");
 }
 
-function parseBlocks(lines: string[]): GuideBlock[] {
+export function parseBlocks(lines: string[]): GuideBlock[] {
   const blocks: GuideBlock[] = [];
   let i = 0;
   while (i < lines.length) {
@@ -110,7 +110,7 @@ function parseBlocks(lines: string[]): GuideBlock[] {
   return blocks;
 }
 
-function blockText(block: GuideBlock): string {
+export function blockText(block: GuideBlock): string {
   switch (block.type) {
     case "ul":
     case "ol":
@@ -120,6 +120,27 @@ function blockText(block: GuideBlock): string {
     default:
       return block.text;
   }
+}
+
+export function parseFaqs(text: string): Guide["faqs"] {
+  const faqs: Guide["faqs"] = [];
+  for (const block of parseBlocks(text.split("\n"))) {
+    if (block.type === "h3") faqs.push({ question: block.text, answer: "" });
+    else if (block.type === "p" && faqs.length > 0) {
+      const last = faqs[faqs.length - 1];
+      last.answer = last.answer ? `${last.answer} ${plainText(block.text)}` : plainText(block.text);
+    }
+  }
+  return faqs;
+}
+
+export function parseSources(text: string): Guide["sources"] {
+  const sources: Guide["sources"] = [];
+  for (const line of text.split("\n")) {
+    const link = line.match(/\[([^\]]+)\]\(([^)]+)\)/);
+    if (link) sources.push({ label: link[1], url: link[2] });
+  }
+  return sources;
 }
 
 function parseGuide(slug: string, raw: string): Guide {
@@ -140,20 +161,8 @@ function parseGuide(slug: string, raw: string): Guide {
 
   const blocks = parseBlocks(bodyPart.split("\n"));
 
-  const faqs: Guide["faqs"] = [];
-  for (const block of parseBlocks(faqPart.split("\n"))) {
-    if (block.type === "h3") faqs.push({ question: block.text, answer: "" });
-    else if (block.type === "p" && faqs.length > 0) {
-      const last = faqs[faqs.length - 1];
-      last.answer = last.answer ? `${last.answer} ${plainText(block.text)}` : plainText(block.text);
-    }
-  }
-
-  const sources: Guide["sources"] = [];
-  for (const line of sourcesPart.split("\n")) {
-    const link = line.match(/\[([^\]]+)\]\(([^)]+)\)/);
-    if (link) sources.push({ label: link[1], url: link[2] });
-  }
+  const faqs = parseFaqs(faqPart);
+  const sources = parseSources(sourcesPart);
 
   const allText = [
     ...blocks.map(blockText),

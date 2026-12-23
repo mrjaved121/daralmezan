@@ -1,7 +1,7 @@
 // Checks the guides in content/guides before they are published.
 //   node scripts/check-guides.mjs                 checks every guide (basic checks)
 //   node scripts/check-guides.mjs <slug> ...      also applies the strict checks to those guides
-// Strict checks: 2,500+ words, title and description length, FAQ and sources.
+// Strict checks: 3,000+ words, title and description length, FAQ and sources.
 // Exit code 1 when a check fails, so a bad guide is never pushed.
 import fs from "node:fs";
 import path from "node:path";
@@ -92,7 +92,7 @@ for (const slug of [...guideSlugs].sort()) {
   report.push(`${String(words).padStart(5)} words  ${slug}`);
 
   if (strict.has(slug)) {
-    if (words < 2500) fail(`${words} words. A new guide needs 2,500 or more`);
+    if (words < 3000) fail(`${words} words. A guide needs 3,000 or more`);
     if (meta.title && meta.title.length > 62) fail(`title is ${meta.title.length} characters (62 at most)`);
     if (meta.description && (meta.description.length < 130 || meta.description.length > 160)) {
       fail(`description is ${meta.description.length} characters (130 to 160)`);

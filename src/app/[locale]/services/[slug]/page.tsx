@@ -9,12 +9,14 @@ import { defaultSteps, serviceDetails } from "@/data/serviceDetails";
 import { serviceSeo } from "@/data/serviceSeo";
 import { categories, getRelatedServices, getService, services } from "@/data/services";
 import { getGuides } from "@/lib/guides";
+import { getServiceText } from "@/lib/serviceText";
 import { routing } from "@/i18n/routing";
-import { formatPrice, href, pick } from "@/lib/format";
+import { formatDate, formatPrice, href, pick } from "@/lib/format";
 import { faqJsonLd, pageMetadata, serviceId, serviceJsonLd, webPageJsonLd } from "@/lib/seo";
 import CheckList from "@/components/CheckList";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/Faq";
+import GuideBody from "@/components/GuideBody";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LastChecked from "@/components/LastChecked";
@@ -82,10 +84,14 @@ export default async function ServicePage({ params }: Props) {
   const steps = detail
     ? pick(locale, detail.stepsEn, detail.stepsAr)
     : pick(locale, defaultSteps.en, defaultSteps.ar);
-  const faqItems = (detail?.faqs ?? []).map((item) => ({
-    question: pick(locale, item.qEn, item.qAr),
-    answer: pick(locale, item.aEn, item.aAr),
-  }));
+  // The long text (content/services). Its questions replace the short ones.
+  const longText = getServiceText(service.slug, locale);
+  const faqItems = longText?.faqs.length
+    ? longText.faqs
+    : (detail?.faqs ?? []).map((item) => ({
+        question: pick(locale, item.qEn, item.qAr),
+        answer: pick(locale, item.aEn, item.aAr),
+      }));
   const related = getRelatedServices(service.slug, 3);
   // Long guides written for this service (content/guides, "service:" line). Guides are in English only.
   const serviceGuides = getGuides().filter((guide) => guide.service === service.slug);
@@ -226,6 +232,52 @@ export default async function ServicePage({ params }: Props) {
           </section>
         </div>
       </div>
+
+      {/* The long text */}
+      {longText ? (
+        <article className="section">
+          <div className="wrap max-w-3xl">
+            <p className="mb-8 text-sm text-muted">
+              {t("longChecked")}{" "}
+              <time dateTime={longText.updated}>{formatDate(locale, longText.updated)}</time>
+            </p>
+            <nav aria-labelledby="toc-title" className="card mb-10 p-6 sm:p-8">
+              <h2 id="toc-title" className="text-xl">
+                {t("longToc")}
+              </h2>
+              <ol className="mt-4 list-decimal space-y-2 ps-6">
+                {longText.blocks.map((block) =>
+                  block.type === "h2" ? (
+                    <li key={block.id}>
+                      <a href={`#${block.id}`} className="link">
+                        {block.text}
+                      </a>
+                    </li>
+                  ) : null,
+                )}
+              </ol>
+            </nav>
+            <GuideBody blocks={longText.blocks} locale={locale} />
+            {longText.sources.length > 0 ? (
+              <section aria-labelledby="sources-title" className="mt-12 rounded-lg bg-surface p-6 sm:p-8">
+                <h2 id="sources-title" className="text-xl">
+                  {t("longSources")}
+                </h2>
+                <ul className="mt-4 list-disc space-y-2 ps-6">
+                  {longText.sources.map((source) => (
+                    <li key={source.url}>
+                      <a href={source.url} target="_blank" rel="noopener noreferrer" className="link">
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-sm leading-relaxed text-muted">{t("longNote")}</p>
+              </section>
+            ) : null}
+          </div>
+        </article>
+      ) : null}
 
       {/* FAQ */}
       {faqItems.length > 0 ? (
