@@ -13,7 +13,7 @@ import PageHero from "@/components/PageHero";
 // Guides are written in English only. /ar/guides sends the visitor to /en/guides.
 const TITLE = "Dubai Visa, PRO & Document Guides";
 const DESCRIPTION =
-  "Plain-English guides to typing centres, PRO services, family and employment visas, visa cancellation and document clearing in Dubai, checked against official UAE sources.";
+  "Plain-English guides to typing centres, PRO services, visas, visa cancellation and document clearing in Dubai, checked against official UAE sources.";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

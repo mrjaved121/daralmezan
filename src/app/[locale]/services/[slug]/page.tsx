@@ -20,7 +20,7 @@ import GuideBody from "@/components/GuideBody";
 import Icon from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LastChecked from "@/components/LastChecked";
-import LocalGuideLinks from "@/components/LocalGuideLinks";
+import LocalGuideLinks, { isAreaGuide } from "@/components/LocalGuideLinks";
 import PageHero from "@/components/PageHero";
 import ServiceCard, { ServiceBadges } from "@/components/ServiceCard";
 import Steps from "@/components/Steps";
@@ -95,6 +95,15 @@ export default async function ServicePage({ params }: Props) {
   const related = getRelatedServices(service.slug, 3);
   // Long guides written for this service (content/guides, "service:" line). Guides are in English only.
   const serviceGuides = getGuides().filter((guide) => guide.service === service.slug);
+  // Guides about the other services of the same group, so that visa pages link to visa guides and so on.
+  const topicGuides = getGuides()
+    .filter(
+      (guide) =>
+        guide.service !== service.slug &&
+        !isAreaGuide(guide.slug) &&
+        getService(guide.service)?.category === service.category,
+    )
+    .slice(0, 5);
 
   return (
     <>
@@ -228,7 +237,21 @@ export default async function ServicePage({ params }: Props) {
             <h2 id="guides-title" className="mt-5 text-2xl">
               {tc("guidesTitle")}
             </h2>
-            <LocalGuideLinks locale={locale} className="mt-3" />
+            {topicGuides.length > 0 ? (
+              <ul className="mt-3">
+                {topicGuides.map((guide) => (
+                  <li key={guide.slug}>
+                    <Link
+                      href={href("en", `/guides/${guide.slug}`)}
+                      className="link inline-flex min-h-11 items-center"
+                    >
+                      {locale === "ar" ? `دليل (بالإنجليزية): ${guide.h1}` : `Guide: ${guide.h1}`}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <LocalGuideLinks locale={locale} className={topicGuides.length > 0 ? "" : "mt-3"} />
           </section>
         </div>
       </div>

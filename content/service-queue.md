@@ -7,21 +7,23 @@ Rules: `content/SERVICE-RULES.md`. The daily run takes the first three open line
 
 ### Service pages (English and Arabic)
 
+Order: the new pages, then the pages that Google already shows highest or most often.
+
 - [ ] 1. trade-license-renewal (new page)
 - [ ] 2. investor-partner-visa (new page)
 - [ ] 3. ejari-registration (new page; the guide ejari-al-qusais covers the area)
 - [ ] 4. company-amendments (new page: trade name, activity, partner, manager, address)
-- [ ] 5. pro-services
-- [ ] 6. business-setup (the landing page /business-setup-uae is about the offer; do not repeat it)
-- [ ] 7. employment-visa
-- [ ] 8. family-visa
-- [ ] 9. typing-document-clearing
-- [ ] 10. visa-renewal-cancellation
-- [ ] 11. golden-visa
-- [ ] 12. emirates-id
-- [ ] 13. certificate-attestation
-- [ ] 14. trademark-registration
-- [ ] 15. wps-payroll (the landing page /wps-salary-processing-dubai is about the offer; do not repeat it)
+- [ ] 5. golden-visa (Search Console 21 Dec: Arabic page near position 7 for تكلفة الاقامة الذهبية الامارات, 54 for الاقامة الذهبية دبي)
+- [ ] 6. trademark-registration (Arabic page near position 12 to 17 for تسجيل علامة تجارية دبي and مكاتب تسجيل العلامات التجارية في الإمارات)
+- [ ] 7. wps-payroll (the landing page /wps-salary-processing-dubai is about the offer; do not repeat it) (position 22 for خدمات الرواتب دبي)
+- [ ] 8. certificate-attestation (most seen service page, position 90)
+- [ ] 9. visa-renewal-cancellation
+- [ ] 10. typing-document-clearing
+- [ ] 11. employment-visa
+- [ ] 12. pro-services
+- [ ] 13. business-setup (the landing page /business-setup-uae is about the offer; do not repeat it)
+- [ ] 14. family-visa
+- [ ] 15. emirates-id
 - [ ] 16. vat-corporate-tax
 - [ ] 17. bank-account-opening
 - [ ] 18. company-liquidation

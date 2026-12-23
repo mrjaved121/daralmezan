@@ -2,8 +2,17 @@ import type { MetadataRoute } from "next";
 import { contact } from "@/config/site";
 import { services } from "@/data/services";
 import { getGuides } from "@/lib/guides";
+import { getServiceText } from "@/lib/serviceText";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl } from "@/lib/seo";
+
+// The day a new service page went live. Not needed once the page has its long text.
+const NEW_SERVICES: Record<string, string> = {
+  "trade-license-renewal": "2026-12-23",
+  "investor-partner-visa": "2026-12-23",
+  "ejari-registration": "2026-12-23",
+  "company-amendments": "2026-12-23",
+};
 
 // Every page, in both languages, with hreflang links between them.
 // "Last changed" is the `lastUpdated` date in src/config/site.ts: a date the
@@ -15,7 +24,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services", priority: 0.9 },
     { path: "/business-setup-uae", priority: 0.9, updated: "2026-12-20" },
     { path: "/wps-salary-processing-dubai", priority: 0.9 },
-    ...services.map((service) => ({ path: `/services/${service.slug}`, priority: 0.8 })),
+    // A service page with a long text shows the day that text was checked.
+    ...services.map((service) => ({
+      path: `/services/${service.slug}`,
+      priority: 0.8,
+      updated: getServiceText(service.slug, "en")?.updated ?? NEW_SERVICES[service.slug],
+    })),
     { path: "/prices", priority: 0.7 },
     { path: "/how-it-works", priority: 0.6 },
     { path: "/contact", priority: 0.6 },

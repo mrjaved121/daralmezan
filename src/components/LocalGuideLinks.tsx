@@ -10,9 +10,13 @@ import { href } from "@/lib/format";
  */
 const AREA_SLUGS = ["al-qusais", "al-twar", "al-nahda", "deira", "business-bay", "bur-dubai", "al-quoz", "karama"];
 
+export function isAreaGuide(slug: string): boolean {
+  return AREA_SLUGS.some((area) => slug.endsWith(area));
+}
+
 /** Links to the area guides (English only). No area text is shown on the pages, only these links (owner, 20 Dec 2026). */
 export default function LocalGuideLinks({ locale, className = "" }: { locale: Locale; className?: string }) {
-  const guides = getGuides().filter((guide) => AREA_SLUGS.some((area) => guide.slug.endsWith(area)));
+  const guides = getGuides().filter((guide) => isAreaGuide(guide.slug));
   if (guides.length === 0) return null;
   return (
     <ul className={className}>
