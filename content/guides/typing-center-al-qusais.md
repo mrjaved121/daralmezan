@@ -88,7 +88,7 @@ DLD lists its real estate services trustee centres on its website. Two of them a
 - Al Twar Center, Al Nahda Road, next to Al Qusais Metro Station, first floor
 - Dubai Municipality Center, Al Nahda Road, Al Twar 1
 
-DLD says these centres register and renew tenancy contracts, cancel them, and handle several other property requests. For a full guide to the service, see our [municipality and Ejari services](/services/municipality-services) page.
+DLD says these centres register and renew tenancy contracts, cancel them, and handle several other property requests. For a full guide to the service, see our [municipality and Ejari services](/services/municipality-services) page. Our guide to [Ejari in Al Qusais](/guides/ejari-al-qusais) has the steps, fees, renewal and cancellation.
 
 ### ICP centre for Emirates ID fingerprints
 
