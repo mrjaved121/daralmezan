@@ -1,7 +1,7 @@
 ---
 title: WPS in UAE 2026: Wage Protection System Rules for Employers
 h1: WPS in the UAE: the 2026 Wage Protection System rules, deadlines and penalties
-description: WPS in the UAE explained for 2026: the 1st-of-month salary deadline, the 85% rule, who is excluded, the SIF file, and what happens day by day when salaries are late.
+description: WPS in the UAE explained for 2026: the 1st-of-month salary deadline, the 85% rule, who is excluded, the SIF file, and what happens when salaries are late.
 summary: The UAE Wage Protection System in plain words: the new 2026 rules, who must use WPS, how to register, the SIF file, exclusions and the penalties for late salaries.
 keyword: WPS in UAE
 published: 2026-12-17

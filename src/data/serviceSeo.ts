@@ -89,7 +89,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     titleEn: "Accounting & Audit Services in Dubai",
     titleAr: "خدمات المحاسبة والتدقيق في دبي",
     descriptionEn:
-      "Bookkeeping, clear monthly reports and audit reports for Dubai companies, ready for your tax return, bank or licence renewal. Message us on WhatsApp for a quote.",
+      "Bookkeeping, clear monthly reports and audit reports for Dubai companies, ready for your tax return, bank or licence renewal. Ask us on WhatsApp for a quote.",
     descriptionAr:
       "مسك الدفاتر وتقارير شهرية واضحة وتقارير تدقيق لشركات دبي، جاهزة للإقرار الضريبي أو البنك أو تجديد الرخصة. راسلنا عبر واتساب لتحصل على عرض السعر.",
   },
@@ -105,7 +105,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     titleEn: "Family Visa in Dubai: Wife, Kids & Parents",
     titleAr: "الإقامة العائلية في دبي: إقامة الزوجة والأبناء والوالدين",
     descriptionEn:
-      "Sponsor your wife, husband, children or parents for a UAE family residence visa in Dubai. See the documents and the steps, then ask us on WhatsApp for the price.",
+      "Sponsor your wife, husband, children or parents for a UAE family residence visa in Dubai. See the documents and steps, then ask us on WhatsApp for the price.",
     descriptionAr:
       "اكفل زوجتك أو زوجك أو أبناءك أو والديك للحصول على إقامة عائلية في دبي. اطّلع على المستندات والخطوات ثم راسلنا عبر واتساب لمعرفة السعر.",
   },
@@ -129,7 +129,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     titleEn: "Emirates ID Dubai: New, Renewal & Replacement",
     titleAr: "الهوية الإماراتية في دبي: إصدار وتجديد وبدل فاقد",
     descriptionEn:
-      "Emirates ID help in Dubai: new card, renewal, or replacement for a lost or damaged card. We type the application and follow up. Ask us on WhatsApp for the price.",
+      "Emirates ID help in Dubai: new card, renewal, or replacement for a lost or damaged card. We type the application and follow up. Ask on WhatsApp for the price.",
     descriptionAr:
       "خدمات الهوية الإماراتية في دبي: إصدار بطاقة جديدة أو تجديدها أو بدل فاقد أو تالف. نطبع الطلب ونتابعه حتى الاستلام. راسلنا عبر واتساب لمعرفة السعر.",
   },
@@ -153,7 +153,7 @@ export const serviceSeo: Record<string, ServiceSeo> = {
     titleEn: "Legal Translation in Dubai: Arabic & English",
     titleAr: "الترجمة القانونية في دبي: عربي وإنجليزي",
     descriptionEn:
-      "Legal translation between Arabic and English in Dubai for courts, ministries and embassies, stamped by a Ministry of Justice licensed translator. Ask on WhatsApp.",
+      "Legal translation between Arabic and English in Dubai for courts, ministries and embassies, stamped by a Ministry of Justice licensed translator. Ask us today.",
     descriptionAr:
       "ترجمة قانونية بين العربية والإنجليزية في دبي للمحاكم والوزارات والسفارات، بختم مترجم مرخّص من وزارة العدل. راسلنا عبر واتساب لمعرفة السعر.",
   },
