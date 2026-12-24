@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 A trade licence amendment in Dubai is a request to the Dubai Department of Economy and Tourism (DET) to change one of the details on a mainland licence: the trade name, an activity, a partner, the manager or the address. Dubai's licensing law says the owner needs the department's approval before the change, and DET's service card lists a request fee of AED 500. This page takes the five common changes one by one, with the papers, the official fee lines and the order of work. Everything was checked on the official pages on 23 December 2026.
@@ -128,7 +128,7 @@ When an annex to the company contract is issued, DET's card adds signature fees:
 | Other amendments | AED 200 for the signature of each party |
 | Signature of one of the parties at a different service centre | AED 500 |
 
-These signature lines follow the fee schedule for notaries public in Dubai, Executive Council Resolution No. 4 of 2014, which lists AED 300 per party for an instrument worth up to AED 100,000, 0.5 per cent up to AED 15,000 above that, and AED 200 per party when the value is not specified. The Dubai Legislation Portal shows that this schedule was amended by Resolution No. 72 of 2025. That page would not open for us on 23 December 2026, so check the current notary amounts on the payment voucher.
+These signature lines follow the fee schedule for notaries public in Dubai, Executive Council Resolution No. 4 of 2014, which lists AED 300 per party for an instrument worth up to AED 100,000, 0.5 per cent up to AED 15,000 above that, and AED 200 per party when the value is not specified. The Dubai Legislation Portal shows that this schedule was amended by Resolution No. 72 of 2025. The portal lists that resolution as in force, issued on 15 September 2025 and published in Official Gazette issue No. 739 (checked on 24 December 2026). Its text is given only as a file to download, which we have not read yet, so the amounts above are those of the 2014 schedule: check the current notary amounts on the payment voucher.
 
 A regulator may charge its own fee for an outside approval, and that fee is not on DET's card. Our own fee is separate again, and we send it with the full price first.
 
@@ -244,6 +244,7 @@ All pages below were opened and checked on 23 December 2026.
 - [Dubai Legislation Portal: Law No. 13 of 2011 Regulating the Conduct of Economic Activities in the Emirate of Dubai](https://dlp.dubai.gov.ae/Legislation%20Reference/2011/Law%20No.%20(13)%20of%202011.html)
 - [Dubai Legislation Portal: Executive Council Resolution No. 13 of 2011 Approving Fees and Fines of the Department of Economic Development](https://dlp.dubai.gov.ae/Legislation%20Reference/2011/Executive%20Council%20Resolution%20No.%20(13)%20of%202011.html)
 - [Dubai Legislation Portal: Executive Council Resolution No. 4 of 2014 Approving the Fees and Fines Related to Notaries Public](https://dlp.dubai.gov.ae/Legislation%20Reference/2014/Executive%20Council%20Resolution%20No.%20(4)%20of%202014%20Approving%20the%20Fees%20and%20Fines%20Related%20to%20Notaries%20Public.html)
+- [Dubai Legislation Portal: Executive Council Resolution No. 72 of 2025 amending the notary fees resolution (status and gazette issue, checked 24 December 2026)](https://slc.dubai.gov.ae/en/legislation-portal/detail?id=0900000a80644207)
 - [UAE Government portal: steps to start a business on the mainland (additional approvals, Ejari)](https://u.ae/en/information-and-services/business/Doing-business/doing-business-on-the-mainland/steps-to-start-a-business-on-the-mainland)
 - [GDRFA Dubai: amendment of all types of residence permit data](https://www.gdrfad.gov.ae/en/services/dff87d9f-b81d-11ed-5210-4cd98f768936)
 - [Dubai Land Department: frequently asked questions (an active Ejari cannot be modified)](https://dubailand.gov.ae/en/frequently-asked-questions/)
