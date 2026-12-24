@@ -8,7 +8,7 @@ import { landingWps } from "@/data/landingWps";
 import { defaultSteps, serviceDetails } from "@/data/serviceDetails";
 import { serviceSeo } from "@/data/serviceSeo";
 import { categories, getRelatedServices, getService, services } from "@/data/services";
-import { getGuides } from "@/lib/guides";
+import { getGuides, guideFor } from "@/lib/guides";
 import { getServiceText } from "@/lib/serviceText";
 import { routing } from "@/i18n/routing";
 import { formatDate, formatPrice, href, pick } from "@/lib/format";
@@ -165,16 +165,23 @@ export default async function ServicePage({ params }: Props) {
             </Link>
           </p>
         ) : null}
-        {serviceGuides.map((guide) => (
-          <p key={guide.slug} className="mt-3">
-            <Link
-              href={href("en", `/guides/${guide.slug}`)}
-              className="link inline-flex min-h-11 items-center"
-            >
-              {locale === "ar" ? `اقرأ الدليل الكامل (بالإنجليزية): ${guide.h1}` : `Read the full guide: ${guide.h1}`}
-            </Link>
-          </p>
-        ))}
+        {serviceGuides.map((item) => {
+          const { guide, locale: guideLocale } = guideFor(item, locale);
+          return (
+            <p key={guide.slug} className="mt-3">
+              <Link
+                href={href(guideLocale, `/guides/${guide.slug}`)}
+                className="link inline-flex min-h-11 items-center"
+              >
+                {locale !== "ar"
+                  ? `Read the full guide: ${guide.h1}`
+                  : guideLocale === "ar"
+                    ? `اقرأ الدليل الكامل: ${guide.h1}`
+                    : `اقرأ الدليل الكامل (بالإنجليزية): ${guide.h1}`}
+              </Link>
+            </p>
+          );
+        })}
       </PageHero>
 
       <div className="section bg-surface">
@@ -239,16 +246,23 @@ export default async function ServicePage({ params }: Props) {
             </h2>
             {topicGuides.length > 0 ? (
               <ul className="mt-3">
-                {topicGuides.map((guide) => (
-                  <li key={guide.slug}>
-                    <Link
-                      href={href("en", `/guides/${guide.slug}`)}
-                      className="link inline-flex min-h-11 items-center"
-                    >
-                      {locale === "ar" ? `دليل (بالإنجليزية): ${guide.h1}` : `Guide: ${guide.h1}`}
-                    </Link>
-                  </li>
-                ))}
+                {topicGuides.map((item) => {
+                  const { guide, locale: guideLocale } = guideFor(item, locale);
+                  return (
+                    <li key={guide.slug}>
+                      <Link
+                        href={href(guideLocale, `/guides/${guide.slug}`)}
+                        className="link inline-flex min-h-11 items-center"
+                      >
+                        {locale !== "ar"
+                          ? `Guide: ${guide.h1}`
+                          : guideLocale === "ar"
+                            ? `دليل: ${guide.h1}`
+                            : `دليل (بالإنجليزية): ${guide.h1}`}
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
             ) : null}
             <LocalGuideLinks locale={locale} className={topicGuides.length > 0 ? "" : "mt-3"} />

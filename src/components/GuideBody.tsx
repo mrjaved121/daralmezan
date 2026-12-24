@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { GuideBlock } from "@/lib/guides";
+import { getGuide, getGuides, type GuideBlock } from "@/lib/guides";
 
 /** Turns [text](url) and **bold** inside a line into links and bold text. */
 function inline(text: string, locale: string): ReactNode[] {
@@ -13,8 +13,19 @@ function inline(text: string, locale: string): ReactNode[] {
     if (match[3]) {
       out.push(<strong key={match.index}>{match[3]}</strong>);
     } else if (match[2].startsWith("/")) {
-      // Guides exist in English only, so a link to a guide always goes to /en.
-      const language = match[2].startsWith("/guides") ? "en" : locale;
+      // A link to a guide goes to the Arabic guide when there is one, otherwise to the English one.
+      const guideSlug = match[2].match(/^\/guides\/([^/#?]+)/)?.[1];
+      const language = guideSlug
+        ? locale === "ar" && getGuide(guideSlug, "ar")
+          ? "ar"
+          : getGuide(guideSlug, "en")
+            ? "en"
+            : "ar"
+        : match[2].startsWith("/guides")
+          ? getGuides(locale).length > 0
+            ? locale
+            : "en"
+          : locale;
       out.push(
         <Link key={match.index} href={`/${language}${match[2]}`}>
           {match[1]}

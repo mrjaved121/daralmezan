@@ -4,7 +4,12 @@ import path from "node:path";
 /**
  * Guides (long articles) live as Markdown files in /content/guides.
  * One file = one guide. The file name is the URL: typing-center-dubai.md
- * -> /en/guides/typing-center-dubai. Guides are written in English only.
+ * -> /en/guides/typing-center-dubai.
+ *
+ * Arabic guides live in /content/guides-ar, in the same format, and show at
+ * /ar/guides/<file name>. A file with the same name in both folders is one guide in
+ * two languages. A guide may also exist in one language only: then the other
+ * language's address sends the visitor to the language that exists.
  *
  * Supported Markdown: ## and ### headings, paragraphs, "- " lists,
  * "1. " lists, | tables |, "> " notes, [links](url) and **bold**.
@@ -42,6 +47,7 @@ export type Guide = {
 };
 
 const DIR = path.join(process.cwd(), "content", "guides");
+const DIR_AR = path.join(process.cwd(), "content", "guides-ar");
 
 function slugify(text: string): string {
   return text
@@ -188,22 +194,35 @@ function parseGuide(slug: string, raw: string): Guide {
   };
 }
 
-let cache: Guide[] | null = null;
+const cache: { en?: Guide[]; ar?: Guide[] } = {};
 
-/** Every guide, newest first. */
-export function getGuides(): Guide[] {
-  if (!cache) {
-    cache = fs
-      .readdirSync(DIR)
-      .filter((file) => file.endsWith(".md"))
-      .map((file) =>
-        parseGuide(file.replace(/\.md$/, ""), fs.readFileSync(path.join(DIR, file), "utf8")),
-      )
-      .sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug));
+/** Every guide written in this language (English by default), newest first. */
+export function getGuides(locale: string = "en"): Guide[] {
+  const key = locale === "ar" ? "ar" : "en";
+  const dir = key === "ar" ? DIR_AR : DIR;
+  if (!cache[key]) {
+    cache[key] = !fs.existsSync(dir)
+      ? []
+      : fs
+          .readdirSync(dir)
+          .filter((file) => file.endsWith(".md"))
+          .map((file) =>
+            parseGuide(file.replace(/\.md$/, ""), fs.readFileSync(path.join(dir, file), "utf8")),
+          )
+          .sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug));
   }
-  return cache;
+  return cache[key];
 }
 
-export function getGuide(slug: string): Guide | undefined {
-  return getGuides().find((guide) => guide.slug === slug);
+export function getGuide(slug: string, locale: string = "en"): Guide | undefined {
+  return getGuides(locale).find((guide) => guide.slug === slug);
+}
+
+/**
+ * How to link to an English guide from a page in this language: the Arabic version
+ * when the page is Arabic and the guide has one, otherwise the English guide.
+ */
+export function guideFor(guide: Guide, locale: string): { guide: Guide; locale: "en" | "ar" } {
+  const arabic = locale === "ar" ? getGuide(guide.slug, "ar") : undefined;
+  return arabic ? { guide: arabic, locale: "ar" } : { guide, locale: "en" };
 }

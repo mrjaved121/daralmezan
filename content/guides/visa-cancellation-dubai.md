@@ -5,12 +5,12 @@ description: Visa cancellation in Dubai: who applies, MOHRE and GDRFA steps, doc
 summary: Who can cancel a residence visa in Dubai, the steps for employees, families and investors, how long you can stay afterwards, and the mistakes that cost money.
 keyword: visa cancellation in Dubai
 published: 2026-12-17
-updated: 2026-12-20
+updated: 2026-12-24
 service: visa-renewal-cancellation
 ---
 Visa cancellation in Dubai is done by the sponsor, not by the visa holder. For an employee, the company first cancels the labour contract and work permit with the Ministry of Human Resources and Emiratisation (MOHRE), and the employee signs. Then the residence visa is cancelled with the immigration authority, which is GDRFA Dubai for visas issued in Dubai. After cancellation you get a grace period to leave the UAE or to get a new visa. The official UAE portal says it is up to six months, depending on your resident category.
 
-This guide explains the cancellation process for employees, family members and investors, the documents, the grace period, the fines, and what to do before you sign anything. It was checked against official sources on 17 December 2026, and the sections on online cancellation, fees and free zones were added and checked on 20 December 2026.
+This guide explains the cancellation process for employees, family members and investors, the documents, the grace period, the fines, and what to do before you sign anything. It was checked against official sources on 17 December 2026, and the sections on online cancellation and free zones were added and checked on 20 December 2026. The GDRFA Dubai fee, processing time and grace period were checked again on 24 December 2026.
 
 > Short answer: the sponsor applies. Employees sign the labour cancellation only after they have received their dues. Dependants' visas are cancelled before the sponsor's own visa. Check your grace period online and act before it ends, because the overstay fine is AED 50 per day.
 
@@ -104,9 +104,11 @@ The cost has two parts: the labour cancellation and the immigration cancellation
 | Part | What the authority says |
 |---|---|
 | Work permit and contract cancellation (MOHRE) | Free of charge on the MOHRE website and smart app, except federal charges. A business service centre can charge a commission of up to AED 72. |
-| Residence visa cancellation (GDRFA Dubai), person inside the UAE | GDRFA Dubai's help page lists AED 190 plus Amer center fees for individuals, and AED 225 for companies. |
+| Residence visa cancellation (GDRFA Dubai) | GDRFA Dubai's service page lists AED 100 for the cancellation, plus AED 10 Knowledge Dirham and AED 10 Innovation Dirham: AED 120 in total. An Amer center adds its own service charge. |
 
-Sources: MOHRE, "Cancellation of Work Permits and Employment Contracts", and GDRFA Dubai, "What are the residence cancellation procedures?", both checked on 20 December 2026. Fees can change, and the official system shows the exact amount before payment.
+Sources: MOHRE, "Cancellation of Work Permits and Employment Contracts", and GDRFA Dubai, "Cancellation of all types of residence permits", both checked on 24 December 2026. An older GDRFA help page that listed AED 190 and AED 225 is no longer online, so we removed those amounts. Fees can change, and the official system shows the exact amount before payment.
+
+GDRFA Dubai gives the expected time for its part as 48 hours. MOHRE gives two working days for the work permit cancellation.
 
 A typing center or PRO adds its own service fee for the work. Ask for the government fee and the service fee as two separate lines. Overstay fines, if any, are paid on top and are not part of the cancellation fee.
 
@@ -167,6 +169,8 @@ The owner's visa is normally the last one to be cancelled when a company closes.
 ## Grace period after visa cancellation
 
 After a residence visa is cancelled or expires, you may stay for a grace period. The official UAE portal says residents get grace periods of up to six months, according to the resident category. It does not list the days for each category on that page.
+
+GDRFA Dubai is more exact for visas issued in Dubai. Its service page says that after a residence permit is cancelled or expires, there is a grace period of 60 days during which you may remain in the country (checked on 24 December 2026).
 
 Gulf News has published the breakdown below, in an article updated in July 2026.
 
@@ -273,7 +277,7 @@ Yes, but the sponsor applies, not the visa holder. GDRFA Dubai offers the cancel
 
 ### How much does visa cancellation cost in Dubai?
 
-GDRFA Dubai's help page lists AED 190 plus Amer center fees for individuals and AED 225 for companies, for a person inside the UAE. MOHRE says its work permit cancellation is free on its website and app, except federal charges. These amounts were checked on 20 December 2026.
+GDRFA Dubai's service page lists AED 100 for the residence permit cancellation, plus AED 10 Knowledge Dirham and AED 10 Innovation Dirham, so AED 120 in government fees. MOHRE says its work permit cancellation is free on its website and app, except federal charges. These amounts were checked on 24 December 2026.
 
 ### Who can cancel a residence visa in Dubai?
 
@@ -281,7 +285,7 @@ The sponsor. For an employee it is the employer, and for a family member it is t
 
 ### How long can I stay in the UAE after visa cancellation?
 
-The official UAE portal says the grace period is up to six months, depending on your resident category. Reported periods are 30, 60, 90 or 180 days. Check your own file on the ICP smart services website under File Validity, or read the date on your cancellation paper.
+GDRFA Dubai's service page says 60 days after a residence permit is cancelled or expires. The official UAE portal says grace periods reach up to six months, depending on your resident category. Check your own file on the ICP smart services website under File Validity, or read the date on your cancellation paper.
 
 ### How do I check my grace period after visa cancellation?
 
@@ -313,7 +317,7 @@ In many cases, yes. The sponsor applies and gives the exit details. A residence 
 
 ### How long does visa cancellation take in Dubai?
 
-There is no fixed time in the rules. When the documents and signatures are ready, the labour cancellation and the visa cancellation are usually short online steps. Delays come from unpaid dues, a missing signature or a blocked company file.
+GDRFA Dubai lists 48 hours as the expected time for the residence cancellation, and MOHRE lists two working days for the work permit cancellation. Delays come from unpaid dues, a missing signature or a blocked company file.
 
 ### Does my health insurance continue after cancellation?
 
@@ -326,7 +330,6 @@ Not for the whole grace period. Gulf News reports that in Dubai the employer mus
 - [Gulf News: how to check your UAE visa grace period online](https://gulfnews.com/living-in-uae/visa-immigration/how-to-check-your-uae-visa-grace-period-online-1.1712320106389)
 - [Gulf News: health insurance during the grace period](https://gulfnews.com/living-in-uae/visa-immigration/uae-visa-cancellation-health-insurance-grace-period-1.500682203)
 - [GDRFA Dubai: cancellation of all types of residence permits](https://gdrfad.gov.ae/en/services/0613ab0e-5858-11ea-0320-0050569629e8)
-- [GDRFA Dubai: what are the residence cancellation procedures?](https://gdrfad.gov.ae/en/node/2106)
 - [MOHRE: cancellation of work permits and employment contracts](https://www.mohre.gov.ae/en/services/cancellation-of-work-permits-and-employment-contracts-2022)
 - [DMCC: employee residence visa cancellation guidelines](https://dmcc.ae/members/support/knowledge-bank/employee-residence-visa-cancellation-guidelines)
 - [RAKEZ: visa cancellation for an employee](https://rakez.com/en/service-cards/visa-services/visa-cancellation-employee)

@@ -5,9 +5,16 @@ Rules: `content/SERVICE-RULES.md`. The daily run takes the first three open line
 
 ## Queue
 
-### Service pages (English and Arabic)
+### Service pages (English and Arabic) and Arabic guides
 
 Order: the new pages, then the pages that Google already shows highest or most often.
+
+Arabic guides (owner, 24 December 2026: "put the arabic topics to get ranking"): an item that
+starts with "guide: (Arabic)" is a new Arabic guide, `content/guides-ar/<slug>.md`, written as the
+section "Arabic guides" of `content/GUIDE-RULES.md` says (2,400 words or more, Arabic official
+pages opened on the day, model `content/guides-ar/visa-cancellation-dubai.md`). Check it with
+`node scripts/check-guides.mjs ar/<slug>`. Its live address is `https://bizzaxiss.com/ar/guides/<slug>`.
+The first Arabic guide, visa-cancellation-dubai (إلغاء الإقامة في دبي), was written on 24 December 2026.
 
 - [x] 1. trade-license-renewal (new page)
 - [x] 2. investor-partner-visa (new page)
@@ -17,34 +24,45 @@ Order: the new pages, then the pages that Google already shows highest or most o
 - [x] 6. trademark-registration (Arabic page near position 12 to 17 for تسجيل علامة تجارية دبي and مكاتب تسجيل العلامات التجارية في الإمارات)
 - [ ] 7. wps-payroll (the landing page /wps-salary-processing-dubai is about the offer; do not repeat it) (position 22 for خدمات الرواتب دبي)
 - [ ] 8. certificate-attestation (most seen service page, position 90)
-- [ ] 9. visa-renewal-cancellation
-- [ ] 10. typing-document-clearing
-- [ ] 11. employment-visa
-- [ ] 12. pro-services
-- [ ] 13. business-setup (the landing page /business-setup-uae is about the offer; do not repeat it)
-- [ ] 14. family-visa
-- [ ] 15. emirates-id
-- [ ] 16. vat-corporate-tax
-- [ ] 17. bank-account-opening
-- [ ] 18. company-liquidation
-- [ ] 19. municipality-services
-- [ ] 20. legal-translation
-- [ ] 21. court-notary
-- [ ] 22. accounts-auditing
-- [ ] 23. medical-insurance
+- [ ] 9. guide: (Arabic) typing-center-dubai — keyword: مركز طباعة دبي. Also: مراكز الطباعة في دبي، مكتب طباعة دبي، مراكز آمر وتسهيل
+- [ ] 10. visa-renewal-cancellation
+- [ ] 11. typing-document-clearing
+- [ ] 12. guide: (Arabic) mofa-attestation-charges-dubai — keyword: رسوم تصديق وزارة الخارجية دبي. Also: تصديق الشهادات في دبي، تصديق عقد الزواج، رسوم تصديق الشهادة الجامعية
+- [ ] 13. employment-visa
+- [ ] 14. pro-services
+- [ ] 15. guide: (Arabic) wps-uae-wage-protection-system — keyword: نظام حماية الأجور. Also: نظام حماية الأجور الإمارات، خدمات الرواتب دبي، غرامات تأخير الرواتب
+- [ ] 16. business-setup (the landing page /business-setup-uae is about the offer; do not repeat it)
+- [ ] 17. family-visa
+- [ ] 18. guide: (Arabic) employment-visa-dubai — keyword: تأشيرة العمل في دبي. Also: إقامة العمل دبي، خطوات إصدار إقامة عمل، تكلفة إقامة العمل
+- [ ] 19. emirates-id
+- [ ] 20. vat-corporate-tax
+- [ ] 21. guide: (Arabic) family-visa-dubai-requirements — keyword: شروط إقامة الزوجة والأبناء في دبي. Also: الإقامة العائلية دبي، كفالة الزوجة، الراتب المطلوب لكفالة العائلة
+- [ ] 22. bank-account-opening
+- [ ] 23. company-liquidation
+- [ ] 24. guide: (Arabic) establishment-card-dubai — keyword: بطاقة المنشأة دبي. Also: تجديد بطاقة المنشأة، رسوم بطاقة المنشأة
+- [ ] 25. municipality-services
+- [ ] 26. legal-translation
+- [ ] 27. guide: (Arabic) labour-card-dubai — keyword: بطاقة العمل في دبي. Also: تصريح العمل الإمارات، تجديد بطاقة العمل، رسوم تصريح العمل
+- [ ] 28. court-notary
+- [ ] 29. accounts-auditing
+- [ ] 30. guide: (Arabic) business-setup-dubai — keyword: تأسيس شركة في دبي. Also: تأسيس شركة في الإمارات، تأسيس الأعمال في الإمارات، تكلفة تأسيس شركة في دبي (Search Console shows these Arabic searches at position 86 to 97; do not repeat the landing page /business-setup-uae)
+- [ ] 31. medical-insurance
+- [ ] 32. guide: (Arabic) pro-services-dubai — keyword: تعقيب المعاملات في دبي. Also: مندوب علاقات حكومية دبي، خدمات رجال الأعمال دبي
+- [ ] 33. guide: (Arabic) document-clearing-services-dubai — keyword: تخليص المعاملات في دبي. Also: مكتب تخليص معاملات دبي، تخليص المستندات
+- [ ] 34. guide: (Arabic) small-business-ideas-in-dubai — keyword: أفكار مشاريع صغيرة في دبي. Also: مشروع صغير في دبي، رخصة مشروع منزلي دبي
 
 ### Guides to extend to 3,000 words or more
 
 Keep the URL, title and `published` date. Add useful new sections, check every fact again and set
 `updated` to the day of the work. Check with `node scripts/check-guides.mjs <slug>`.
 
-- [ ] 24. guide: document-clearing-services-dubai
-- [ ] 25. guide: dubai-south-business-hub-free-zone
-- [ ] 26. guide: family-visa-dubai-requirements
-- [ ] 27. guide: pro-services-dubai
-- [ ] 28. guide: employment-visa-dubai
-- [ ] 29. guide: typing-center-dubai
-- [ ] 30. guide: small-business-ideas-in-dubai
+- [ ] 35. guide: document-clearing-services-dubai
+- [ ] 36. guide: dubai-south-business-hub-free-zone
+- [ ] 37. guide: family-visa-dubai-requirements
+- [ ] 38. guide: pro-services-dubai
+- [ ] 39. guide: employment-visa-dubai
+- [ ] 40. guide: typing-center-dubai
+- [ ] 41. guide: small-business-ideas-in-dubai
 
 ## Done notes
 

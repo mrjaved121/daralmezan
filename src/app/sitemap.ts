@@ -38,20 +38,57 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/terms", priority: 0.2 },
   ];
 
-  // Guides are in English only, each with its own "last changed" date.
-  const guides = getGuides();
+  // Guides: English ones in content/guides, Arabic ones in content/guides-ar, each with its
+  // own "last changed" date. A guide written in both languages names its other language.
+  const guides = getGuides("en");
+  const arabicGuides = getGuides("ar");
+  const guideLanguages = (path: string, inEnglish: boolean, inArabic: boolean) => ({
+    languages: {
+      ...(inEnglish ? { en: absoluteUrl("en", path) } : {}),
+      ...(inArabic ? { ar: absoluteUrl("ar", path) } : {}),
+      "x-default": absoluteUrl(inEnglish ? "en" : "ar", path),
+    },
+  });
   const guideEntries: MetadataRoute.Sitemap = [
     {
       url: absoluteUrl("en", "/guides"),
       ...(guides[0] ? { lastModified: guides[0].updated } : {}),
       changeFrequency: "weekly",
       priority: 0.8,
+      alternates: guideLanguages("/guides", true, arabicGuides.length > 0),
     },
     ...guides.map((guide) => ({
       url: absoluteUrl("en", `/guides/${guide.slug}`),
       lastModified: guide.updated,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+      alternates: guideLanguages(
+        `/guides/${guide.slug}`,
+        true,
+        arabicGuides.some((item) => item.slug === guide.slug),
+      ),
+    })),
+    ...(arabicGuides.length > 0
+      ? [
+          {
+            url: absoluteUrl("ar", "/guides"),
+            lastModified: arabicGuides[0].updated,
+            changeFrequency: "weekly" as const,
+            priority: 0.8,
+            alternates: guideLanguages("/guides", true, true),
+          },
+        ]
+      : []),
+    ...arabicGuides.map((guide) => ({
+      url: absoluteUrl("ar", `/guides/${guide.slug}`),
+      lastModified: guide.updated,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      alternates: guideLanguages(
+        `/guides/${guide.slug}`,
+        guides.some((item) => item.slug === guide.slug),
+        true,
+      ),
     })),
   ];
 

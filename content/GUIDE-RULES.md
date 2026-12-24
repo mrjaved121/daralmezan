@@ -102,6 +102,40 @@ The answer, in one short paragraph.
     - If the session lists the owner's skill "seo-geo-optimizer", load it and apply its
       guidance for writing a page; where it differs from this file, this file wins.
 
+## Arabic guides (owner, 24 December 2026: "put the arabic topics to get ranking")
+
+Arabic searches rank much higher for this site than English ones (Search Console, 22 Dec 2026:
+positions 7 to 30 in Arabic against about 80 in English), so guides are now also written in Arabic.
+
+- An Arabic guide is `content/guides-ar/<slug>.md`, in the same format as an English guide, and
+  shows at `/ar/guides/<slug>`. Use the SAME slug as the English guide on the same subject: the
+  site then links the two languages. Slugs stay in English letters.
+- 2,400 words or more (Arabic joins small words, so this equals about 3,000 English words).
+  All other rules of this file apply: title 62 characters or fewer, description 130 to 160,
+  8 or more `## ` sections, a table, numbered steps, 6 or more questions, 3 or more official sources.
+- Write it in Arabic for Arabic readers: clear Modern Standard Arabic as the UAE government sites
+  write it. It is not a word-for-word translation. Open the ARABIC version of each official page
+  on the day, take the authority's own Arabic names for services, documents and fees, and check
+  every amount again. If the Arabic and English official pages differ, say what each one states.
+- `title`, `h1`, `description`, `summary` and `keyword` are in Arabic. The keyword is the phrase
+  people type (see the item in the queue).
+- Links: `/services/<slug>` and `/guides/<slug>` without a language. The site sends an Arabic
+  reader to the Arabic page when there is one.
+- No phone number. BizzAxiss is written "BizzAxiss" in the text.
+- Model: `content/guides-ar/visa-cancellation-dubai.md`.
+- Check with `node scripts/check-guides.mjs ar/<slug>`.
+- If the facts of the English guide turn out to be out of date, correct the English guide in the
+  same commit and set its `updated` date (24 Dec 2026: the GDRFA cancellation fee was corrected
+  this way).
+
+## When an official page will not open
+
+Cloud runs cannot open some government pages (robots errors, blocked addresses, pages that load
+their text with scripts). Do not guess and do not use a competitor's number. Write the page
+without that figure, say on the page where the system shows it, and add one line to
+`content/fee-gaps.md`: the date, the file, the address that would not open and the fact that is
+missing. The owner's browser session opens those pages and fills the gaps.
+
 ## Before pushing
 
 ```

@@ -1,26 +1,41 @@
-// Checks the guides in content/guides before they are published.
+// Checks the guides in content/guides (English) and content/guides-ar (Arabic) before they are published.
 //   node scripts/check-guides.mjs                 checks every guide (basic checks)
-//   node scripts/check-guides.mjs <slug> ...      also applies the strict checks to those guides
-// Strict checks: 3,000+ words, title and description length, FAQ and sources.
+//   node scripts/check-guides.mjs <slug> ...      also applies the strict checks to those English guides
+//   node scripts/check-guides.mjs ar/<slug> ...   the same for Arabic guides
+// Strict checks: 3,000+ words (Arabic: 2,400+, because Arabic joins small words), title and
+// description length, FAQ and sources.
 // Exit code 1 when a check fails, so a bad guide is never pushed.
 import fs from "node:fs";
 import path from "node:path";
 
 const root = process.cwd();
-const dir = path.join(root, "content", "guides");
-const strict = new Set(process.argv.slice(2).map((name) => name.replace(/\.md$/, "")));
+const folders = { en: path.join(root, "content", "guides"), ar: path.join(root, "content", "guides-ar") };
+const MIN_WORDS = { en: 3000, ar: 2400 };
+// "typing-center-dubai" means the English guide, "ar/typing-center-dubai" the Arabic one.
+const strict = new Set(
+  process.argv.slice(2).map((name) => {
+    const clean = name.replace(/\.md$/, "");
+    return clean.includes("/") ? clean : `en/${clean}`;
+  }),
+);
+const slugsIn = (folder) =>
+  new Set(
+    fs.existsSync(folder)
+      ? fs
+          .readdirSync(folder)
+          .filter((file) => file.endsWith(".md"))
+          .map((file) => file.replace(/\.md$/, ""))
+      : [],
+  );
 
 const serviceSlugs = new Set(
   [...fs.readFileSync(path.join(root, "src", "data", "services.ts"), "utf8").matchAll(/^\s+slug: "([^"]+)"/gm)].map(
     (match) => match[1],
   ),
 );
-const guideSlugs = new Set(
-  fs
-    .readdirSync(dir)
-    .filter((file) => file.endsWith(".md"))
-    .map((file) => file.replace(/\.md$/, "")),
-);
+const slugs = { en: slugsIn(folders.en), ar: slugsIn(folders.ar) };
+// A link to /guides/<slug> works when the guide exists in either language.
+const guideSlugs = new Set([...slugs.en, ...slugs.ar]);
 const pages = new Set([
   "/",
   "/services",
@@ -42,9 +57,10 @@ const plain = (text) => text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\*
 const errors = [];
 const report = [];
 
-for (const slug of [...guideSlugs].sort()) {
-  const fail = (message) => errors.push(`${slug}: ${message}`);
-  const raw = fs.readFileSync(path.join(dir, `${slug}.md`), "utf8");
+for (const lang of ["en", "ar"]) for (const slug of [...slugs[lang]].sort()) {
+  const name = lang === "en" ? slug : `ar/${slug}`;
+  const fail = (message) => errors.push(`${name}: ${message}`);
+  const raw = fs.readFileSync(path.join(folders[lang], `${slug}.md`), "utf8");
   const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!match) {
     fail("the top block between --- lines is missing");
@@ -89,10 +105,20 @@ for (const slug of [...guideSlugs].sort()) {
     .filter(Boolean).length;
   const questions = (faq.match(/^### /gm) ?? []).length;
   const sourceLinks = (sources.match(/\]\(https:\/\/[^)]+\)/g) ?? []).length;
-  report.push(`${String(words).padStart(5)} words  ${slug}`);
+  report.push(`${String(words).padStart(5)} words  ${name}`);
 
-  if (strict.has(slug)) {
-    if (words < 3000) fail(`${words} words. A guide needs 3,000 or more`);
+  if (lang === "ar") {
+    // An Arabic guide is written in Arabic: names of systems and links may stay in Latin letters.
+    const text = plain(`${meta.title ?? ""} ${meta.h1 ?? ""} ${main} ${faq}`).replace(/https?:\S+/g, " ");
+    const arabic = (text.match(/[\u0600-\u06FF]/g) ?? []).length;
+    const latin = (text.match(/[A-Za-z]/g) ?? []).length;
+    if (arabic < latin * 4) fail("the text is not mostly Arabic");
+    if (!/[\u0600-\u06FF]/.test(meta.title ?? "")) fail("the title must be in Arabic");
+    if (/\+?971[\s\d-]{7,}|\b05\d[\s-]?\d{3}[\s-]?\d{4}\b/.test(body)) fail("do not print a phone number");
+  }
+
+  if (strict.has(`${lang}/${slug}`)) {
+    if (words < MIN_WORDS[lang]) fail(`${words} words. This guide needs ${MIN_WORDS[lang]} or more`);
     if (meta.title && meta.title.length > 62) fail(`title is ${meta.title.length} characters (62 at most)`);
     if (meta.description && (meta.description.length < 130 || meta.description.length > 160)) {
       fail(`description is ${meta.description.length} characters (130 to 160)`);
@@ -103,11 +129,14 @@ for (const slug of [...guideSlugs].sort()) {
   }
 }
 
-for (const slug of strict) if (!guideSlugs.has(slug)) errors.push(`${slug}: no such file in content/guides`);
+for (const name of strict) {
+  const [lang, slug] = name.split("/");
+  if (!slugs[lang]?.has(slug)) errors.push(`${name}: no such guide file`);
+}
 
 console.log(report.join("\n"));
 if (errors.length > 0) {
   console.error(`\n${errors.length} problem(s):\n- ${errors.join("\n- ")}`);
   process.exit(1);
 }
-console.log(`\nAll ${guideSlugs.size} guides passed.`);
+console.log(`\nAll ${slugs.en.size + slugs.ar.size} guides passed.`);

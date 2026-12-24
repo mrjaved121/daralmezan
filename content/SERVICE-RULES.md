@@ -59,6 +59,12 @@ Allowed in the body: paragraphs, `## ` and `### ` headings, `- ` lists, `1. ` li
    Links to guides are allowed, but say that the guide is in English.
 7. Titles, descriptions, slugs, prices, code and design are not changed.
 
+## When an official page will not open
+
+Follow "When an official page will not open" in `content/GUIDE-RULES.md`: write the page without
+the missing figure and add a line to `content/fee-gaps.md`. Do not skip the whole page for one
+missing figure.
+
 ## Before pushing
 
 ```

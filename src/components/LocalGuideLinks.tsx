@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getGuides } from "@/lib/guides";
+import { getGuides, guideFor } from "@/lib/guides";
 import type { Locale } from "@/i18n/routing";
 import { href } from "@/lib/format";
 
@@ -14,19 +14,26 @@ export function isAreaGuide(slug: string): boolean {
   return AREA_SLUGS.some((area) => slug.endsWith(area));
 }
 
-/** Links to the area guides (English only). No area text is shown on the pages, only these links (owner, 20 Dec 2026). */
+/** Links to the area guides (the Arabic version where one exists). No area text is shown on the pages, only these links (owner, 20 Dec 2026). */
 export default function LocalGuideLinks({ locale, className = "" }: { locale: Locale; className?: string }) {
   const guides = getGuides().filter((guide) => isAreaGuide(guide.slug));
   if (guides.length === 0) return null;
   return (
     <ul className={className}>
-      {guides.map((guide) => (
-        <li key={guide.slug}>
-          <Link href={href("en", `/guides/${guide.slug}`)} className="link inline-flex min-h-11 items-center">
-            {locale === "ar" ? `دليل (بالإنجليزية): ${guide.h1}` : `Guide: ${guide.h1}`}
-          </Link>
-        </li>
-      ))}
+      {guides.map((item) => {
+        const { guide, locale: guideLocale } = guideFor(item, locale);
+        return (
+          <li key={guide.slug}>
+            <Link href={href(guideLocale, `/guides/${guide.slug}`)} className="link inline-flex min-h-11 items-center">
+              {locale !== "ar"
+                ? `Guide: ${guide.h1}`
+                : guideLocale === "ar"
+                  ? `دليل: ${guide.h1}`
+                  : `دليل (بالإنجليزية): ${guide.h1}`}
+            </Link>
+          </li>
+        );
+      })}
     </ul>
   );
 }
