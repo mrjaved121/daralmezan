@@ -222,6 +222,8 @@ Business Bay is an office district next to Downtown Dubai. Most clients here are
 
 Wherever you are in Dubai, the rule is the same: the authority is decided by the type of service and by the emirate that issued the visa, not by the area where you live.
 
+For Bur Dubai, Al Karama and Al Quoz, see our guide to a [typing center in Bur Dubai and Al Quoz](/guides/typing-center-bur-dubai).
+
 ## How BizzAxiss can help
 
 BizzAxiss is a private company in Dubai. We are not a government office. We help people and companies with typing, [PRO services](/services/pro-services) and document clearing.
