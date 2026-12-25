@@ -22,9 +22,9 @@ The first Arabic guide, visa-cancellation-dubai (إلغاء الإقامة في 
 - [x] 4. company-amendments (new page: trade name, activity, partner, manager, address)
 - [x] 5. golden-visa (Search Console 21 Dec: Arabic page near position 7 for تكلفة الاقامة الذهبية الامارات, 54 for الاقامة الذهبية دبي)
 - [x] 6. trademark-registration (Arabic page near position 12 to 17 for تسجيل علامة تجارية دبي and مكاتب تسجيل العلامات التجارية في الإمارات)
-- [ ] 7. wps-payroll (the landing page /wps-salary-processing-dubai is about the offer; do not repeat it) (position 22 for خدمات الرواتب دبي)
-- [ ] 8. certificate-attestation (most seen service page, position 90)
-- [ ] 9. guide: (Arabic) typing-center-dubai — keyword: مركز طباعة دبي. Also: مراكز الطباعة في دبي، مكتب طباعة دبي، مراكز آمر وتسهيل
+- [x] 7. wps-payroll (the landing page /wps-salary-processing-dubai is about the offer; do not repeat it) (position 22 for خدمات الرواتب دبي)
+- [x] 8. certificate-attestation (most seen service page, position 90)
+- [x] 9. guide: (Arabic) typing-center-dubai — keyword: مركز طباعة دبي. Also: مراكز الطباعة في دبي، مكتب طباعة دبي، مراكز آمر وتسهيل
 - [ ] 10. visa-renewal-cancellation
 - [ ] 11. typing-document-clearing
 - [ ] 12. guide: (Arabic) mofa-attestation-charges-dubai — keyword: رسوم تصديق وزارة الخارجية دبي. Also: تصديق الشهادات في دبي، تصديق عقد الزواج، رسوم تصديق الشهادة الجامعية
@@ -73,3 +73,6 @@ Keep the URL, title and `published` date. Add useful new sections, check every f
 2. 2026-12-24 – https://bizzaxiss.com/en/services/investor-partner-visa – 4086 / 3185 words
 5. 2026-12-24 – https://bizzaxiss.com/en/services/golden-visa – 3962 / 3310 words
 6. 2026-12-24 – https://bizzaxiss.com/en/services/trademark-registration – 3876 / 3088 words
+7. 2026-12-25 – https://bizzaxiss.com/en/services/wps-payroll – 4147 / 3369 words
+8. 2026-12-25 – https://bizzaxiss.com/en/services/certificate-attestation – 3606 / 2970 words
+9. 2026-12-25 – https://bizzaxiss.com/ar/guides/typing-center-dubai – 2873 words
