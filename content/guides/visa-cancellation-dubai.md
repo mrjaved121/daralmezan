@@ -144,7 +144,7 @@ A family visa is tied to the sponsor's visa. The official portal gives two rules
 - A dependant's visa **cannot expire later** than the sponsor's visa.
 - A sponsor must **cancel the dependants' visas first**, before cancelling his or her own.
 
-So if you sponsor your wife and two children and you are leaving your job, the order is: the three family visas, then your own labour cancellation and visa cancellation.
+So if you sponsor your wife and two children and you are leaving your job, the order is: the three family visas, then your own labour cancellation and visa cancellation. Our guide to [family visa cancellation in Dubai](/guides/family-visa-cancellation-dubai) covers each family member, the hold service and a dependant who is outside the UAE.
 
 ### Changing jobs without sending the family home
 

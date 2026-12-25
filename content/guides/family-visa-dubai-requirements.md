@@ -129,7 +129,7 @@ A family member's visa is tied to the sponsor's visa. The official portal is cle
 - If the sponsor's visa is cancelled, the dependants' visas must be cancelled too. A sponsor must **cancel the dependants' visas first**, before cancelling his or her own.
 - A resident who stays **outside the UAE for more than 180 days in a row** loses the residence visa automatically, with some exceptions.
 
-After a visa is cancelled or expires, the holder gets a grace period to leave or to get a new visa. The portal says it is up to six months, depending on the resident category. Staying past it brings an overstay fine, which the portal lists as AED 50 per day. Our guide to [visa cancellation in Dubai](/guides/visa-cancellation-dubai) explains the grace periods.
+After a visa is cancelled or expires, the holder gets a grace period to leave or to get a new visa. The portal says it is up to six months, depending on the resident category. Staying past it brings an overstay fine, which the portal lists as AED 50 per day. Our guide to [visa cancellation in Dubai](/guides/visa-cancellation-dubai) explains the grace periods. For the family case, see [family visa cancellation in Dubai](/guides/family-visa-cancellation-dubai).
 
 ### Divorce or death of the sponsor
 
