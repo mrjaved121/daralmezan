@@ -5,7 +5,7 @@ description: MOFA attestation charges in Dubai: AED 150 for a personal document 
 summary: What the Ministry of Foreign Affairs charges for personal and commercial documents, the courier fees, the online steps, the time, and what you pay elsewhere.
 keyword: mofa attestation charges in dubai
 published: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-26
 service: certificate-attestation
 ---
 MOFA attestation charges in Dubai are AED 150 for each personal document and AED 2,000 for each commercial document. These are the fees of the UAE Ministry of Foreign Affairs (MOFA). On top of that you pay a courier fee, from AED 31.50, when the original paper has to travel to the Ministry. There is no MOFA counter to visit in Dubai: the Ministry says its service centres are closed and that it works through its website and app only.
@@ -224,13 +224,13 @@ Before you hand over the original, check three things from MOFA's conditions: th
 
 ## How long does MOFA attestation take?
 
-MOFA's service page gives a time for each route. The courier lines come from the questions page.
+MOFA's service page gives a time for each route. The first three lines were corrected on 26 December 2026 from MOFA's Arabic service page, read live on that day. A copy of the English page saved in October 2026 still showed 1 to 3 business days by courier and up to 7 business days abroad. The courier lines come from the questions page.
 
 | Route | Time MOFA lists |
 |---|---|
 | Digital attestation of a UAE-issued document | Within 2 hours, during official working hours |
-| Attestation in the UAE through a courier provider | 1 to 3 business days, depending on the courier chosen |
-| Attestation outside the UAE through a service provider | Up to 7 business days |
+| Attestation in the UAE through a courier provider | 3 to 5 working days, depending on the courier chosen |
+| Attestation outside the UAE through a service provider | 3 to 7 working days, and up to about 15 working days for Ethiopia, Nepal and Egypt |
 | Regular courier inside the UAE | 3 working days |
 | Express courier inside the UAE | 1 working day |
 | Commercial invoice or certificate of origin in eDAS 2.0 | 2 minutes |
@@ -355,7 +355,7 @@ No walk-in centre is listed. MOFA's questions page says its Customer Happiness C
 
 ### How long does MOFA attestation take?
 
-MOFA lists within 2 hours for digital attestation of a UAE document during official working hours, 1 to 3 business days through a courier provider inside the UAE, and up to 7 business days outside the UAE. Home-country steps are not included in these times and often take longer.
+MOFA lists within 2 hours for digital attestation of a UAE document during official working hours, 3 to 5 working days through a courier provider inside the UAE, and 3 to 7 working days outside the UAE (checked on 26 December 2026). Home-country steps are not included in these times and often take longer.
 
 ### Does a MOFA attestation expire?
 
@@ -379,6 +379,7 @@ Yes. BizzAxiss is a private company in Al Qusais 2, Dubai, and not a government 
 
 <!-- sources -->
 
+- [Ministry of Foreign Affairs: attestation service page in Arabic (read live on 26 December 2026 for the completion times)](https://www.mofa.gov.ae/services/attestation)
 - [Ministry of Foreign Affairs: questions and answers on attestation, fees, couriers, eDAS and digital attestation (checked 22 December 2026)](https://www.mofa.gov.ae/en/FAQs)
 - [Ministry of Foreign Affairs: attestation of official documents and certificates, service page (read 22 December 2026, from a copy saved on 26 October 2026)](https://www.mofa.gov.ae/en/services/attestation)
 - [Ministry of Foreign Affairs: attestation of commercial invoices through eDAS 2.0 (checked 22 December 2026)](https://www.mofa.gov.ae/en/services/edas-attestation-v2)

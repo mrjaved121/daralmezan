@@ -25,9 +25,9 @@ The first Arabic guide, visa-cancellation-dubai (إلغاء الإقامة في 
 - [x] 7. wps-payroll (the landing page /wps-salary-processing-dubai is about the offer; do not repeat it) (position 22 for خدمات الرواتب دبي)
 - [x] 8. certificate-attestation (most seen service page, position 90)
 - [x] 9. guide: (Arabic) typing-center-dubai — keyword: مركز طباعة دبي. Also: مراكز الطباعة في دبي، مكتب طباعة دبي، مراكز آمر وتسهيل
-- [ ] 10. visa-renewal-cancellation
-- [ ] 11. typing-document-clearing
-- [ ] 12. guide: (Arabic) mofa-attestation-charges-dubai — keyword: رسوم تصديق وزارة الخارجية دبي. Also: تصديق الشهادات في دبي، تصديق عقد الزواج، رسوم تصديق الشهادة الجامعية
+- [x] 10. visa-renewal-cancellation
+- [x] 11. typing-document-clearing
+- [x] 12. guide: (Arabic) mofa-attestation-charges-dubai — keyword: رسوم تصديق وزارة الخارجية دبي. Also: تصديق الشهادات في دبي، تصديق عقد الزواج، رسوم تصديق الشهادة الجامعية
 - [ ] 13. employment-visa
 - [ ] 14. pro-services
 - [ ] 15. guide: (Arabic) wps-uae-wage-protection-system — keyword: نظام حماية الأجور. Also: نظام حماية الأجور الإمارات، خدمات الرواتب دبي، غرامات تأخير الرواتب
@@ -76,3 +76,6 @@ Keep the URL, title and `published` date. Add useful new sections, check every f
 7. 2026-12-25 – https://bizzaxiss.com/en/services/wps-payroll – 4147 / 3369 words
 8. 2026-12-25 – https://bizzaxiss.com/en/services/certificate-attestation – 3606 / 2970 words
 9. 2026-12-25 – https://bizzaxiss.com/ar/guides/typing-center-dubai – 2873 words
+10. 2026-12-26 – https://bizzaxiss.com/en/services/visa-renewal-cancellation – 5351 / 4403 words
+11. 2026-12-26 – https://bizzaxiss.com/en/services/typing-document-clearing – 4053 / 3352 words
+12. 2026-12-26 – https://bizzaxiss.com/ar/guides/mofa-attestation-charges-dubai – 3845 words

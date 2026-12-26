@@ -1,17 +1,17 @@
 ---
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 Certificate attestation in Dubai is the chain of official stamps that makes a degree, a marriage certificate or a birth certificate from another country acceptable to UAE authorities. The last stamp is the one of the UAE Ministry of Foreign Affairs (MOFA), which charges AED 150 for each personal document and AED 2,000 for each commercial document. This page explains which chain your document needs, the papers for each case, how we handle the work, the official fees and times, and when you can apply yourself. We read the rules and amounts on the official pages on 25 December 2026.
 
-> Short answer: a document from abroad is attested first by the foreign ministry of the country that issued it, then by the UAE embassy or consulate there, then by MOFA through its website or app. MOFA lists AED 150 for a personal document and AED 2,000 for a commercial one, and 1 to 3 business days for a document sent by courier inside the UAE.
+> Short answer: a document from abroad is attested first by the foreign ministry of the country that issued it, then by the UAE embassy or consulate there, then by MOFA through its website or app. MOFA lists AED 150 for a personal document and AED 2,000 for a commercial one, and 3 to 5 working days for a document sent by courier inside the UAE.
 
 ## Key facts about certificate attestation in Dubai
 
 - The Ministry of Foreign Affairs lists AED 150 for a personal status document and AED 2,000 for a commercial document (checked on 25 December 2026).
 - MOFA counts a certificate and its transcript as two documents, so a degree with its transcript costs AED 300 at MOFA (checked on 25 December 2026).
 - For a document issued outside the UAE, MOFA gives the order: the foreign ministry of the issuing country, then the UAE embassy or consulate in that country, then MOFA's website or app (checked on 25 December 2026).
-- MOFA's service page gives three times: within 2 hours for a digital UAE document during official working hours, 1 to 3 business days through a courier inside the UAE, and up to 7 business days outside the UAE (page read on 25 December 2026 from a copy saved on 26 October 2026).
+- MOFA's service page gives three times: within 2 hours for a digital UAE document during official working hours, 3 to 5 working days through a courier inside the UAE, and 3 to 7 working days outside the UAE, or up to about 15 working days for Ethiopia, Nepal and Egypt (Arabic service page read live on 26 December 2026; a copy of the English page saved on 26 October 2026 showed 1 to 3 business days and up to 7).
 - MOFA says all its customer happiness centres are closed, so there is no counter to visit in Dubai. Its courier list inside the UAE runs from AED 31.50 to AED 150 (checked on 25 December 2026).
 - MOFA does not attest a laminated document, and it asks for a legal translation when the original is not in Arabic or English (checked on 25 December 2026).
 - GDRFA Dubai lists an attested birth certificate and a certified marriage contract among the documents for a family entry visa (checked on 25 December 2026).
@@ -129,8 +129,8 @@ Our service fee is separate. We send the full price before you pay, with every g
 | Step | Time the authority publishes |
 |---|---|
 | MOFA digital attestation of a UAE document | Within 2 hours, during official working hours |
-| MOFA attestation inside the UAE through a courier provider | 1 to 3 business days, depending on the provider |
-| Attestation outside the UAE through a service provider | Up to 7 business days |
+| MOFA attestation inside the UAE through a courier provider | 3 to 5 working days, depending on the provider |
+| Attestation outside the UAE through a service provider | 3 to 7 working days, and up to about 15 working days for Ethiopia, Nepal and Egypt |
 | Regular courier inside the UAE | 3 working days |
 | Joint embassy and MOFA route, Islamabad | Most requests completed within 2 to 3 business days |
 | Collection of the original on the joint route | Within 24 hours of a successful application |
@@ -196,7 +196,7 @@ MOFA charges AED 150 for each personal document and AED 2,000 for each commercia
 
 ### How long does certificate attestation take?
 
-MOFA lists within 2 hours for a digital UAE document during working hours, 1 to 3 business days through a courier inside the UAE, and up to 7 business days outside the UAE. The steps in the issuing country are extra and depend on that country's offices, so no one can promise a date for them.
+MOFA lists within 2 hours for a digital UAE document during working hours, 3 to 5 working days through a courier inside the UAE, and 3 to 7 working days outside the UAE. The steps in the issuing country are extra and depend on that country's offices, so no one can promise a date for them.
 
 ### Do you need my original certificate?
 
@@ -226,6 +226,7 @@ Yes. MOFA says anyone can apply on behalf of the document owner, and you can sen
 
 We read these pages on 25 December 2026. Where the page opened from a saved copy, the date of the copy is given.
 
+- [Ministry of Foreign Affairs: attestation service page in Arabic (read live on 26 December 2026 for the completion times)](https://www.mofa.gov.ae/services/attestation)
 - [Ministry of Foreign Affairs: questions and answers on attestation, fees, couriers and digital attestation (Arabic page, read live)](https://www.mofa.gov.ae/faqs)
 - [Ministry of Foreign Affairs: questions and answers, English page (copy saved on 27 October 2026)](https://www.mofa.gov.ae/en/faqs)
 - [Ministry of Foreign Affairs: attestation of official documents and certificates, service page (copy saved on 26 October 2026)](https://www.mofa.gov.ae/en/services/attestation)
