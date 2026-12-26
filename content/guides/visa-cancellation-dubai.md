@@ -93,7 +93,7 @@ The labour part can be done online too. MOHRE says the cancellation of a work pe
 
 ### How to get the visa cancellation paper online
 
-The cancellation paper is electronic. It is issued to the person who applied, which is the sponsor: the company, its PRO, or the family sponsor. If you are the employee, ask the company for the PDF on the same day the cancellation is approved, and check that your name, passport number and the last date to leave are correct.
+The cancellation paper is electronic. It is issued to the person who applied, which is the sponsor: the company, its PRO, or the family sponsor. If you are the employee, ask the company for the PDF on the same day the cancellation is approved, and check that your name, passport number and the last date to leave are correct. Our guide to the [visa cancellation paper in the UAE](/guides/visa-cancellation-paper-uae) explains who receives it, what a new employer uses it for and what to do if it is lost.
 
 If the company is slow to send it, you can still check your own file status and your grace period online. The steps are in the grace period section below.
 
