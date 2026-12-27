@@ -147,7 +147,7 @@ The total is made of several separate payments, not one fee:
 - attestation and legal translation, if not already done,
 - a typing or service fee, if you use an office.
 
-We do not print a total here, because government fees change and each family is different: a baby needs no medical test, an adult son does, and a change of status inside the country costs more than entry from abroad. Ask for a written quote with the government fees and the service fee shown separately. Our [prices page](/prices) shows how we list them.
+We do not print a total here, because government fees change and each family is different: a baby needs no medical test, an adult son does, and a change of status inside the country costs more than entry from abroad. Ask for a written quote with the government fees and the service fee shown separately. Our [prices page](/prices) shows how we list them. When the visas come up for renewal, see our guide to the [family visa renewal cost in Dubai](/guides/family-visa-renewal-dubai).
 
 ## Common reasons a family visa is delayed or returned
 
