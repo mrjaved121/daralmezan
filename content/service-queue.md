@@ -28,9 +28,9 @@ The first Arabic guide, visa-cancellation-dubai (إلغاء الإقامة في 
 - [x] 10. visa-renewal-cancellation
 - [x] 11. typing-document-clearing
 - [x] 12. guide: (Arabic) mofa-attestation-charges-dubai — keyword: رسوم تصديق وزارة الخارجية دبي. Also: تصديق الشهادات في دبي، تصديق عقد الزواج، رسوم تصديق الشهادة الجامعية
-- [ ] 13. employment-visa
-- [ ] 14. pro-services
-- [ ] 15. guide: (Arabic) wps-uae-wage-protection-system — keyword: نظام حماية الأجور. Also: نظام حماية الأجور الإمارات، خدمات الرواتب دبي، غرامات تأخير الرواتب
+- [x] 13. employment-visa
+- [x] 14. pro-services
+- [x] 15. guide: (Arabic) wps-uae-wage-protection-system — keyword: نظام حماية الأجور. Also: نظام حماية الأجور الإمارات، خدمات الرواتب دبي، غرامات تأخير الرواتب
 - [ ] 16. business-setup (the landing page /business-setup-uae is about the offer; do not repeat it)
 - [ ] 17. family-visa
 - [ ] 18. guide: (Arabic) employment-visa-dubai — keyword: تأشيرة العمل في دبي. Also: إقامة العمل دبي، خطوات إصدار إقامة عمل، تكلفة إقامة العمل
@@ -79,3 +79,6 @@ Keep the URL, title and `published` date. Add useful new sections, check every f
 10. 2026-12-26 – https://bizzaxiss.com/en/services/visa-renewal-cancellation – 5351 / 4403 words
 11. 2026-12-26 – https://bizzaxiss.com/en/services/typing-document-clearing – 4053 / 3352 words
 12. 2026-12-26 – https://bizzaxiss.com/ar/guides/mofa-attestation-charges-dubai – 3845 words
+13. 2026-12-27 – https://bizzaxiss.com/en/services/employment-visa – 4701 / 3813 words
+14. 2026-12-27 – https://bizzaxiss.com/en/services/pro-services – 4445 / 3468 words
+15. 2026-12-27 – https://bizzaxiss.com/ar/guides/wps-uae-wage-protection-system – 3465 words

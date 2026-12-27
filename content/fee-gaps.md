@@ -86,6 +86,56 @@ to "Closed".
   where the three pages said 1 to 3 business days and up to 7 (from a copy of the English page saved
   on 26 October 2026). To confirm on the English page (https://www.mofa.gov.ae/en/services/attestation)
   in a browser.
+- 2026-12-27 – content/services/employment-visa.en.md and .ar.md – GDRFA Dubai's page for the work
+  entry permit (https://gdrfad.gov.ae/en/services/d551ce6f-52e8-11ea-0320-0050569629e8) would not open
+  (robots error, tried twice). Missing: the fee lines, the validity and the documents of the employment
+  entry permit; the pages print no amount and take "two months" from u.ae. GDRFA's pages for the private
+  sector residence permit and for status amendment opened only from saved copies with no saved date (the
+  pages' own dates are 2 October 2023 and 20 July 2023): AED 200 + 10 + 10 with a line of AED 500 "fee
+  inside the country" and no total, and AED 500 + 10 + 10 + establishment fee AED 50: to confirm on the
+  payment screen. GDRFA's Arabic home page (robots error) and MOHRE's Arabic service page
+  (https://www.mohre.gov.ae/ar/our-services/recruiting-a-worker-from-overseas-2022.aspx, "page not
+  found") did not open: the Arabic names of MOHRE's two permits were taken from the page titles in the
+  search listing, and GDRFA's Arabic service names are missing. u.ae's page on recruiting prints a bank
+  guarantee of AED 3,000 for each employee, u.ae's Arabic page on workers' insurance prints the insurance
+  alternative (137.50 / 180 / 250 for thirty months, no currency sign in the table), and MOHRE's permit
+  page prints neither: both are shown, to confirm which one the system charges. Article 60 of the Labour
+  Law (penalty for employing without a permit) was not read word for word and is not printed; the copy
+  of Cabinet Resolution No. 21 of 2020 shows 3540 in one table and 3450 in another, and the pages use
+  MOHRE's AED 3,450. Dubai Health's price list opened from a copy saved on 26 December 2026.
+- 2026-12-27 – content/services/pro-services.en.md and .ar.md – GDRFA Dubai's pages for the
+  representative's card (https://gdrfad.gov.ae/en/services/b3323e1c-5b7f-11ea-0320-0050569629e8 and the
+  renewal page, saved copies, pages dated 12 August 2024 and 18 May 2023) print no issuance fee, no
+  validity and no limit on the number of representatives; its cancellation page
+  (https://www.gdrfad.gov.ae/en/services/0bae0962-6749-11ea-0320-0050569629e8) and "Establishments
+  Support Services" would not open (robots error). The copy of GDRFA's establishment card page that
+  opened showed only the collection commissions (AED 20, AED 50) and the Amer charge of AED 100, without
+  the issuance lines that the guide establishment-card-dubai read on 18 December 2026: to confirm.
+  MOHRE's Arabic PRO card page and its "labour offices" page answered "page not found", and its page of
+  approved centres opened with an empty table; the list in PDF (17 February 2026) gives no district.
+  MOHRE's PRO card page lists "the applicant must be the owner and the authorised signatory" next to the
+  conditions for national and expatriate PROs: printed as listed, meaning to confirm. The Department of
+  Economy and Tourism's pages for renewing, amending and issuing a licence
+  (https://www.investindubai.gov.ae/en/business-setup/business-setup-services/renew-trade-licence and
+  two more) opened without their text, so the page prints no licence figure. Dubai Courts' page for
+  ratifying powers of attorney (ServiceCode=G4) would not open (robots error); AED 100 for each signature
+  comes from an undated saved copy of the Smart Electronic Notary page: to confirm against Resolution
+  No. 72 of 2025.
+- 2026-12-27 – content/guides-ar/wps-uae-wage-protection-system.md – would not open: MOHRE's Arabic WPS
+  guideline (https://eservices.mohre.gov.ae/NewMolGateway/arabic/wpsGuidelineArb.aspx, robots error), the
+  Central Bank's Arabic WPS page
+  (https://centralbank.ae/ar/our-operations/payments-and-settlements/uae-wages-protection-system-uaewps/,
+  client error), MOHRE's Arabic questions page (https://www.mohre.gov.ae/ar/faq.aspx?category=176) and
+  its 2023 news on domestic worker professions ("page not found"). Missing: MOHRE's registration steps
+  and the salary file format in its own Arabic words, the year the system started, and the list of
+  domestic professions under Resolution No. 675 of 2022; the guide prints none of them. The Arabic table
+  of fines of Cabinet Resolution No. 21 of 2020 (https://uaelegislation.gov.ae/ar/legislations/1909/regulations/671/download)
+  asked for an approval nobody could give: AED 1,000 / AED 20,000 and AED 5,000 / AED 50,000 were read in
+  the English copy (saved 26 December 2026), whose line ties the first fine to the period set by a
+  ministerial resolution. u.ae's Arabic wages page opened from a copy saved on 23 December 2026 (page
+  updated 5 June 2026); it keeps one sentence on the due date that the English page (14 October 2026)
+  does not have, and the guide says so. Article 5 of Resolution No. 340 of 2026 shows an empty item 3 in
+  the text of both language files: to check on the PDF page.
 - 2026-12-26 – note for all runs: in this run the page reader opened only addresses that its own web
   search had returned. An address taken from a file of this repository asked for an approval that
   nobody could give, and failed. Search for the page on the authority's own domain first, then open
