@@ -17,6 +17,8 @@ type PageMetaInput = {
   description: string;
   /** Set true on the home page so the brand name is not added twice. */
   absoluteTitle?: boolean;
+  /** Set true when the page folder has its own opengraph-image file. */
+  ownImage?: boolean;
 };
 
 /**
@@ -29,6 +31,7 @@ export function pageMetadata({
   title,
   description,
   absoluteTitle = false,
+  ownImage = false,
 }: PageMetaInput): Metadata {
   const brand = brandName(locale);
   const fullTitle = `${title} | ${brand}`;
@@ -41,7 +44,8 @@ export function pageMetadata({
   languages["x-default"] = absoluteUrl(routing.defaultLocale, path);
 
   const ogImage = {
-    url: `${contact.siteUrl}/${locale}/opengraph-image`,
+    // A page with its own opengraph-image file (ownImage) shares that picture.
+    url: ownImage ? `${url}/opengraph-image` : `${contact.siteUrl}/${locale}/opengraph-image`,
     width: 1200,
     height: 630,
     alt: fullTitle,

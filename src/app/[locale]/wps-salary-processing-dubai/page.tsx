@@ -48,6 +48,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     path: PATH,
     title: copy.metaTitle,
     description: copy.metaDescription,
+    ownImage: true,
   });
 }
 
@@ -323,7 +324,37 @@ export default async function WpsLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 8. Cost (no prices), then questions */}
+      {/* 8. WPS words, and who is excluded */}
+      <section className="section bg-surface" aria-labelledby="glossary-title">
+        <div className="wrap">
+          <Heading id="glossary-title" title={copy.glossaryTitle} text={copy.glossarySub} />
+          <dl className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2">
+            {copy.glossary.map((item) => (
+              <div key={item.term} className="card p-5">
+                <dt className="font-bold">{item.term}</dt>
+                <dd className="mt-1.5 text-sm leading-relaxed text-muted">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mx-auto mt-16 max-w-5xl">
+            <Heading id="excluded-title" title={copy.excludedTitle} text={copy.excludedSub} />
+            <div className="mt-10 grid gap-6 lg:grid-cols-2">
+              <div className="card p-6 shadow-card">
+                <h3 className="text-lg">{copy.excludedWorkersTitle}</h3>
+                <CheckList items={copy.excludedWorkers} className="mt-4" />
+              </div>
+              <div className="card p-6 shadow-card">
+                <h3 className="text-lg">{copy.excludedBusinessesTitle}</h3>
+                <CheckList items={copy.excludedBusinesses} className="mt-4" />
+              </div>
+            </div>
+            <p className="mx-auto mt-6 max-w-3xl text-center leading-relaxed text-muted">{copy.excludedNote}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Cost (no prices), then questions */}
       <div className="section bg-white">
         <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-0">
           <div className="lg:pe-12">
@@ -355,7 +386,7 @@ export default async function WpsLandingPage({ params }: Props) {
         </div>
       </div>
 
-      {/* 9. The long guide */}
+      {/* 10. The long guide */}
       <section className="section bg-surface" aria-label={copy.guideTitle}>
         <div className="wrap">
           <div className="card mx-auto flex max-w-4xl flex-col gap-4 p-6 shadow-card sm:flex-row sm:items-center sm:p-8">
@@ -379,7 +410,7 @@ export default async function WpsLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 10. Who we are and the official sources */}
+      {/* 11. Who we are and the official sources */}
       <section className="bg-white py-12" aria-labelledby="note-title">
         <div className="wrap">
           <div className="flex max-w-3xl gap-4">
@@ -401,7 +432,7 @@ export default async function WpsLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 11. Last call to action */}
+      {/* 12. Last call to action */}
       <section className="border-b border-white/15 bg-navy text-white" aria-labelledby="end-title">
         <div className="wrap flex flex-col items-center gap-8 py-12 text-center lg:flex-row lg:gap-10 lg:py-16 lg:text-start">
           <div className="flex-1">

@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", priority: 1 },
     { path: "/services", priority: 0.9 },
     { path: "/business-setup-uae", priority: 0.9, updated: "2026-12-20" },
-    { path: "/wps-salary-processing-dubai", priority: 0.9 },
+    { path: "/wps-salary-processing-dubai", priority: 0.9, updated: "2026-12-28" },
     // A service page with a long text shows the day that text was checked.
     ...services.map((service) => ({
       path: `/services/${service.slug}`,

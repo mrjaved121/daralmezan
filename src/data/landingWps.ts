@@ -101,6 +101,20 @@ export type WpsLandingCopy = {
   costList: string[];
   costCta: string;
 
+  /* WPS words in plain language */
+  glossaryTitle: string;
+  glossarySub: string;
+  glossary: { term: string; text: string }[];
+
+  /* Who does not have to use WPS (Article 4 of Resolution 340 of 2026) */
+  excludedTitle: string;
+  excludedSub: string;
+  excludedWorkersTitle: string;
+  excludedWorkers: string[];
+  excludedBusinessesTitle: string;
+  excludedBusinesses: string[];
+  excludedNote: string;
+
   /* Questions */
   faqTitle: string;
   faq: { question: string; answer: string }[];
@@ -144,7 +158,7 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
   en: {
     metaTitle: "WPS Salary Processing in Dubai for Small Companies",
     metaDescription:
-      "WPS salary processing in Dubai: we open your company's WPS account, give each employee a salary card and process salaries every month. Easy steps. Chat on WhatsApp.",
+      "WPS salary processing in Dubai: we open your company's WPS account, give each employee a salary card and pay salaries on time. Start on WhatsApp.",
     pageName: "WPS salary processing in Dubai",
 
     eyebrow: "WPS salary processing · Dubai",
@@ -302,6 +316,43 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
     ],
     costCta: "Ask the price on WhatsApp",
 
+    glossaryTitle: "WPS words, explained simply",
+    glossarySub: "New to WPS? These are the words you will hear most.",
+    glossary: [
+      { term: "WPS", text: "Wages Protection System. The UAE system that companies use to pay salaries, so the government can see that every worker is paid on time." },
+      { term: "MOHRE", text: "The Ministry of Human Resources and Emiratisation. It checks WPS payments for private companies." },
+      { term: "WPS agent", text: "A bank, exchange house or financial institution approved by the UAE Central Bank. It sends the salaries for your company." },
+      { term: "Salary card", text: "A card the agent gives to an employee. The salary goes to this card each month." },
+      { term: "SIF file", text: "Salary Information File. The monthly list of employees, their IDs and their pay, sent to the agent." },
+      { term: "Due date", text: "The 1st of each month. Salaries for last month must be paid by this day." },
+      { term: "85% rule", text: "A company counts as paid on time when at least 85% of total wages reach workers by the due date." },
+      { term: "Work permit block", text: "When salaries are late, MOHRE can stop new work permits for the company until it pays." },
+      { term: "Ejari", text: "The official registration of your office tenancy contract in Dubai." },
+      { term: "MOA", text: "Memorandum of Association. The company document that names the partners and their shares." },
+    ],
+
+    excludedTitle: "Who does not have to use WPS?",
+    excludedSub: "Article 4 of Resolution 340 of 2026 lists 11 exclusions. Most companies are not in this list.",
+    excludedWorkersTitle: "Workers who are excluded",
+    excludedWorkers: [
+      "Workers with a wage claim in court, for the amount or period of the claim",
+      "Workers with a valid absconding (work abandonment) report",
+      "Workers who cannot work because of an order by an authority, if the company informs MOHRE",
+      "Workers on approved unpaid leave, if the company informs MOHRE",
+      "Seafarers on ships, if MOHRE agrees",
+      "Workers of foreign companies who are paid outside the UAE, if MOHRE and the worker agree",
+      "Workers on mission work permits of up to three months",
+    ],
+    excludedBusinessesTitle: "Businesses that are excluded",
+    excludedBusinesses: [
+      "Fishing boats owned by individual UAE citizens",
+      "Public taxis owned by individual UAE citizens",
+      "Banks and financial institutions",
+      "Places of worship",
+    ],
+    excludedNote:
+      "Most exclusions are not automatic. The company must tell MOHRE and give proof, for example for unpaid leave. If it does not, the worker shows as unpaid. We prepare these notices for you.",
+
     faqTitle: "Questions about WPS in Dubai",
     faq: [
       {
@@ -358,6 +409,21 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
         question: "Do you help companies outside Dubai?",
         answer:
           "Our office is in Al Qusais, Dubai, and most of our clients are in Dubai. Companies in Sharjah and the other emirates can also message us; WPS rules are the same across the UAE for MOHRE-registered companies.",
+      },
+      {
+        question: "Can I pay salaries in cash?",
+        answer:
+          "Not for employees covered by WPS. A cash payment does not reach MOHRE's system, so the employee shows as unpaid and the company is treated as late.",
+      },
+      {
+        question: "Must new employees be paid through WPS from the first month?",
+        answer:
+          "Yes. The old 30-day grace period for new employees is not in Resolution 340 of 2026, so new employees are covered from their first month.",
+      },
+      {
+        question: "Is WPS mandatory for free zone companies?",
+        answer:
+          "Free zone companies follow their free zone authority's employment rules. Some free zones use WPS or their own salary system. Ask us and we check which rule applies to your company.",
       },
     ],
 
@@ -517,6 +583,43 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
     ],
     costCta: "اسأل عن السعر عبر واتساب",
 
+    glossaryTitle: "كلمات نظام حماية الأجور بشرح بسيط",
+    glossarySub: "جديد على النظام؟ هذه أكثر الكلمات التي ستسمعها.",
+    glossary: [
+      { term: "نظام حماية الأجور (WPS)", text: "النظام الذي تستخدمه الشركات في الإمارات لدفع الرواتب، لترى الحكومة أن كل عامل يحصل على راتبه في موعده." },
+      { term: "الوزارة", text: "وزارة الموارد البشرية والتوطين. تراقب دفع الرواتب عبر النظام لشركات القطاع الخاص." },
+      { term: "وكيل النظام", text: "بنك أو شركة صرافة أو مؤسسة مالية معتمدة من مصرف الإمارات المركزي. يرسل الرواتب عن شركتك." },
+      { term: "بطاقة الراتب", text: "بطاقة يمنحها الوكيل للموظف، ويصل الراتب إليها كل شهر." },
+      { term: "ملف SIF", text: "ملف معلومات الرواتب. قائمة شهرية بالموظفين وأرقامهم ورواتبهم تُرسل إلى الوكيل." },
+      { term: "موعد الاستحقاق", text: "اليوم الأول من كل شهر. يجب دفع رواتب الشهر السابق بحلول هذا اليوم." },
+      { term: "قاعدة 85%", text: "تُعد الشركة ملتزمة عندما يصل 85% على الأقل من إجمالي الأجور إلى العمال بحلول موعد الاستحقاق." },
+      { term: "إيقاف التصاريح", text: "عند تأخر الرواتب، قد توقف الوزارة تصاريح العمل الجديدة للشركة حتى تدفع." },
+      { term: "إيجاري", text: "التسجيل الرسمي لعقد إيجار مكتبك في دبي." },
+      { term: "عقد التأسيس (MOA)", text: "مستند الشركة الذي يذكر الشركاء وحصصهم." },
+    ],
+
+    excludedTitle: "من لا يلزمه استخدام نظام حماية الأجور؟",
+    excludedSub: "تذكر المادة 4 من القرار 340 لسنة 2026 أحد عشر استثناءً. ومعظم الشركات ليست ضمن هذه القائمة.",
+    excludedWorkersTitle: "العمال المستثنون",
+    excludedWorkers: [
+      "العمال الذين لديهم دعوى أجور أمام المحكمة، عن مبلغ الدعوى أو مدتها",
+      "العمال الذين لديهم بلاغ انقطاع عن العمل ساري",
+      "العمال الذين لا يستطيعون العمل بأمر من جهة مختصة، إذا أبلغت الشركة الوزارة",
+      "العمال في إجازة دون راتب معتمدة، إذا أبلغت الشركة الوزارة",
+      "البحارة العاملون على السفن، بموافقة الوزارة",
+      "عمال الشركات الأجنبية الذين يُدفع لهم خارج الدولة، بموافقة الوزارة والعامل",
+      "العمال بتصاريح عمل مهمة لمدة لا تزيد على ثلاثة أشهر",
+    ],
+    excludedBusinessesTitle: "المنشآت المستثناة",
+    excludedBusinesses: [
+      "قوارب الصيد المملوكة لمواطنين أفراد",
+      "سيارات الأجرة العامة المملوكة لمواطنين أفراد",
+      "البنوك والمؤسسات المالية",
+      "دور العبادة",
+    ],
+    excludedNote:
+      "معظم الاستثناءات ليست تلقائية. يجب على الشركة إبلاغ الوزارة وتقديم الإثبات، مثل الإجازة دون راتب. وإلا يظهر العامل كأنه لم يستلم راتبه. نجهّز لك هذه الإشعارات.",
+
     faqTitle: "أسئلة عن نظام حماية الأجور في دبي",
     faq: [
       {
@@ -572,6 +675,21 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
         question: "هل تخدمون الشركات خارج دبي؟",
         answer:
           "مكتبنا في القصيص بدبي ومعظم عملائنا في دبي. ويمكن للشركات في الشارقة وبقية الإمارات مراسلتنا، فقواعد النظام واحدة في الدولة للشركات المسجّلة لدى الوزارة.",
+      },
+      {
+        question: "هل يمكنني دفع الرواتب نقداً؟",
+        answer:
+          "لا، للموظفين المشمولين بالنظام. الدفع النقدي لا يصل إلى نظام الوزارة، فيظهر الموظف كأنه لم يستلم راتبه وتُعد الشركة متأخرة.",
+      },
+      {
+        question: "هل يجب دفع رواتب الموظفين الجدد عبر النظام من الشهر الأول؟",
+        answer:
+          "نعم. مهلة الثلاثين يوماً القديمة للموظفين الجدد غير موجودة في القرار 340 لسنة 2026، لذلك يشمل النظام الموظفين الجدد من شهرهم الأول.",
+      },
+      {
+        question: "هل النظام إلزامي لشركات المناطق الحرة؟",
+        answer:
+          "تتبع شركات المناطق الحرة قواعد التوظيف الخاصة بسلطة منطقتها. بعض المناطق الحرة تستخدم النظام أو نظام رواتب خاصاً بها. اسألنا ونتحقق من القاعدة التي تنطبق على شركتك.",
       },
     ],
 
