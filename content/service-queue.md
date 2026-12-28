@@ -31,9 +31,9 @@ The first Arabic guide, visa-cancellation-dubai (إلغاء الإقامة في 
 - [x] 13. employment-visa
 - [x] 14. pro-services
 - [x] 15. guide: (Arabic) wps-uae-wage-protection-system — keyword: نظام حماية الأجور. Also: نظام حماية الأجور الإمارات، خدمات الرواتب دبي، غرامات تأخير الرواتب
-- [ ] 16. business-setup (the landing page /business-setup-uae is about the offer; do not repeat it)
-- [ ] 17. family-visa
-- [ ] 18. guide: (Arabic) employment-visa-dubai — keyword: تأشيرة العمل في دبي. Also: إقامة العمل دبي، خطوات إصدار إقامة عمل، تكلفة إقامة العمل
+- [x] 16. business-setup (the landing page /business-setup-uae is about the offer; do not repeat it)
+- [x] 17. family-visa
+- [x] 18. guide: (Arabic) employment-visa-dubai — keyword: تأشيرة العمل في دبي. Also: إقامة العمل دبي، خطوات إصدار إقامة عمل، تكلفة إقامة العمل
 - [ ] 19. emirates-id
 - [ ] 20. vat-corporate-tax
 - [ ] 21. guide: (Arabic) family-visa-dubai-requirements — keyword: شروط إقامة الزوجة والأبناء في دبي. Also: الإقامة العائلية دبي، كفالة الزوجة، الراتب المطلوب لكفالة العائلة
@@ -82,3 +82,6 @@ Keep the URL, title and `published` date. Add useful new sections, check every f
 13. 2026-12-27 – https://bizzaxiss.com/en/services/employment-visa – 4701 / 3813 words
 14. 2026-12-27 – https://bizzaxiss.com/en/services/pro-services – 4445 / 3468 words
 15. 2026-12-27 – https://bizzaxiss.com/ar/guides/wps-uae-wage-protection-system – 3465 words
+16. 2026-12-28 – https://bizzaxiss.com/en/services/business-setup – 5272 / 4425 words
+17. 2026-12-28 – https://bizzaxiss.com/en/services/family-visa – 4991 / 4055 words
+18. 2026-12-28 – https://bizzaxiss.com/ar/guides/employment-visa-dubai – 4238 words

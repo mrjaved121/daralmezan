@@ -140,6 +140,75 @@ to "Closed".
   search had returned. An address taken from a file of this repository asked for an approval that
   nobody could give, and failed. Search for the page on the authority's own domain first, then open
   the address the search returns.
+- 2026-12-28 – content/services/business-setup.en.md and .ar.md – the Department of Economy and Tourism's
+  own service pages opened without their text, in English and Arabic
+  (https://www.investindubai.gov.ae/en/business-setup/business-setup-services/request-to-issue-a-trade-licence,
+  .../request-to-book-a-trade-name, .../business-set-up-steps, .../mainland-companies, .../free-zone-companies,
+  .../free-zone-companies/free-zone-set-up-costs, the /ar/ versions,
+  .../ar/business-setup/company-set-up-options-in-dubai/dubai-unified-licence-guide and
+  https://www.dubaidet.gov.ae/ar/licences-and-permits/business-licensing). Missing: the initial approval fee, the
+  licence fee lines and market fee, DET's Arabic service names and wording, the Dubai Unified Licence details and
+  any free zone cost figures; the pages print none of them and say the Invest in Dubai payment voucher shows the
+  amount. The Invest in Dubai knowledge base (https://app.invest.dubai.ae/kb/KA-09506, KA-09400, KA-12344,
+  KA-09572, KA-09425, KA-09451) opened live but in English only (its Arabic version asked for an approval nobody
+  could give), and article KA-09573 was unavailable. Would not open: u.ae's Arabic page on full foreign ownership
+  (client error), Cabinet Decision No. 109 of 2023 on beneficial owners (PDF on moet.gov.ae, client error; the
+  pages say nothing about the beneficial owner register), FTA Decision No. 3 of 2024 (PDF) and tax.gov.ae's rates
+  and VAT registration pages (robots error): the three-month rule comes from the FTA's news release, the tax rates
+  from u.ae, the VAT thresholds from u.ae's Arabic page, and no penalty amount is printed. Two official lines
+  disagree and both are shown: u.ae's steps page says a business fully owned by non-GCC residents needs a local
+  service agent, while Invest in Dubai, u.ae's ownership page and the Ministry of Economy and Tourism say no local
+  partner or agent is needed outside the listed cases. The Land Department's Ejari page (saved copy, no date) does
+  not say whether its fee lines apply to commercial leases. dubai.ae (saved 23 December 2026), several u.ae pages
+  and GDRFA Dubai's pages opened from saved copies.
+- 2026-12-28 – content/services/family-visa.en.md and .ar.md – would not open: GDRFA Dubai's Arabic service pages
+  (https://gdrfad.gov.ae/ar/services/bf409606-56e2-11ea-0320-0050569629e8,
+  https://gdrfad.gov.ae/ar/services/d551ce7b-52e8-11ea-0320-0050569629e8 and the www and alsaada hosts, robots
+  error), its family renewal page (https://www.gdrfad.gov.ae/en/services/95222a46-56f2-11ea-0320-0050569629e8) and
+  its sponsor file registration page (https://gdrfad.gov.ae/en/services/cdd8cfe4-561d-11ea-0320-0050569629e8);
+  ICP's residency permit page (https://icp.gov.ae/en/services-details/?serviceid=64afe3c1035448005bd52e64) opened
+  empty. Missing: GDRFA's Arabic service and fee names (the Arabic page says they were read in English), the salary
+  and the deposit amount for sponsoring parents, any separate salary for a woman sponsor, and the rule for
+  stepchildren; none is printed. GDRFA's English pages for the family residence permit
+  (https://www.gdrfad.gov.ae/en/services/bf409606-56e2-11ea-0320-0050569629e8, dated 22/12/2023) and the family
+  entry visa (https://www.gdrfad.gov.ae/en/services/d551ce7b-52e8-11ea-0320-0050569629e8, dated 12/08/2024) opened
+  only from saved copies with no saved date: AED 200 + 10 + 10 with a line of AED 500 "fee inside the country" and
+  no total, and AED 200 + 5% VAT. Its undated help page https://www.gdrfad.gov.ae/en/node/2100 prints AED 365
+  outside and AED 1,035 inside the country instead; both are shown, to confirm on the payment screen. The pages
+  print sons "under 25" (u.ae family page, GDRFA) and "up to 18 years" (u.ae questions page): both shown. ICP's
+  late fine for a newborn's identity card (AED 20 a day up to AED 1,000 after four months) was read as a summary of
+  ICP's identity card page, not word for word: to confirm. MOFA's fee page was not opened; no attestation amount
+  is printed.
+- 2026-12-28 – content/guides-ar/employment-visa-dubai.md – would not open: GDRFA Dubai's Arabic service pages
+  (https://gdrfad.gov.ae/ar/services/bf4095ea-56e2-11ea-0320-0050569629e8, .../d551ce6f-...,
+  https://www.gdrfad.gov.ae/ar/services/63c69432-..., robots error), MOHRE's Arabic page for the work permit of
+  residents on family sponsorship (server error), its old Arabic address
+  .../ar/our-services/recruiting-a-worker-from-overseas-2022.aspx ("page not found"; the Arabic page is now
+  https://www.mohre.gov.ae/ar/services/recruiting-a-worker-from-overseas-2022, read live, and the transfer permit
+  is https://www.mohre.gov.ae/ar/services/transfer-work-permit-2022) and u.ae's Arabic health insurance page
+  (https://u.ae/ar-ae/information-and-services/health-and-fitness/getting-a-health-insurance, client error).
+  Missing: GDRFA's official Arabic service and fee names (the guide gives them in our own translation and says the
+  pages were read in English), the conditions and documents of the family-sponsorship permit, and the Arabic
+  wording of Dubai's health insurance rule (taken from the English page). GDRFA's English pages opened only as
+  saved copies with no saved date (pages dated 23 May 2023, 2 October 2023 and 20 July 2023): work entry visa
+  AED 200 + 5% VAT, inside the country 10 + 10 + 500, 60 days from entry, 48 hours; residence AED 200 + 10 + 10 with
+  a line of AED 500 "fee inside the country" and no total; status amendment AED 500 + 10 + 10, individual fee 15,
+  establishment fee 50: to confirm on the payment screen. u.ae's Arabic work permits page says "12 types" in its
+  intro and lists 13, and its fee table by category is an image (only the range AED 250 to 3,450 was read). u.ae's
+  Arabic recruiting page prints the AED 3,000 bank guarantee that MOHRE's permit page does not print: both are
+  shown. u.ae's Arabic pages were saved copies (8 October to 25 December 2026). Article 60 of the Labour Law was
+  not read word for word and is not printed. Dubai Health's price list was a copy saved on 27 December 2026.
+- 2026-12-28 – content/services/employment-visa.en.md and .ar.md (not changed in this run) – GDRFA Dubai's work
+  entry visa page, which did not open on 27 December, opened on 28 December on the www host as a saved copy
+  (https://www.gdrfad.gov.ae/en/services/d551ce6f-52e8-11ea-0320-0050569629e8, "Visa Issuance for Foreigners
+  linked with Job Contract", page dated 23/05/2023): AED 200 plus 5% VAT; inside the country AED 10 + AED 10 +
+  AED 500; valid 60 days from entry; 48 hours; documents: personal photo and a passport copy valid for six months.
+  The two service files still say the page did not open and print no amount: to add after confirming on the
+  payment screen.
+- 2026-12-28 – note for all runs: GDRFA Dubai's English service pages opened on the www.gdrfad.gov.ae host when
+  the bare host answered with a robots error; the Invest in Dubai knowledge base (app.invest.dubai.ae/kb) opens
+  with its full text, unlike investindubai.gov.ae's service pages; and a helper started with the Agent tool
+  cannot itself open web pages, so all page reading has to be done from the main session.
 
 ## Closed
 
