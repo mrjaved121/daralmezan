@@ -130,7 +130,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <ConsultSection locale={locale} />
         <Footer locale={locale} />
         {/* Advertising landing pages show their own bar instead (see globals.css) */}
-        <div data-site-nav className="contents">
+        <div data-site-nav data-global-chat-bar className="contents">
           <MobileChatBar locale={locale} />
         </div>
         <ContactClickTracker />

@@ -22,6 +22,7 @@ import Faq from "@/components/Faq";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
 import JsonLd from "@/components/JsonLd";
 import LastChecked from "@/components/LastChecked";
+import MobileChatBar from "@/components/MobileChatBar";
 import SetupConsultForm from "@/components/SetupConsultForm";
 import WhatsAppButton from "@/components/WhatsAppButton";
 
@@ -94,7 +95,7 @@ export default async function WpsLandingPage({ params }: Props) {
   const faqItems = copy.faq.map((item) => ({ question: fill(item.question), answer: fill(item.answer) }));
 
   return (
-    <div data-page="wps-salary-processing-dubai">
+    <div data-page="wps-salary-processing-dubai" data-own-chat-bar>
       {/* 1. Offer and consultation form */}
       <section className="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="hero-title">
         <div aria-hidden="true" className="absolute inset-0 -z-10 rtl:-scale-x-100">
@@ -414,6 +415,9 @@ export default async function WpsLandingPage({ params }: Props) {
           </WhatsAppButton>
         </div>
       </section>
+
+      {/* Phones: WhatsApp bar fixed to the bottom, with this page's message */}
+      <MobileChatBar locale={locale} message={copy.whatsappMessage} label={copy.ctaShort} />
 
       {/* Structured data for search engines and AI assistants */}
       <JsonLd

@@ -879,6 +879,14 @@ body:has([data-landing]) [data-consult] {
   display: none;
 }
 
+/* Pages with their own phone WhatsApp bar (data-own-chat-bar) hide the general
+   one. The WPS page also hides the general consultation form at the end, so
+   advert visitors see one offer only. */
+body:has([data-own-chat-bar]) [data-global-chat-bar],
+body:has([data-page="wps-salary-processing-dubai"]) [data-consult] {
+  display: none;
+}
+
 /* Christmas greeting bar (src/components/SeasonGreeting.tsx) */
 .season-bar {
   background:
