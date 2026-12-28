@@ -821,6 +821,20 @@ export const services: Service[] = [
  * Helpers. You do not need to edit anything below this line.
  * ---------------------------------------------------------------------- */
 
+/**
+ * Services whose own page was merged into another page. Their old address
+ * redirects there (see next.config.ts), so every link goes straight to the new page.
+ * - wps-payroll: merged into the WPS landing page on 28 Dec 2026 (owner's decision).
+ */
+export const mergedServicePages: Record<string, string> = {
+  "wps-payroll": "/wps-salary-processing-dubai",
+};
+
+/** Path of a service's page, without the language: "/services/<slug>" or the page it was merged into. */
+export function servicePath(slug: string): string {
+  return mergedServicePages[slug] ?? `/services/${slug}`;
+}
+
 export function getService(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);
 }

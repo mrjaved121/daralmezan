@@ -36,6 +36,12 @@ const nextConfig: NextConfig = {
   // Old addresses (daralmezan.com) and www. go to the same page on bizzaxiss.com.
   async redirects() {
     return [
+      // The WPS & Payroll service page was merged into the WPS landing page (28 Dec 2026).
+      {
+        source: "/:locale(en|ar)/services/wps-payroll",
+        destination: "/:locale/wps-salary-processing-dubai",
+        statusCode: 301,
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "(?:www\\.)?daralmezan\\.com" }],

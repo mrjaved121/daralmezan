@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/routing";
 import { formatPrice, href, pick } from "@/lib/format";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import Icon, { WhatsAppIcon } from "@/components/Icon";
+import { servicePath } from "@/data/services";
 
 /** "From AED X" and "About X days" badges. Each one hides when its value is null. */
 export async function ServiceBadges({
@@ -62,7 +63,7 @@ export default async function ServiceCard({ service, locale }: Props) {
           {t("askOnWhatsApp")}
         </a>
         <Link
-          href={href(locale, `/services/${service.slug}`)}
+          href={href(locale, servicePath(service.slug))}
           aria-label={t("detailsFor", { title })}
           className="inline-flex min-h-11 items-center gap-1.5 font-bold hover:text-gold-ink"
         >

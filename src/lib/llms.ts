@@ -15,7 +15,7 @@ import { landingBusinessSetup } from "@/data/landingBusinessSetup";
 import { landingWps } from "@/data/landingWps";
 import { glossary } from "@/data/glossary";
 import { defaultSteps, serviceDetails } from "@/data/serviceDetails";
-import { categories, getService, getServicesByCategory, type Service } from "@/data/services";
+import { categories, getService, getServicesByCategory, type Service, servicePath } from "@/data/services";
 import type { Locale } from "@/i18n/routing";
 import { brandName, formatDate, formatPrice, languagesList, pick } from "@/lib/format";
 import { absoluteUrl } from "@/lib/seo";
@@ -159,7 +159,7 @@ export function buildLlms(locale: Locale, full: boolean): string {
   const fill = (text: string) =>
     text.replaceAll("{brand}", brand).replaceAll("{languages}", languagesList(locale));
   const title = (service: Service) => pick(locale, service.titleEn, service.titleAr);
-  const serviceUrl = (service: Service) => absoluteUrl(locale, `/services/${service.slug}`);
+  const serviceUrl = (service: Service) => absoluteUrl(locale, servicePath(service.slug));
 
   /* ---- Key facts: only what the owner has filled in ---- */
   const areas = (contact.areasServed.length > 0 ? contact.areasServed : ["Dubai"]).map((area) =>

@@ -115,6 +115,11 @@ export type WpsLandingCopy = {
   excludedBusinesses: string[];
   excludedNote: string;
 
+  /* Common mistakes (carried over from the old WPS & Payroll service page) */
+  mistakesTitle: string;
+  mistakesSub: string;
+  mistakes: { title: string; text: string }[];
+
   /* Questions */
   faqTitle: string;
   faq: { question: string; answer: string }[];
@@ -283,6 +288,7 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
     whoTitle: "Who this service is for",
     who: [
       "Company owners who pay staff for the first time",
+      "Cleaning, contracting, transport and restaurant companies with many workers",
       "Small companies with no HR department",
       "Companies whose new work permits are stopped because of WPS",
       "Owners who want the monthly salaries done for them",
@@ -352,6 +358,18 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
     ],
     excludedNote:
       "Most exclusions are not automatic. The company must tell MOHRE and give proof, for example for unpaid leave. If it does not, the worker shows as unpaid. We prepare these notices for you.",
+
+    mistakesTitle: "Common WPS mistakes we help you avoid",
+    mistakesSub: "Most WPS problems start with a small change that nobody recorded.",
+    mistakes: [
+      { title: "Paying on the old date", text: "Some companies still pay in the middle of the month. Salaries are now due on the 1st of the next month." },
+      { title: "Paying in cash", text: "MOHRE's system does not see cash or a normal bank transfer. The worker shows as unpaid." },
+      { title: "Sending the file on the last day", text: "If the agent rejects the file, there is no time left, and the salary becomes late." },
+      { title: "Forgetting a new worker", text: "Once the work permit is issued, the system expects a salary for the new worker." },
+      { title: "Keeping a worker who left", text: "Until the work permit is cancelled, the system still expects a salary." },
+      { title: "Not reporting unpaid leave", text: "The worker is excluded only when MOHRE is told, with documents." },
+      { title: "Cutting too much in one month", text: "A worker who gets less than 85% of the salary counts as unpaid, unless the cut is a lawful deduction." },
+    ],
 
     faqTitle: "Questions about WPS in Dubai",
     faq: [
@@ -424,6 +442,16 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
         question: "Is WPS mandatory for free zone companies?",
         answer:
           "Free zone companies follow their free zone authority's employment rules. Some free zones use WPS or their own salary system. Ask us and we check which rule applies to your company.",
+      },
+      {
+        question: "Is WPS required for my housemaid or driver?",
+        answer:
+          "Under MOHRE Resolution No. 675 of 2022, WPS is required for five domestic jobs: private agricultural engineer, private messenger, home care provider, private tutor and private trainer. For other domestic workers, such as a housemaid or driver, it is optional.",
+      },
+      {
+        question: "How fast is a work permit block lifted after I pay?",
+        answer:
+          "The rules say the measures continue until payment is proven. They give no number of days, so nobody can promise a date. Pay the missing salaries through WPS, report excluded workers with documents, and keep the proof ready.",
       },
     ],
 
@@ -551,6 +579,7 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
     whoTitle: "لمن هذه الخدمة",
     who: [
       "أصحاب الشركات الذين يدفعون الرواتب لأول مرة",
+      "شركات التنظيف والمقاولات والنقل والمطاعم التي لديها عدد كبير من العمال",
       "الشركات الصغيرة التي لا يوجد بها قسم موارد بشرية",
       "الشركات التي أُوقفت تصاريح العمل الجديدة لديها بسبب النظام",
       "أصحاب الأعمال الذين يريدون من يتولى الرواتب الشهرية",
@@ -619,6 +648,18 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
     ],
     excludedNote:
       "معظم الاستثناءات ليست تلقائية. يجب على الشركة إبلاغ الوزارة وتقديم الإثبات، مثل الإجازة دون راتب. وإلا يظهر العامل كأنه لم يستلم راتبه. نجهّز لك هذه الإشعارات.",
+
+    mistakesTitle: "أخطاء شائعة في النظام نساعدك على تجنبها",
+    mistakesSub: "تبدأ معظم مشكلات النظام من تغيير صغير لم يسجله أحد.",
+    mistakes: [
+      { title: "الدفع في الموعد القديم", text: "ما زالت بعض الشركات تدفع في منتصف الشهر. والرواتب مستحقة الآن في اليوم الأول من الشهر التالي." },
+      { title: "الدفع نقداً", text: "نظام الوزارة لا يرى الدفع النقدي أو التحويل البنكي العادي، فيظهر العامل كأنه لم يستلم راتبه." },
+      { title: "إرسال الملف في آخر يوم", text: "إذا رفض الوكيل الملف لا يبقى وقت، ويصبح الراتب متأخراً." },
+      { title: "نسيان عامل جديد", text: "بعد إصدار تصريح العمل، ينتظر النظام راتباً للعامل الجديد." },
+      { title: "إبقاء عامل غادر الشركة", text: "حتى يُلغى تصريح العمل، يبقى النظام ينتظر راتبه." },
+      { title: "عدم الإبلاغ عن الإجازة دون راتب", text: "لا يُستثنى العامل إلا بعد إبلاغ الوزارة مع المستندات." },
+      { title: "خصم مبلغ كبير في شهر واحد", text: "العامل الذي يحصل على أقل من 85% من راتبه يُعد غير مدفوع، إلا إذا كان الخصم قانونياً." },
+    ],
 
     faqTitle: "أسئلة عن نظام حماية الأجور في دبي",
     faq: [
@@ -690,6 +731,16 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
         question: "هل النظام إلزامي لشركات المناطق الحرة؟",
         answer:
           "تتبع شركات المناطق الحرة قواعد التوظيف الخاصة بسلطة منطقتها. بعض المناطق الحرة تستخدم النظام أو نظام رواتب خاصاً بها. اسألنا ونتحقق من القاعدة التي تنطبق على شركتك.",
+      },
+      {
+        question: "هل النظام إلزامي لعاملة المنزل أو السائق؟",
+        answer:
+          "بموجب قرار الوزارة رقم 675 لسنة 2022، النظام إلزامي لخمس مهن من العمالة المساعدة: المهندس الزراعي الخاص، والمراسل الخاص، ومقدم الرعاية المنزلية، والمعلم الخاص، والمدرب الخاص. أما لغيرهم، مثل عاملة المنزل أو السائق، فهو اختياري.",
+      },
+      {
+        question: "متى يُرفع إيقاف تصاريح العمل بعد الدفع؟",
+        answer:
+          "تقول القواعد إن الإجراءات تستمر حتى يثبت الدفع، ولا تذكر عدداً من الأيام، لذلك لا يمكن لأحد أن يعد بموعد. ادفع الرواتب المتأخرة عبر النظام، وأبلغ عن العمال المستثنين مع المستندات، واحتفظ بالإثبات.",
       },
     ],
 

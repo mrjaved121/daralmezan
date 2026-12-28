@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { contact } from "@/config/site";
-import { getService } from "@/data/services";
+import { getService, servicePath } from "@/data/services";
 import { routing } from "@/i18n/routing";
 import { brandName, formatDate, href } from "@/lib/format";
 import { getGuide, getGuides } from "@/lib/guides";
@@ -209,7 +209,7 @@ export default async function GuidePage({ params }: Props) {
           {service ? (
             <p className="mt-10 text-lg leading-relaxed">
               {t.needThis}{" "}
-              <Link href={href(locale, `/services/${service.slug}`)} className="link">
+              <Link href={href(locale, servicePath(service.slug))} className="link">
                 {t.seeService(locale === "ar" ? service.titleAr : service.titleEn)}
               </Link>
               .

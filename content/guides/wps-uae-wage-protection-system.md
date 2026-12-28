@@ -234,7 +234,7 @@ There is also a difference between outsourcing the payment and outsourcing the p
 
 If you run a small company and nobody on your team owns payroll, WPS is easy to get wrong in the first months, when the files are new and the employees keep changing. It is also the part of your paperwork that stops your other applications fastest.
 
-BizzAxiss handles WPS for companies in Dubai from our office in Al Qusais: registration for new companies, the monthly salary file, deadline reminders and fixing blocks. See our page for [WPS salary processing in Dubai](/wps-salary-processing-dubai), or our [WPS and payroll service](/services/wps-payroll), and message us on WhatsApp for a free consultation.
+BizzAxiss handles WPS for companies in Dubai from our office in Al Qusais: registration for new companies, the monthly salary file, deadline reminders and fixing blocks. See our page for [WPS salary processing in Dubai](/wps-salary-processing-dubai) and message us on WhatsApp for a free consultation.
 
 <!-- faq -->
 

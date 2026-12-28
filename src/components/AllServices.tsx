@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { categories, getServicesByCategory } from "@/data/services";
+import { categories, getServicesByCategory, servicePath } from "@/data/services";
 import type { Locale } from "@/i18n/routing";
 import { href, pick } from "@/lib/format";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -22,7 +22,7 @@ export default async function AllServices({ locale }: { locale: Locale }) {
       {items.map(({ service, category }, index) => (
         <li key={service.slug}>
           <Link
-            href={href(locale, `/services/${service.slug}`)}
+            href={href(locale, servicePath(service.slug))}
             className="card group relative flex h-full gap-4 p-5 shadow-card transition-colors hover:border-gold sm:block sm:p-6"
           >
             <span

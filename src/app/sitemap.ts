@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { contact } from "@/config/site";
-import { services } from "@/data/services";
+import { services, mergedServicePages } from "@/data/services";
 import { getGuides } from "@/lib/guides";
 import { getServiceText } from "@/lib/serviceText";
 import { routing } from "@/i18n/routing";
@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/business-setup-uae", priority: 0.9, updated: "2026-12-20" },
     { path: "/wps-salary-processing-dubai", priority: 0.9, updated: "2026-12-28" },
     // A service page with a long text shows the day that text was checked.
-    ...services.map((service) => ({
+    ...services.filter((service) => !mergedServicePages[service.slug]).map((service) => ({
       path: `/services/${service.slug}`,
       priority: 0.8,
       updated: getServiceText(service.slug, "en")?.updated ?? NEW_SERVICES[service.slug],

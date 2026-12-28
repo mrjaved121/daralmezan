@@ -65,7 +65,7 @@ MOHRE's page for a new work permit lists six conditions. We check each one befor
 - **Who applies.** The authorised signatory of the establishment submits the application.
 - **No active permit.** The candidate may not hold an active work permit.
 
-The UAE Government portal adds the grounds on which a permit can be refused, cancelled or not renewed. Three of them are incorrect documents, a company that is fictitious or does not carry on its registered activity, and a company that does not comply with the Wages Protection System. Our [WPS and payroll](/services/wps-payroll) page explains the last one.
+The UAE Government portal adds the grounds on which a permit can be refused, cancelled or not renewed. Three of them are incorrect documents, a company that is fictitious or does not carry on its registered activity, and a company that does not comply with the Wages Protection System. Our [WPS and payroll](/wps-salary-processing-dubai) page explains the last one.
 
 ### Does the job need a certificate?
 

@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { contact } from "@/config/site";
 import { landingBusinessSetup } from "@/data/landingBusinessSetup";
 import { landingWps } from "@/data/landingWps";
-import { categories, getServicesByCategory } from "@/data/services";
+import { categories, getServicesByCategory, servicePath } from "@/data/services";
 import type { Locale } from "@/i18n/routing";
 import { brandName, href, pick } from "@/lib/format";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -76,7 +76,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
                 {getServicesByCategory(category.id).map((service) => (
                   <li key={service.slug}>
                     <Link
-                      href={href(locale, `/services/${service.slug}`)}
+                      href={href(locale, servicePath(service.slug))}
                       className="inline-block py-1.5 text-sm leading-snug underline-offset-4 hover:text-white hover:underline"
                     >
                       {pick(locale, service.titleEn, service.titleAr)}

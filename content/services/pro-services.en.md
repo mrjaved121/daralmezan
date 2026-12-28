@@ -179,7 +179,7 @@ A missed date can stop a company's file. These are the dates in our list, with w
 
 The portal adds two smaller duties that are easy to forget. A change in a person's Emirates ID details must be reported within one month, and a lost card within 7 days.
 
-The wage date comes round more often than any other. Our [WPS and payroll](/services/wps-payroll) page explains the monthly salary file.
+The wage date comes round more often than any other. Our [WPS and payroll](/wps-salary-processing-dubai) page explains the monthly salary file.
 
 ## What happens after a job is done?
 

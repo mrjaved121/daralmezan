@@ -54,7 +54,7 @@ PRO work can be put into six groups. A small company may need only two or three 
 - Opening the company's labour file with MOHRE
 - Offer letters, work permits and labour contracts
 - Work permit renewal, change of job title, and cancellation
-- [WPS salary payment](/services/wps-payroll) set-up and follow-up
+- [WPS salary payment](/wps-salary-processing-dubai) set-up and follow-up
 - Replies to labour file notices
 
 ### 4. Approvals from other departments

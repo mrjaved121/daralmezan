@@ -6,7 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { contact, site } from "@/config/site";
 import { homeFaq } from "@/data/faq";
 import { serviceDetails } from "@/data/serviceDetails";
-import { getFeaturedServices } from "@/data/services";
+import { getFeaturedServices, servicePath } from "@/data/services";
 import { routing } from "@/i18n/routing";
 import { brandName, formatPrice, href, languagesList, pick } from "@/lib/format";
 import { faqJsonLd, pageMetadata, serviceCatalogJsonLd, webPageJsonLd } from "@/lib/seo";
@@ -324,7 +324,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
                     className="mt-4 mb-5"
                   />
                   <Link
-                    href={href(locale, `/services/${service.slug}`)}
+                    href={href(locale, servicePath(service.slug))}
                     aria-label={tc("detailsFor", { title })}
                     className="link mt-auto inline-flex min-h-11 items-center gap-1.5 self-start"
                   >

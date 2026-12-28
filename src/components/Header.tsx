@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { contact } from "@/config/site";
-import { categories, getServicesByCategory } from "@/data/services";
+import { categories, getServicesByCategory, servicePath } from "@/data/services";
 import type { Locale } from "@/i18n/routing";
 import { href, pick } from "@/lib/format";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -30,7 +30,7 @@ export default async function Header({ locale }: { locale: Locale }) {
     groups: categories.map((category) => ({
       title: pick(locale, category.titleEn, category.titleAr),
       links: getServicesByCategory(category.id).map((service) => ({
-        href: href(locale, `/services/${service.slug}`),
+        href: href(locale, servicePath(service.slug)),
         label: pick(locale, service.titleEn, service.titleAr),
       })),
     })),

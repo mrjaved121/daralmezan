@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { categories, getServicesByCategory } from "@/data/services";
+import { categories, getServicesByCategory, servicePath } from "@/data/services";
 import { routing } from "@/i18n/routing";
 import { formatPrice, href, pick } from "@/lib/format";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -86,7 +86,7 @@ export default async function PricesPage({ params }: PageProps<"/[locale]/prices
                       <tr key={service.slug} className="border-t border-line">
                         <th scope="row" className="px-4 py-3 text-start font-semibold md:px-6">
                           <Link
-                            href={href(locale, `/services/${service.slug}`)}
+                            href={href(locale, servicePath(service.slug))}
                             className="inline-flex min-h-11 items-center underline-offset-4 hover:text-gold-ink hover:underline"
                           >
                             {title}

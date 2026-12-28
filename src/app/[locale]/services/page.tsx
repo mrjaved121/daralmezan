@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { categories, getServicesByCategory, services } from "@/data/services";
+import { categories, getServicesByCategory, services, servicePath } from "@/data/services";
 import { routing } from "@/i18n/routing";
 import { pick } from "@/lib/format";
 import { absoluteUrl, itemListJsonLd, pageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -93,7 +93,7 @@ export default async function ServicesPage({ params }: PageProps<"/[locale]/serv
           t("h1"),
           services.map((service) => ({
             name: pick(locale, service.titleEn, service.titleAr),
-            url: absoluteUrl(locale, `/services/${service.slug}`),
+            url: absoluteUrl(locale, servicePath(service.slug)),
           })),
         )}
       />

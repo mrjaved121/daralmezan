@@ -31,7 +31,8 @@ import WhatsAppButton from "@/components/WhatsAppButton";
  * Made for search (Google and AI assistants) and usable as an advert address.
  * It keeps the site menus. It is also the address used for the Facebook and
  * Google adverts, so its first screen, steps and documents are in plain words.
- * The service page /services/wps-payroll links here. The long guide about
+ * It replaced the old service page /services/wps-payroll (28 Dec 2026), which
+ * now redirects here (next.config.ts). The long guide about
  * WPS in the whole UAE is /guides/wps-uae-wage-protection-system.
  * All of its text is in src/data/landingWps.ts.
  */
@@ -350,6 +351,20 @@ export default async function WpsLandingPage({ params }: Props) {
               </div>
             </div>
             <p className="mx-auto mt-6 max-w-3xl text-center leading-relaxed text-muted">{copy.excludedNote}</p>
+          </div>
+          <div className="mx-auto mt-16 max-w-5xl">
+            <Heading id="mistakes-title" title={copy.mistakesTitle} text={copy.mistakesSub} />
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {copy.mistakes.map((item) => (
+                <li key={item.title} className="card flex items-start gap-3 p-5">
+                  <Icon name="fileX" size={22} className="mt-0.5 shrink-0 text-gold-ink" />
+                  <div>
+                    <h3 className="text-base leading-snug">{item.title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

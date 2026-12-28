@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { contact, site } from "@/config/site";
-import { categories, getServicesByCategory, services } from "@/data/services";
+import { categories, getServicesByCategory, services, servicePath } from "@/data/services";
 import { routing, type Locale } from "@/i18n/routing";
 import { brandName, href, pick } from "@/lib/format";
 
@@ -180,7 +180,7 @@ export function serviceCatalogJsonLd(locale: Locale, name: string): Json {
         "@type": "OfferCatalog",
         name: pick(locale, category.titleEn, category.titleAr),
         itemListElement: getServicesByCategory(category.id).map((service) => {
-          const url = absoluteUrl(locale, `/services/${service.slug}`);
+          const url = absoluteUrl(locale, servicePath(service.slug));
           return {
             "@type": "Offer",
             itemOffered: {

@@ -4,10 +4,9 @@ import { hasLocale } from "next-intl";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { landingBusinessSetup } from "@/data/landingBusinessSetup";
-import { landingWps } from "@/data/landingWps";
 import { defaultSteps, serviceDetails } from "@/data/serviceDetails";
 import { serviceSeo } from "@/data/serviceSeo";
-import { categories, getRelatedServices, getService, services } from "@/data/services";
+import { categories, getRelatedServices, getService, mergedServicePages, services } from "@/data/services";
 import { getGuides, guideFor } from "@/lib/guides";
 import { getServiceText } from "@/lib/serviceText";
 import { routing } from "@/i18n/routing";
@@ -31,7 +30,9 @@ type Props = PageProps<"/[locale]/services/[slug]">;
 // One static page per service, in both languages.
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
-    services.map((service) => ({ locale, slug: service.slug })),
+    services
+      .filter((service) => !mergedServicePages[service.slug])
+      .map((service) => ({ locale, slug: service.slug })),
   );
 }
 
@@ -59,7 +60,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ServicePage({ params }: Props) {
   const { locale, slug } = await params;
   const service = getService(slug);
-  if (!hasLocale(routing.locales, locale) || !service) notFound();
+  if (!hasLocale(routing.locales, locale) || !service || mergedServicePages[service.slug]) notFound();
 
   const t = await getTranslations("ServicePage");
   const tc = await getTranslations("Common");
@@ -152,16 +153,6 @@ export default async function ServicePage({ params }: Props) {
               className="link inline-flex min-h-11 items-center"
             >
               {landingBusinessSetup[locale].fromService}
-            </Link>
-          </p>
-        ) : null}
-        {service.slug === "wps-payroll" ? (
-          <p className="mt-5">
-            <Link
-              href={href(locale, "/wps-salary-processing-dubai")}
-              className="link inline-flex min-h-11 items-center"
-            >
-              {landingWps[locale].fromService}
             </Link>
           </p>
         ) : null}

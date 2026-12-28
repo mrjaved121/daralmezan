@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { glossary } from "@/data/glossary";
-import { getService } from "@/data/services";
+import { getService, servicePath } from "@/data/services";
 import { routing } from "@/i18n/routing";
 import { href, pick } from "@/lib/format";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
@@ -120,7 +120,7 @@ export default async function HowItWorksPage({ params }: PageProps<"/[locale]/ho
                       <span className="mt-2 block text-sm">
                         {t("termsService")}{" "}
                         <Link
-                          href={href(locale, `/services/${service.slug}`)}
+                          href={href(locale, servicePath(service.slug))}
                           className="link inline-flex min-h-11 items-center"
                         >
                           {pick(locale, service.titleEn, service.titleAr)}
