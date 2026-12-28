@@ -67,7 +67,7 @@ export type WpsAdCopy = {
 export const wpsKeyDays = [1, 2, 5, 11, 16, 21];
 
 /** Questions shown on this page: positions in `faq` of src/data/landingWps.ts. */
-export const wpsAdFaq = [0, 2, 3, 4, 6];
+export const wpsAdFaq = [0, 1, 2, 4, 8];
 
 export const landingWpsAd: Record<"en" | "ar", WpsAdCopy> = {
   en: {
@@ -96,7 +96,7 @@ export const landingWpsAd: Record<"en" | "ar", WpsAdCopy> = {
       { icon: "shield", text: "A private company, not a government office" },
       { icon: "lock", text: "Your details open in WhatsApp. Nothing is stored here" },
       { icon: "receipt", text: "Our fee and the agent's charges sent in writing" },
-      { icon: "wallet", text: "We never hold your salary money" },
+      { icon: "wallet", text: "Salary card for each employee" },
     ],
 
     casesTitle: "Which one is your company?",
@@ -183,7 +183,7 @@ export const landingWpsAd: Record<"en" | "ar", WpsAdCopy> = {
       { icon: "shield", text: "شركة خاصة ولسنا جهة حكومية" },
       { icon: "lock", text: "تُفتح بياناتك في واتساب ولا يُحفظ شيء هنا" },
       { icon: "receipt", text: "نرسل رسوم خدمتنا ورسوم الوكيل مكتوبة" },
-      { icon: "wallet", text: "لا نحتفظ بأموال الرواتب أبداً" },
+      { icon: "wallet", text: "بطاقة راتب لكل موظف" },
     ],
 
     casesTitle: "أي حالة تشبه شركتك؟",

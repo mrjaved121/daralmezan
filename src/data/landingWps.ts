@@ -90,6 +90,10 @@ export type WpsLandingCopy = {
 
   /* Documents and cost */
   docsTitle: string;
+  docsSub: string;
+  /** The documents the customer sends. Shown on this page and on /wps-dubai. */
+  documents: { icon: IconKey; title: string; text: string }[];
+  docsCta: string;
   docsNote: string;
   costTitle: string;
   costText: string;
@@ -140,35 +144,35 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
   en: {
     metaTitle: "WPS Salary Processing in Dubai for Small Companies",
     metaDescription:
-      "WPS salary processing in Dubai: registration for new companies, the monthly salary file and help with work permit blocks. Free consultation on WhatsApp.",
+      "WPS salary processing in Dubai: we open your company's WPS account, give each employee a salary card and process salaries every month. Easy steps. Chat on WhatsApp.",
     pageName: "WPS salary processing in Dubai",
 
     eyebrow: "WPS salary processing · Dubai",
-    heroTitle: "WPS Salary Processing in Dubai, On Time Every Month",
-    heroMark: "On Time Every Month",
+    heroTitle: "WPS Salary Processing in Dubai, Made Easy",
+    heroMark: "Made Easy",
     heroSub:
-      "We register your company on WPS, prepare and check your salary file each month, and fix WPS blocks, so your staff are paid by the 1st and your work permits keep moving.",
+      "We open your company's WPS account. Each employee gets a salary card. Every month, we process the salaries through WPS, on time. You only send the documents and the salary list.",
     heroTrust: [
-      { icon: "headset", text: "Free consultation" },
-      { icon: "clock", text: "Ready for the 1st-of-month deadline" },
+      { icon: "check", text: "Easy steps, explained on WhatsApp" },
+      { icon: "wallet", text: "Salary card for each employee" },
       { icon: "mapPin", text: "Office in Al Qusais, Dubai" },
     ],
-    cta: "Get a free WPS consultation on WhatsApp",
-    ctaShort: "Free WPS consultation",
+    cta: "Start WPS on WhatsApp",
+    ctaShort: "Start on WhatsApp",
     whatsappMessage:
-      "Hello, I saw your WPS salary processing page. I would like a free consultation about WPS for my company in Dubai.",
+      "Hello, I saw your WPS page. I want WPS salary processing for my company. Please tell me the next steps.",
 
-    formTitle: "Get Your Free WPS Consultation",
+    formTitle: "Start WPS for Your Company",
     formName: "Your name",
     formPhone: "Phone / WhatsApp",
     formStaff: "How many staff do you pay?",
     staffOptions: ["1 to 5 staff", "6 to 24 staff", "25 to 49 staff", "50 staff or more"],
     staffOther: "Not sure yet",
     needLabel: "What do you need?",
-    needOptions: ["New setup", "Monthly", "Fix a block"],
+    needOptions: ["New account", "Monthly pay", "Fix a block"],
     formSubmit: "Send on WhatsApp",
     formNote: "Your details open in WhatsApp. Nothing is stored on this website.",
-    msgIntro: "Hello, I am {name}. I would like a free WPS consultation for my company in Dubai.",
+    msgIntro: "Hello, I am {name}. I want WPS salary processing for my company.",
     msgPhone: "Phone: {phone}",
     msgStaff: "Staff: {activity}",
     msgNeed: "I need: {route}",
@@ -214,81 +218,102 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
     timelineNote:
       "Source: Annex 1 of MOHRE Ministerial Resolution No. 340 of 2026. The exact measure depends on the size of the company, the sector and repeat violations.",
 
-    includedEyebrow: "What we do for you",
-    includedTitle: "Your WPS handled with your PRO file",
+    includedEyebrow: "Our WPS services",
+    includedTitle: "Everything for WPS, in one place",
     includedText:
-      "Most WPS problems in small companies start with the paperwork around the payroll: a labour file that is not active, an employee not yet in the system, a missing unpaid leave notice. We do WPS together with your other government work, so the payroll and the files match.",
+      "You do not need to visit a bank or learn the system. We do the WPS work for you, together with your other company files.",
     included: [
       {
         icon: "building",
-        title: "WPS registration for new companies",
-        text: "We check your MOHRE and establishment files and register the company with a WPS agent, before the first salaries are due.",
+        title: "WPS account for your company",
+        text: "We open the WPS account for your company with an approved WPS agent.",
       },
       {
-        icon: "bank",
-        title: "Choosing a bank or exchange house",
-        text: "We explain your choices, from company bank accounts to approved exchange houses, and prepare the agent's forms.",
+        icon: "wallet",
+        title: "Salary card for each employee",
+        text: "Each employee gets a salary card to receive the salary.",
       },
       {
         icon: "fileText",
-        title: "Monthly salary file (SIF)",
-        text: "Each month we prepare the salary information file from your confirmed salaries and check every employee ID before it goes out.",
+        title: "Salary file every month",
+        text: "We prepare the salary file (SIF) and check each employee's name and ID.",
+      },
+      {
+        icon: "bank",
+        title: "Salary payment every month",
+        text: "We send the salaries through WPS, so your staff are paid on time.",
       },
       {
         icon: "clock",
-        title: "Deadline reminders",
-        text: "You get a reminder before the 1st, so the file is sent and the money is with the agent on time.",
+        title: "Reminder before the 1st",
+        text: "We remind you before the due date, so salaries are not late.",
       },
       {
         icon: "refresh",
-        title: "Fixing rejected files and blocks",
-        text: "When a file is rejected or new work permits are stopped, we find the cause and take the steps to clear it.",
-      },
-      {
-        icon: "shield",
-        title: "Notices to MOHRE",
-        text: "Unpaid leave, absconding reports and other cases that the rules exclude from WPS must be reported. We prepare them.",
+        title: "Help when work permits are stopped",
+        text: "If WPS stops your new work permits, we find the problem and help you fix it.",
       },
     ],
 
-    stepsTitle: "How it works",
-    stepsSub: "Five steps. You keep control of the money; we handle the files.",
+    stepsTitle: "How it works: 6 easy steps",
+    stepsSub: "We explain every step on WhatsApp.",
     steps: [
-      { icon: "chat", title: "Message us", text: "Tell us your staff count and what you need on WhatsApp." },
-      { icon: "fileText", title: "Send your documents", text: "Trade licence, establishment card and staff list with salaries." },
-      { icon: "bank", title: "We set up WPS", text: "We register the company with a WPS agent that fits you." },
-      { icon: "check", title: "Confirm salaries", text: "Each month you confirm the salaries and fund the payment." },
-      { icon: "receipt", title: "Proof of payment", text: "The file goes out before the 1st and you keep the proof." },
+      { icon: "chat", title: "Message us", text: "Send us a message on WhatsApp. Tell us how many employees you have." },
+      { icon: "fileText", title: "Send documents", text: "Send copies of the documents in the list below." },
+      { icon: "building", title: "We open your WPS account", text: "We register your company with a WPS agent." },
+      { icon: "wallet", title: "Salary cards", text: "Each employee gets a salary card." },
+      { icon: "users", title: "Salary list every month", text: "Each month, confirm the salaries and pay the total amount." },
+      { icon: "check", title: "Staff get paid", text: "We send the salaries through WPS. Your staff receive them on their cards." },
     ],
 
     whoTitle: "Who this service is for",
     who: [
-      "New mainland companies in Dubai paying staff for the first time",
-      "Small companies with 1 to 49 staff and no HR department",
+      "Company owners who pay staff for the first time",
+      "Small companies with no HR department",
       "Companies whose new work permits are stopped because of WPS",
-      "Owners who want the monthly salary file done for them",
-      "Companies that paid around the 15th and must now pay by the 1st",
+      "Owners who want the monthly salaries done for them",
+      "Companies that must now pay salaries by the 1st of the month",
     ],
-    areasTitle: "Areas we serve",
+    areasTitle: "Our office",
     areasText:
-      "We work from our office in Al Qusais and serve companies across Dubai, including Deira, Al Qusais, Al Nahda, Business Bay, Al Quoz, Jebel Ali and Dubai Investments Park. Companies in Sharjah and the other emirates can ask too.",
+      "Our office is in Al Qusais, Dubai. Everything starts with a message on WhatsApp, and we tell you each next step there.",
 
-    docsTitle: "Documents we need",
-    docsNote: "We may ask for more documents for special cases, such as an old WPS block.",
-    costTitle: "What does WPS cost?",
-    costText:
-      "The cost has two parts: our service fee, and the WPS agent's own charges, which are set by the bank or exchange house you choose. We send you both in writing after the free consultation, based on your staff count.",
-    costListTitle: "What affects the price",
-    costList: [
-      "Number of employees on the payroll",
-      "A one-time setup, or a monthly salary file",
-      "Whether there is an old block or fine to clear",
-      "The agent you choose: bank or exchange house",
+    docsTitle: "Documents you need",
+    docsSub: "Send clear copies on WhatsApp. That is all you need to start.",
+    documents: [
+      { icon: "landmark", title: "Company trade licence", text: "Your company's licence copy." },
+      { icon: "passport", title: "Partner's passport and Emirates ID", text: "Copy of the owner or partner's passport and Emirates ID." },
+      { icon: "users", title: "Employee list", text: "Names of all employees and their salaries." },
+      { icon: "idCard", title: "Employee IDs", text: "Emirates ID copy of each employee." },
+      { icon: "building", title: "Ejari", text: "Your registered office tenancy contract." },
+      { icon: "fileText", title: "Memorandum of Association (MOA)", text: "Your company's MOA copy." },
     ],
-    costCta: "Ask for your WPS quote",
+    docsCta: "Send documents on WhatsApp",
+    docsNote: "For some cases, such as an old WPS block, we may ask for more documents.",
+    costTitle: "What is the price?",
+    costText:
+      "The price depends on how many employees you have and what you need. Send us a message on WhatsApp and we tell you the full price before you start.",
+    costListTitle: "What changes the price",
+    costList: [
+      "Number of employees",
+      "New WPS account, or monthly salaries only",
+      "Number of salary cards",
+      "An old block to clear",
+    ],
+    costCta: "Ask the price on WhatsApp",
 
     faqTitle: "Questions about WPS in Dubai",
     faq: [
+      {
+        question: "What documents do I need for WPS?",
+        answer:
+          "Company trade licence, the partner's passport and Emirates ID, a list of employees with their salaries, each employee's Emirates ID, Ejari and the Memorandum of Association (MOA). Send copies on WhatsApp.",
+      },
+      {
+        question: "Does each employee get a salary card?",
+        answer:
+          "Yes. Each employee can get a salary card from the WPS agent. Every month the salary goes to the card.",
+      },
       {
         question: "What is the WPS salary deadline in Dubai?",
         answer:
@@ -346,48 +371,48 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
 
     noteTitle: "Who we are",
     notePrivate:
-      "{brand} is a private business services company in Dubai. We are not MOHRE, a bank or an exchange house, and we do not hold your company's money. The government decides on every application.",
+      "{brand} is a private business services company in Dubai. We are not MOHRE, a bank or an exchange house. The government decides on every application.",
     noteOfficial: "Official sources:",
-    noteRulesLabel: "MOHRE Resolution No. 340 of 2026 (PDF)",
-    noteWpsLabel: "MOHRE: Wages Protection System",
+    noteRulesLabel: "MOHRE Ministerial Resolution No. 340 of 2026",
+    noteWpsLabel: "MOHRE Wages Protection System page",
 
-    endTitle: "Stop worrying about the 1st of the month",
-    endText: "Tell us how many staff you pay and we will reply with a clear plan and price.",
-    endCta: "Get a free WPS consultation",
+    endTitle: "Ready to start WPS for your company?",
+    endText: "Send us a message on WhatsApp. We reply with the next steps.",
+    endCta: "Start on WhatsApp",
   },
 
   ar: {
     metaTitle: "معالجة رواتب نظام حماية الأجور (WPS) في دبي للشركات الصغيرة",
     metaDescription:
-      "معالجة رواتب نظام حماية الأجور في دبي: تسجيل الشركات الجديدة وملف الرواتب الشهري وحل إيقاف تصاريح العمل. استشارة مجانية عبر واتساب.",
+      "معالجة رواتب نظام حماية الأجور في دبي: نفتح حساب النظام لشركتك، ونوفر بطاقة راتب لكل موظف، ونعالج الرواتب كل شهر. خطوات سهلة. تواصل عبر واتساب.",
     pageName: "معالجة رواتب نظام حماية الأجور في دبي",
 
     eyebrow: "نظام حماية الأجور · دبي",
-    heroTitle: "معالجة رواتب نظام حماية الأجور في دبي، في موعدها كل شهر",
-    heroMark: "في موعدها كل شهر",
+    heroTitle: "معالجة رواتب نظام حماية الأجور في دبي، بسهولة",
+    heroMark: "بسهولة",
     heroSub:
-      "نسجّل شركتك في نظام حماية الأجور، ونجهّز ملف الرواتب ونراجعه كل شهر، ونحل حالات الإيقاف، ليحصل موظفوك على رواتبهم قبل اليوم الأول من الشهر وتستمر تصاريح العمل.",
+      "نفتح حساب نظام حماية الأجور لشركتك. ويحصل كل موظف على بطاقة راتب. وكل شهر نعالج الرواتب عبر النظام في موعدها. عليك فقط إرسال المستندات وقائمة الرواتب.",
     heroTrust: [
-      { icon: "headset", text: "استشارة مجانية" },
-      { icon: "clock", text: "جاهزون لموعد اليوم الأول من الشهر" },
+      { icon: "check", text: "خطوات سهلة نشرحها عبر واتساب" },
+      { icon: "wallet", text: "بطاقة راتب لكل موظف" },
       { icon: "mapPin", text: "مكتبنا في القصيص، دبي" },
     ],
-    cta: "احصل على استشارة مجانية عبر واتساب",
-    ctaShort: "استشارة مجانية",
+    cta: "ابدأ عبر واتساب",
+    ctaShort: "ابدأ عبر واتساب",
     whatsappMessage:
-      "مرحباً، رأيت صفحة معالجة رواتب نظام حماية الأجور. أرغب في استشارة مجانية حول النظام لشركتي في دبي.",
+      "مرحباً، رأيت صفحة نظام حماية الأجور. أريد معالجة الرواتب لشركتي. أرجو إخباري بالخطوات التالية.",
 
-    formTitle: "احصل على استشارتك المجانية",
+    formTitle: "ابدأ نظام حماية الأجور لشركتك",
     formName: "اسمك",
     formPhone: "الهاتف / واتساب",
     formStaff: "كم عدد الموظفين لديك؟",
     staffOptions: ["من 1 إلى 5 موظفين", "من 6 إلى 24 موظفاً", "من 25 إلى 49 موظفاً", "50 موظفاً أو أكثر"],
     staffOther: "لست متأكداً بعد",
     needLabel: "ماذا تحتاج؟",
-    needOptions: ["تسجيل جديد", "رواتب شهرية", "رفع إيقاف"],
+    needOptions: ["حساب جديد", "رواتب شهرية", "رفع إيقاف"],
     formSubmit: "أرسل عبر واتساب",
     formNote: "تُفتح بياناتك في واتساب. لا يُحفظ شيء على هذا الموقع.",
-    msgIntro: "مرحباً، أنا {name}. أرغب في استشارة مجانية حول نظام حماية الأجور لشركتي في دبي.",
+    msgIntro: "مرحباً، أنا {name}. أريد معالجة رواتب نظام حماية الأجور لشركتي.",
     msgPhone: "الهاتف: {phone}",
     msgStaff: "عدد الموظفين: {activity}",
     msgNeed: "أحتاج: {route}",
@@ -433,81 +458,76 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
     timelineNote:
       "المصدر: الملحق رقم 1 من القرار الوزاري رقم 340 لسنة 2026. يختلف الإجراء بحسب حجم المنشأة والقطاع وتكرار المخالفة.",
 
-    includedEyebrow: "ما نقدمه لك",
-    includedTitle: "نظام حماية الأجور مع ملفاتك الحكومية",
+    includedEyebrow: "خدماتنا",
+    includedTitle: "كل ما يخص نظام حماية الأجور في مكان واحد",
     includedText:
-      "تبدأ معظم مشكلات النظام في الشركات الصغيرة من الأوراق المحيطة بالرواتب: ملف عمل غير نشط، أو موظف غير مسجّل بعد، أو إشعار إجازة دون راتب لم يُقدَّم. نتولى النظام مع بقية معاملاتك الحكومية لتتطابق الرواتب مع الملفات.",
+      "لا تحتاج إلى زيارة البنك أو تعلّم النظام. نتولى العمل عنك، مع بقية ملفات شركتك.",
     included: [
-      {
-        icon: "building",
-        title: "تسجيل الشركات الجديدة",
-        text: "نراجع ملف الوزارة وبطاقة المنشأة ونسجّل الشركة لدى وكيل النظام قبل موعد أول رواتب.",
-      },
-      {
-        icon: "bank",
-        title: "اختيار البنك أو شركة الصرافة",
-        text: "نشرح لك الخيارات من الحساب البنكي للشركة إلى شركات الصرافة المعتمدة، ونجهّز نماذج الوكيل.",
-      },
-      {
-        icon: "fileText",
-        title: "ملف الرواتب الشهري (SIF)",
-        text: "نجهّز ملف معلومات الرواتب كل شهر من الرواتب التي تؤكدها، ونراجع رقم كل موظف قبل الإرسال.",
-      },
-      {
-        icon: "clock",
-        title: "تذكير بالمواعيد",
-        text: "يصلك تذكير قبل اليوم الأول من الشهر ليُرسل الملف ويصل المبلغ إلى الوكيل في الوقت المحدد.",
-      },
-      {
-        icon: "refresh",
-        title: "حل الملفات المرفوضة والإيقاف",
-        text: "عند رفض الملف أو إيقاف التصاريح الجديدة، نحدد السبب ونتخذ الخطوات اللازمة لرفعه.",
-      },
-      {
-        icon: "shield",
-        title: "الإشعارات إلى الوزارة",
-        text: "الإجازة دون راتب وبلاغات الانقطاع عن العمل وغيرها من الحالات المستثناة يجب الإبلاغ عنها. نجهّزها لك.",
-      },
+      { icon: "building", title: "حساب النظام لشركتك", text: "نفتح حساب نظام حماية الأجور لشركتك لدى وكيل معتمد." },
+      { icon: "wallet", title: "بطاقة راتب لكل موظف", text: "يحصل كل موظف على بطاقة راتب لاستلام راتبه." },
+      { icon: "fileText", title: "ملف الرواتب كل شهر", text: "نجهّز ملف الرواتب (SIF) ونراجع اسم كل موظف ورقم هويته." },
+      { icon: "bank", title: "دفع الرواتب كل شهر", text: "نرسل الرواتب عبر النظام ليحصل موظفوك عليها في موعدها." },
+      { icon: "clock", title: "تذكير قبل اليوم الأول", text: "نذكّرك قبل موعد الاستحقاق حتى لا تتأخر الرواتب." },
+      { icon: "refresh", title: "مساعدة عند إيقاف التصاريح", text: "إذا أوقف النظام تصاريح العمل الجديدة، نحدد المشكلة ونساعدك في حلها." },
     ],
 
-    stepsTitle: "كيف نعمل",
-    stepsSub: "خمس خطوات. يبقى المال تحت تصرفك، ونتولى نحن الملفات.",
+    stepsTitle: "كيف نعمل: 6 خطوات سهلة",
+    stepsSub: "نشرح لك كل خطوة عبر واتساب.",
     steps: [
-      { icon: "chat", title: "راسلنا", text: "أخبرنا عبر واتساب بعدد الموظفين وبما تحتاجه." },
-      { icon: "fileText", title: "أرسل المستندات", text: "الرخصة التجارية وبطاقة المنشأة وقائمة الموظفين ورواتبهم." },
-      { icon: "bank", title: "نُعدّ النظام", text: "نسجّل الشركة لدى وكيل يناسبك." },
-      { icon: "check", title: "تأكيد الرواتب", text: "تؤكد الرواتب كل شهر وتموّل الدفع." },
-      { icon: "receipt", title: "إثبات الدفع", text: "يُرسل الملف قبل اليوم الأول وتحتفظ بالإثبات." },
+      { icon: "chat", title: "راسلنا", text: "أرسل لنا رسالة عبر واتساب وأخبرنا بعدد موظفيك." },
+      { icon: "fileText", title: "أرسل المستندات", text: "أرسل نسخاً من المستندات في القائمة أدناه." },
+      { icon: "building", title: "نفتح حساب النظام", text: "نسجّل شركتك لدى وكيل نظام حماية الأجور." },
+      { icon: "wallet", title: "بطاقات الرواتب", text: "يحصل كل موظف على بطاقة راتب." },
+      { icon: "users", title: "قائمة الرواتب كل شهر", text: "كل شهر، أكّد الرواتب وادفع المبلغ الإجمالي." },
+      { icon: "check", title: "يستلم الموظفون رواتبهم", text: "نرسل الرواتب عبر النظام، ويستلمها موظفوك على بطاقاتهم." },
     ],
 
     whoTitle: "لمن هذه الخدمة",
     who: [
-      "شركات البر الرئيسي الجديدة في دبي التي تدفع الرواتب لأول مرة",
-      "الشركات الصغيرة التي لديها من 1 إلى 49 موظفاً ولا يوجد بها قسم موارد بشرية",
+      "أصحاب الشركات الذين يدفعون الرواتب لأول مرة",
+      "الشركات الصغيرة التي لا يوجد بها قسم موارد بشرية",
       "الشركات التي أُوقفت تصاريح العمل الجديدة لديها بسبب النظام",
-      "أصحاب الأعمال الذين يريدون من يجهّز ملف الرواتب الشهري",
-      "الشركات التي كانت تدفع في منتصف الشهر وعليها الآن الدفع قبل اليوم الأول",
+      "أصحاب الأعمال الذين يريدون من يتولى الرواتب الشهرية",
+      "الشركات التي عليها الآن دفع الرواتب قبل اليوم الأول من الشهر",
     ],
-    areasTitle: "المناطق التي نخدمها",
-    areasText:
-      "نعمل من مكتبنا في القصيص ونخدم الشركات في جميع أنحاء دبي، ومنها ديرة والقصيص والنهدة والخليج التجاري والقوز وجبل علي ومجمع دبي للاستثمار. ويمكن للشركات في الشارقة وبقية الإمارات أن تسألنا أيضاً.",
+    areasTitle: "مكتبنا",
+    areasText: "مكتبنا في القصيص، دبي. يبدأ كل شيء برسالة عبر واتساب، ونخبرك هناك بكل خطوة تالية.",
 
     docsTitle: "المستندات المطلوبة",
-    docsNote: "قد نطلب مستندات إضافية في حالات خاصة، مثل إيقاف قديم.",
-    costTitle: "كم تبلغ التكلفة؟",
-    costText:
-      "للتكلفة جزآن: رسوم خدمتنا، ورسوم وكيل النظام التي يحددها البنك أو شركة الصرافة التي تختارها. نرسل لك الجزأين كتابياً بعد الاستشارة المجانية بحسب عدد موظفيك.",
-    costListTitle: "ما الذي يؤثر في السعر",
-    costList: [
-      "عدد الموظفين في كشف الرواتب",
-      "تسجيل لمرة واحدة أو ملف رواتب شهري",
-      "وجود إيقاف أو غرامة سابقة يجب رفعها",
-      "الوكيل الذي تختاره: بنك أو شركة صرافة",
+    docsSub: "أرسل نسخاً واضحة عبر واتساب. هذا كل ما تحتاجه للبدء.",
+    documents: [
+      { icon: "landmark", title: "الرخصة التجارية للشركة", text: "نسخة من رخصة شركتك." },
+      { icon: "passport", title: "جواز سفر الشريك والهوية الإماراتية", text: "نسخة من جواز سفر المالك أو الشريك وهويته الإماراتية." },
+      { icon: "users", title: "قائمة الموظفين", text: "أسماء جميع الموظفين ورواتبهم." },
+      { icon: "idCard", title: "هويات الموظفين", text: "نسخة من الهوية الإماراتية لكل موظف." },
+      { icon: "building", title: "إيجاري", text: "عقد إيجار مكتب الشركة المسجّل." },
+      { icon: "fileText", title: "عقد التأسيس (MOA)", text: "نسخة من عقد تأسيس الشركة." },
     ],
-    costCta: "اطلب عرض السعر",
+    docsCta: "أرسل المستندات عبر واتساب",
+    docsNote: "في بعض الحالات، مثل إيقاف قديم، قد نطلب مستندات إضافية.",
+    costTitle: "كم السعر؟",
+    costText:
+      "يعتمد السعر على عدد موظفيك وما تحتاجه. أرسل لنا رسالة عبر واتساب ونخبرك بالسعر الكامل قبل أن تبدأ.",
+    costListTitle: "ما الذي يغيّر السعر",
+    costList: [
+      "عدد الموظفين",
+      "حساب جديد، أو الرواتب الشهرية فقط",
+      "عدد بطاقات الرواتب",
+      "إيقاف قديم يجب رفعه",
+    ],
+    costCta: "اسأل عن السعر عبر واتساب",
 
     faqTitle: "أسئلة عن نظام حماية الأجور في دبي",
     faq: [
+      {
+        question: "ما المستندات المطلوبة لنظام حماية الأجور؟",
+        answer:
+          "الرخصة التجارية للشركة، وجواز سفر الشريك وهويته الإماراتية، وقائمة الموظفين ورواتبهم، والهوية الإماراتية لكل موظف، وإيجاري، وعقد التأسيس (MOA). أرسل النسخ عبر واتساب.",
+      },
+      {
+        question: "هل يحصل كل موظف على بطاقة راتب؟",
+        answer: "نعم. يمكن لكل موظف الحصول على بطاقة راتب من وكيل النظام، ويصل الراتب إلى البطاقة كل شهر.",
+      },
       {
         question: "ما موعد استحقاق الرواتب في نظام حماية الأجور؟",
         answer:
@@ -564,13 +584,13 @@ export const landingWps: Record<"en" | "ar", WpsLandingCopy> = {
 
     noteTitle: "من نحن",
     notePrivate:
-      "{brand} شركة خاصة لخدمات الأعمال في دبي. لسنا الوزارة ولا بنكاً ولا شركة صرافة، ولا نحتفظ بأموال شركتك. والقرار في كل طلب للجهة الحكومية.",
+      "{brand} شركة خاصة لخدمات الأعمال في دبي. لسنا الوزارة ولا بنكاً ولا شركة صرافة. والقرار في كل طلب للجهة الحكومية.",
     noteOfficial: "مصادر رسمية:",
-    noteRulesLabel: "القرار الوزاري رقم 340 لسنة 2026 (PDF)",
-    noteWpsLabel: "الوزارة: نظام حماية الأجور",
+    noteRulesLabel: "القرار الوزاري رقم 340 لسنة 2026",
+    noteWpsLabel: "صفحة نظام حماية الأجور لدى الوزارة",
 
-    endTitle: "لا تقلق بعد اليوم بشأن أول الشهر",
-    endText: "أخبرنا بعدد موظفيك وسنرد عليك بخطة واضحة وسعر.",
-    endCta: "احصل على استشارة مجانية",
+    endTitle: "هل أنت جاهز لبدء نظام حماية الأجور لشركتك؟",
+    endText: "أرسل لنا رسالة عبر واتساب، ونرد عليك بالخطوات التالية.",
+    endCta: "ابدأ عبر واتساب",
   },
 };

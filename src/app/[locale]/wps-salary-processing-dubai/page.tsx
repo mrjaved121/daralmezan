@@ -5,10 +5,9 @@ import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import dubaiSkyline from "@/assets/images/dubai-skyline.webp";
-import { landingWps, wpsGuidePath, wpsOfficialUrls } from "@/data/landingWps";
-import { getService } from "@/data/services";
+import { landingWps, wpsGuidePath } from "@/data/landingWps";
 import { routing } from "@/i18n/routing";
-import { brandName, formatPrice, href, pick } from "@/lib/format";
+import { brandName, href } from "@/lib/format";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import {
   absoluteUrl,
@@ -29,22 +28,13 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 /**
  * Landing page: "WPS salary processing in Dubai".
  * Made for search (Google and AI assistants) and usable as an advert address.
- * It keeps the site menus, so visitors can move on to other services.
+ * It keeps the site menus. It is also the address used for the Facebook and
+ * Google adverts, so its first screen, steps and documents are in plain words.
  * The service page /services/wps-payroll links here. The long guide about
  * WPS in the whole UAE is /guides/wps-uae-wage-protection-system.
  * All of its text is in src/data/landingWps.ts.
  */
 const PATH = "/wps-salary-processing-dubai";
-
-/** Services shown near the end of the page, in this order. */
-const RELATED = [
-  "pro-services",
-  "employment-visa",
-  "visa-renewal-cancellation",
-  "accounts-auditing",
-  "bank-account-opening",
-  "business-setup",
-];
 
 type Props = PageProps<"/[locale]/wps-salary-processing-dubai">;
 
@@ -97,20 +87,11 @@ export default async function WpsLandingPage({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
 
   const copy = landingWps[locale];
-  const tService = await getTranslations("ServicePage");
   const tCommon = await getTranslations("Common");
 
   const brand = brandName(locale);
   const fill = (text: string) => text.replaceAll("{brand}", brand);
-  const service = getService("wps-payroll");
-  const documents = service ? service.documentsNeeded[locale] : [];
   const faqItems = copy.faq.map((item) => ({ question: fill(item.question), answer: fill(item.answer) }));
-
-  const related = RELATED.flatMap((slug) => {
-    const item = getService(slug);
-    if (!item) return [];
-    return [{ slug, icon: item.icon, title: pick(locale, item.titleEn, item.titleAr), text: pick(locale, item.shortEn, item.shortAr) }];
-  });
 
   return (
     <div data-page="wps-salary-processing-dubai">
@@ -194,7 +175,86 @@ export default async function WpsLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 2. What WPS is, with the key rules */}
+      {/* 2. What we do */}
+      <section className="bg-white" aria-labelledby="included-title">
+        <div className="grid lg:grid-cols-2">
+          <div className="split-start flex flex-col justify-center bg-navy py-14 text-white lg:py-24">
+            <p className="eyebrow eyebrow-dark">{copy.includedEyebrow}</p>
+            <h2 id="included-title" className="section-title mt-3">
+              {copy.includedTitle}
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-on-navy">{copy.includedText}</p>
+          </div>
+          <ul className="split-end grid content-center gap-4 py-14 sm:grid-cols-2 lg:py-24">
+            {copy.included.map((item) => (
+              <li key={item.title} className="card flex items-start gap-3 p-5">
+                <span aria-hidden="true" className="icon-tile shrink-0">
+                  <Icon name={item.icon} size={22} />
+                </span>
+                <div>
+                  <h3 className="text-base leading-snug">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 3. Steps */}
+      <section className="section bg-gold-soft/45" aria-labelledby="steps-title">
+        <div className="wrap">
+          <Heading id="steps-title" title={copy.stepsTitle} text={copy.stepsSub} />
+          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {copy.steps.map((step, index) => (
+              <li key={step.title} className="relative text-center">
+                <div className="relative mx-auto grid size-20 place-items-center rounded-full bg-white text-gold-ink shadow-card">
+                  <Icon name={step.icon} size={34} strokeWidth={1.6} />
+                  <span
+                    aria-hidden="true"
+                    className="absolute -start-1.5 -top-1.5 grid size-8 place-items-center rounded-full bg-navy text-sm font-bold text-gold-bright ring-4 ring-white"
+                  >
+                    {index + 1}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-lg leading-snug">{step.title}</h3>
+                <p className="mx-auto mt-2 max-w-60 text-sm leading-relaxed text-muted">{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 4. Documents the customer sends */}
+      <section className="section bg-white" aria-labelledby="docs-title">
+        <div className="wrap">
+          <Heading id="docs-title" title={copy.docsTitle} text={copy.docsSub} />
+          <ul className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {copy.documents.map((item, index) => (
+              <li key={item.title} className="card flex items-start gap-4 p-5 shadow-card">
+                <span aria-hidden="true" className="relative icon-tile shrink-0">
+                  <Icon name={item.icon} size={22} />
+                  <span className="absolute -end-2 -top-2 grid size-6 place-items-center rounded-full bg-navy text-xs font-bold text-gold-bright">
+                    {index + 1}
+                  </span>
+                </span>
+                <div>
+                  <h3 className="text-base leading-snug">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mx-auto mt-5 max-w-3xl text-center text-sm leading-relaxed text-muted">{copy.docsNote}</p>
+          <div className="mt-8 flex justify-center">
+            <WhatsAppButton locale={locale} message={copy.whatsappMessage} className="w-full sm:w-auto">
+              {copy.docsCta}
+            </WhatsAppButton>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. What WPS is, with the key rules */}
       <section className="section bg-white" aria-labelledby="about-title">
         <div className="wrap">
           <Heading id="about-title" title={copy.aboutTitle} text={copy.aboutSub} />
@@ -215,7 +275,7 @@ export default async function WpsLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 3. Late salary timeline */}
+      {/* 6. Late salary timeline */}
       <section className="section bg-surface" aria-labelledby="timeline-title">
         <div className="wrap">
           <Heading id="timeline-title" title={copy.timelineTitle} text={copy.timelineSub} />
@@ -242,57 +302,7 @@ export default async function WpsLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 4. What we do */}
-      <section className="bg-white" aria-labelledby="included-title">
-        <div className="grid lg:grid-cols-2">
-          <div className="split-start flex flex-col justify-center bg-navy py-14 text-white lg:py-24">
-            <p className="eyebrow eyebrow-dark">{copy.includedEyebrow}</p>
-            <h2 id="included-title" className="section-title mt-3">
-              {copy.includedTitle}
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-on-navy">{copy.includedText}</p>
-          </div>
-          <ul className="split-end grid content-center gap-4 py-14 sm:grid-cols-2 lg:py-24">
-            {copy.included.map((item) => (
-              <li key={item.title} className="card flex items-start gap-3 p-5">
-                <span aria-hidden="true" className="icon-tile shrink-0">
-                  <Icon name={item.icon} size={22} />
-                </span>
-                <div>
-                  <h3 className="text-base leading-snug">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 5. Steps */}
-      <section className="section bg-gold-soft/45" aria-labelledby="steps-title">
-        <div className="wrap">
-          <Heading id="steps-title" title={copy.stepsTitle} text={copy.stepsSub} />
-          <ol className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-            {copy.steps.map((step, index) => (
-              <li key={step.title} className="relative text-center">
-                <div className="relative mx-auto grid size-20 place-items-center rounded-full bg-white text-gold-ink shadow-card">
-                  <Icon name={step.icon} size={34} strokeWidth={1.6} />
-                  <span
-                    aria-hidden="true"
-                    className="absolute -start-1.5 -top-1.5 grid size-8 place-items-center rounded-full bg-navy text-sm font-bold text-gold-bright ring-4 ring-white"
-                  >
-                    {index + 1}
-                  </span>
-                </div>
-                <h3 className="mt-5 text-lg leading-snug">{step.title}</h3>
-                <p className="mx-auto mt-2 max-w-60 text-sm leading-relaxed text-muted">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* 6. Who it is for, and areas */}
+      {/* 7. Who it is for, and the office */}
       <section className="section bg-white" aria-labelledby="who-title">
         <div className="wrap grid gap-10 lg:grid-cols-2">
           <div>
@@ -312,44 +322,17 @@ export default async function WpsLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 7. Documents and cost, then questions */}
-      <div className="section bg-white pt-0 lg:pt-0">
-        <div className="wrap grid gap-14 border-t border-line pt-16 lg:grid-cols-2 lg:gap-0 lg:pt-24">
+      {/* 8. Cost (no prices), then questions */}
+      <div className="section bg-white">
+        <div className="wrap grid gap-14 lg:grid-cols-2 lg:gap-0">
           <div className="lg:pe-12">
-            <section aria-labelledby="docs-title">
-              <h2 id="docs-title" className="text-3xl">
-                {copy.docsTitle}
-              </h2>
-              <GreenBar />
-              <ul className="card mt-7 divide-y divide-line shadow-card">
-                {documents.map((item) => (
-                  <li key={item} className="flex items-center gap-3.5 px-5 py-3.5">
-                    <span
-                      aria-hidden="true"
-                      className="grid size-6 shrink-0 place-items-center rounded-full bg-navy text-gold-bright"
-                    >
-                      <Icon name="check" size={14} strokeWidth={3.5} />
-                    </span>
-                    <span className="leading-snug">{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-4 text-sm leading-relaxed text-muted">{copy.docsNote}</p>
-            </section>
-
-            <section aria-labelledby="cost-title" className="card mt-10 p-6 shadow-card sm:p-8">
+            <section aria-labelledby="cost-title" className="card p-6 shadow-card sm:p-8">
               <span aria-hidden="true" className="icon-tile">
                 <Icon name="receipt" size={24} />
               </span>
               <h2 id="cost-title" className="mt-5 text-2xl">
                 {copy.costTitle}
               </h2>
-              {/* The starting fee shows only when `priceFrom` is set for "wps-payroll". */}
-              {service && service.priceFrom !== null ? (
-                <p className="mt-3 text-lg font-bold text-gold-ink">
-                  {tService("priceFrom", { price: formatPrice(service.priceFrom) })}
-                </p>
-              ) : null}
               <p className="mt-3 leading-relaxed text-muted">{copy.costText}</p>
               <p className="mt-4 font-semibold">{copy.costListTitle}</p>
               <CheckList items={copy.costList} className="mt-3" />
@@ -371,10 +354,10 @@ export default async function WpsLandingPage({ params }: Props) {
         </div>
       </div>
 
-      {/* 8. The long guide, and other services */}
-      <section className="section bg-surface" aria-labelledby="related-title">
+      {/* 9. The long guide */}
+      <section className="section bg-surface" aria-label={copy.guideTitle}>
         <div className="wrap">
-          <div className="card mx-auto mb-12 flex max-w-4xl flex-col gap-4 p-6 shadow-card sm:flex-row sm:items-center sm:p-8">
+          <div className="card mx-auto flex max-w-4xl flex-col gap-4 p-6 shadow-card sm:flex-row sm:items-center sm:p-8">
             <span aria-hidden="true" className="icon-tile shrink-0">
               <Icon name="fileText" size={24} />
             </span>
@@ -392,31 +375,10 @@ export default async function WpsLandingPage({ params }: Props) {
             </Link>
           </div>
 
-          <Heading id="related-title" title={copy.relatedTitle} text={copy.relatedText} />
-          <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((item) => (
-              <li key={item.slug}>
-                <Link
-                  href={href(locale, `/services/${item.slug}`)}
-                  className="card group flex h-full items-start gap-4 p-5 transition-colors hover:border-gold"
-                >
-                  <span aria-hidden="true" className="icon-tile">
-                    <Icon name={item.icon} size={22} />
-                  </span>
-                  <span>
-                    <span className="block leading-snug font-bold underline-offset-4 group-hover:underline">
-                      {item.title}
-                    </span>
-                    <span className="mt-1.5 block text-sm leading-relaxed text-muted">{item.text}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      {/* 9. Who we are and the official sources */}
+      {/* 10. Who we are and the official sources */}
       <section className="bg-white py-12" aria-labelledby="note-title">
         <div className="wrap">
           <div className="flex max-w-3xl gap-4">
@@ -428,13 +390,9 @@ export default async function WpsLandingPage({ params }: Props) {
               <p className="mt-3 leading-relaxed text-muted">{fill(copy.notePrivate)}</p>
               <p className="mt-3 leading-relaxed text-muted">
                 {copy.noteOfficial}{" "}
-                <a href={wpsOfficialUrls.resolution} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center">
-                  {copy.noteRulesLabel}
-                </a>
+                {copy.noteRulesLabel}
                 {" · "}
-                <a href={wpsOfficialUrls.mohre} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center">
-                  {copy.noteWpsLabel}
-                </a>
+                {copy.noteWpsLabel}
               </p>
               <LastChecked locale={locale} className="mt-3 text-sm leading-relaxed text-muted" />
             </div>
@@ -442,7 +400,7 @@ export default async function WpsLandingPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 10. Last call to action */}
+      {/* 11. Last call to action */}
       <section className="border-b border-white/15 bg-navy text-white" aria-labelledby="end-title">
         <div className="wrap flex flex-col items-center gap-8 py-12 text-center lg:flex-row lg:gap-10 lg:py-16 lg:text-start">
           <div className="flex-1">
@@ -474,7 +432,7 @@ export default async function WpsLandingPage({ params }: Props) {
           name: copy.pageName,
           description: copy.metaDescription,
           options: copy.included.map((item) => ({ name: item.title, description: item.text })),
-          priceFrom: service ? service.priceFrom : null,
+          priceFrom: null, // no prices on this page (owner, 28 Dec 2026)
           area: "dubai",
         })}
       />

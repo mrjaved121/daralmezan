@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { landingWps, wpsOfficialUrls } from "@/data/landingWps";
+import { landingWps } from "@/data/landingWps";
 import { landingWpsAd, wpsAdFaq, wpsKeyDays } from "@/data/landingWpsAd";
 import { routing } from "@/i18n/routing";
 import { brandName } from "@/lib/format";
@@ -343,13 +343,9 @@ export default async function WpsAdPage({ params }: Props) {
                 <p className="mt-3 leading-relaxed text-muted">{fill(copy.notePrivate)}</p>
                 <p className="mt-3 leading-relaxed text-muted">
                   {copy.noteOfficial}{" "}
-                  <a href={wpsOfficialUrls.resolution} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center">
-                    {copy.noteRulesLabel}
-                  </a>
+                  {copy.noteRulesLabel}
                   {" · "}
-                  <a href={wpsOfficialUrls.mohre} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center">
-                    {copy.noteWpsLabel}
-                  </a>
+                  {copy.noteWpsLabel}
                 </p>
                 <LastChecked locale={locale} className="mt-3 text-sm leading-relaxed text-muted" />
               </div>

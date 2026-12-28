@@ -699,16 +699,20 @@ export const services: Service[] = [
     durationDays: null, // TODO owner: set usual time
     documentsNeeded: {
       en: [
-        "Trade licence copy",
-        "Establishment card copy",
-        "Staff list with labour card numbers and salaries",
-        "Company bank account details",
+        "Company trade licence",
+        "Partner's passport and Emirates ID",
+        "Employee list with salaries",
+        "Emirates ID of each employee",
+        "Ejari",
+        "Memorandum of Association (MOA)",
       ],
       ar: [
-        "صورة الرخصة التجارية",
-        "صورة بطاقة المنشأة",
-        "قائمة الموظفين مع أرقام بطاقات العمل والرواتب",
-        "بيانات الحساب البنكي للشركة",
+        "الرخصة التجارية للشركة",
+        "جواز سفر الشريك والهوية الإماراتية",
+        "قائمة الموظفين ورواتبهم",
+        "الهوية الإماراتية لكل موظف",
+        "إيجاري",
+        "عقد التأسيس (MOA)",
       ],
     },
     featured: false,
