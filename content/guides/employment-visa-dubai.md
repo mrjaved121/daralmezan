@@ -168,7 +168,7 @@ A document check before the first fee is paid catches most of these.
 
 ## After the visa: renewal, job change and cancellation
 
-**Renewal.** The work permit, residence visa and Emirates ID are renewed together before the expiry date. A medical test is needed again. Renew in time: the official portal lists the overstay fine as AED 50 per day.
+**Renewal.** The work permit, residence visa and Emirates ID are renewed together before the expiry date. A medical test is needed again. Renew in time: the official portal lists the overstay fine as AED 50 per day. Our guide to [employment visa renewal in Dubai](/guides/employment-visa-renewal-dubai) gives the order of the steps, the official fees and the fines.
 
 **Changing jobs.** When you move to a new employer, the old employer cancels the work permit and visa, and the new employer applies for new ones. You do not always have to leave the UAE, because the new entry permit can be issued as a change of status inside the country.
 
