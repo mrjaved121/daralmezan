@@ -209,6 +209,57 @@ to "Closed".
   the bare host answered with a robots error; the Invest in Dubai knowledge base (app.invest.dubai.ae/kb) opens
   with its full text, unlike investindubai.gov.ae's service pages; and a helper started with the Agent tool
   cannot itself open web pages, so all page reading has to be done from the main session.
+- 2026-12-29 – content/services/emirates-id.en.md and .ar.md – ICP's English page for a new identity card
+  (https://icp.gov.ae/en/services-details/?serviceid=64afe3c1035448005bd52e5a) answered with a server error twice;
+  its Arabic version opened from a copy saved on 14 October 2026 (resident: AED 100 for each year of residence plus
+  AED 100 smart service fees, 5 days, newborn fine AED 20 a day up to AED 1,000 after four months). ICP's renewal and
+  replacement pages opened from copies saved on 26 and 24 October 2026 (pages dated 11 December 2024): renewal AED 100
+  a year plus AED 100; replacement AED 300 plus AED 100, urgent AED 150, "ID card replacement with data update
+  (service centres only)" AED 150 with no word on whether it is paid alone or with the AED 300: to confirm on the
+  payment screen. ICP's Data Update page (live) prints no fee. Read as a summary, not word for word, from the second
+  half of ICP's questions page: the fine starting 30 days after expiry, free replacement for a manufacturing defect,
+  the electronic card in the app, fingerprints by appointment, fingerprints taken at schools, and the "Request for
+  Exemption from Delay Fees" service: to confirm. Two official lines differ and both are printed: u.ae's English page
+  (17 February 2026) gives the 24-hour card to other residents for a replacement only, its Arabic page (16 July 2026)
+  to residents of all ages. ICP's Arabic renewal and replacement pages were not opened, and the opening hours of the
+  Dubai centres are not on ICP's list page.
+- 2026-12-29 – content/services/vat-corporate-tax.en.md and .ar.md – would not open (robots error): the Federal Tax
+  Authority's Arabic service pages (https://tax.gov.ae/ar/services/vat.registration.aspx and
+  https://tax.gov.ae/ar/services/corporate.tax.registration.aspx), so the Arabic names of the FTA's documents are our
+  own translation; its copy of Cabinet Decision No. 75 of 2023 and amendments, its Decision No. 3 of 2024 (PDF), its
+  Corporate Tax General Guide, Ministerial Decision No. 73 of 2023, its news on the amended penalties (address too
+  long for the reader), on small business relief returns and on e-invoicing deadlines, and the consolidated
+  Ministerial Decision No. 244 of 2025. Missing and not printed: how many years tax records are kept, who needs
+  audited financial statements, the deregistration deadline, and any waiver of the late corporate tax registration
+  penalty. The corporate tax penalties come from the Ministry of Finance's copy of March 2024 (Cabinet Decision
+  No. 75 of 2023 as amended by No. 10 of 2024): to confirm that no later amendment changed them. The VAT and tax
+  procedures penalties come from the FTA's consolidated copy of Cabinet Decision No. 40 of 2017 with Cabinet Decision
+  No. 129 of 2025 (in force 14 April 2026). The e-invoicing dates for businesses below AED 50 million (31 March and
+  1 July 2027) rest on the Ministry of Finance's announcement of 29 September 2025 only; its list of legislation shows
+  Ministerial Decisions No. 197 and No. 269 of 2026 amending Decision No. 243 of 2025 and Cabinet Decision No. 173 of
+  2026 on e-invoicing penalties, none of which was read: to confirm. The Arabic name "تسهيلات الأعمال الصغيرة" for the
+  small business relief was not read on an Arabic official page today: to confirm. Ministry of Finance pages
+  (mof.gov.ae) were used as official sources for the decisions it issued. The FTA's and u.ae's pages opened from
+  saved copies.
+- 2026-12-29 – content/guides-ar/family-visa-dubai-requirements.md – would not open: GDRFA Dubai's page for the
+  family residence permit on three hosts (https://gdrfad.gov.ae/en/services/bf409606-56e2-11ea-0320-0050569629e8,
+  www and alsaada, robots error), its family renewal page, its Arabic home page and Arabic service pages (the
+  reader asked for an approval nobody could give), Dubai Health's Arabic service page (same) and u.ae's Arabic page
+  on having a baby (https://u.ae/ar-ae/information-and-services/social-affairs/having-a-baby, client error). The
+  guide therefore prints no line of the residence permit service page and no time for it, and gives the figures of
+  GDRFA's undated help pages instead (https://gdrfad.gov.ae/en/node/2104 and /2105: AED 360 / 460 / 560 for one, two
+  and three years with an expatriate sponsor; https://www.gdrfad.gov.ae/en/node/2100: AED 365 outside and AED 1,035
+  inside the country): to confirm on the payment screen. GDRFA's documents and fee names are in our own Arabic
+  translation. Missing and not printed: the salary and deposit for sponsoring parents, a separate salary for a woman
+  sponsor, and the rule for stepchildren. u.ae's Arabic family page says sons under 25 and its Arabic questions page
+  (copy saved on 8 October 2026) says up to 18 unless studying: both are printed. The health insurance rule for
+  dependants in Dubai was not opened today and is not stated as a rule. GDRFA's entry visa and status amendment
+  pages, u.ae's Arabic pages and Dubai Health's price list opened from saved copies; MOFA's Arabic questions page was
+  read live in its first half (AED 150, delivery AED 40 in 3 working days, express AED 150 in 1 working day).
+- 2026-12-29 – note for all runs: the shell (curl) cannot reach government sites from the cloud session (the network
+  settings refuse the hosts), so the curl fallback does nothing. tax.gov.ae and gdrfad.gov.ae answered with robots
+  errors for most addresses on this day while a few of their pages opened from saved copies; mof.gov.ae opened
+  reliably and holds the text of the tax decisions.
 
 ## Closed
 
