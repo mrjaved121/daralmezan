@@ -103,6 +103,8 @@ Once a company is set up, a normal WPS month looks like this:
 
 The timing matters. The money has to be with the agent and the file accepted early enough for the payment to be made by the 1st. A file sent on the last evening of the month and rejected the next morning means a late payment.
 
+For a company with site labour, our guide to [WPS services in Al Qusais Industrial Area](/guides/wps-services-al-qusais) follows the whole payroll month, from timesheets and overtime to joiners, leavers and leave.
+
 ## What is a SIF file?
 
 SIF stands for Salary Information File. It is the file the employer gives the WPS agent each month. It tells the agent who to pay and how much, and it gives MOHRE the data it needs to check the payment.
