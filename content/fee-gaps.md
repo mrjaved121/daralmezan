@@ -261,6 +261,70 @@ to "Closed".
   errors for most addresses on this day while a few of their pages opened from saved copies; mof.gov.ae opened
   reliably and holds the text of the tax decisions.
 
+- 2026-12-30 – content/services/bank-account-opening.en.md and .ar.md – would not open: the Central Bank's rulebook
+  pages on customer due diligence for legal persons and its consumer protection standards
+  (https://rulebook.centralbank.ae/en/rulebook/333-customer-due-diligence-legal-persons,
+  .../guidance-licensed-financial-institutions-providing-services-legal-persons-and-arrangements,
+  .../consumer-protection-standards, .../article-2-disclosure-and-transparency and its copy of Cabinet Resolution
+  No. 134 of 2025, client error); Invest in Dubai's banking guide
+  (https://www.investindubai.gov.ae/en/live-and-work/dubai-banking-guide) and DET's press releases of 17 October 2024,
+  8 September 2025 and 12 November 2025 opened without their text. The pages rest on the UAE Legislation portal's
+  English copies of Cabinet Resolution No. 134 of 2025 (saved 29 December 2026; Articles 1 to 39 read word for word,
+  the later articles not) and of Federal Decree-Law No. 10 of 2025 (its issue date and in-force date were not read
+  word for word and are not printed). Missing and not printed: any duty of a bank to give reasons for refusing or
+  closing a company account, any official minimum balance or fee for company accounts, the notice period for changes
+  to fees, the penalties under Cabinet Decision No. 109 of 2023, and how the Dubai Unified Licence passes data to a
+  bank. Two official lines differ and both are printed: Sanadak's eligibility page and u.ae ask for 15 calendar days
+  after complaining to the bank, Sanadak's questions page says 30. The Dubai Unified Licence figures (65 days to five,
+  seven banks named) come from the Dubai Media Office news of 12 November 2025 (copy saved 26 October 2026). The
+  Arabic names of Cabinet Resolution No. 134 of 2025, of its terms, of "رخصة دبي الموحّدة", of the corporation that
+  issues it and of «سندك» were not read on Arabic official pages: to confirm. u.ae's banking pages were saved copies
+  (English 28 December 2026, Arabic 28 November 2026).
+- 2026-12-30 – content/services/company-liquidation.en.md and .ar.md – DET's page for cancelling a trade licence
+  (https://www.investindubai.gov.ae/en/business-setup/business-setup-services/request-for-cancellation-of-trade-licence)
+  opened without its text, and no article on cancellation was found in the Invest in Dubai knowledge base. Missing:
+  DET's cancellation fee lines, its documents and its service time; the pages print none and take the steps from u.ae
+  (English copy saved 29 December 2026, Arabic read live) and dubai.ae (live). Would not open: MOHRE's page for
+  cancelling an establishment file (https://www.mohre.gov.ae/en/our-services/establishment-card-cancellation.aspx and
+  its questions page, "page not found"), GDRFA Dubai's other cancellation page
+  (https://gdrfad.gov.ae/en/services/a58a9738-5b86-11ea-0320-0050569629e8, robots error), FTA Decision No. 12 of 2026
+  on registration and deregistration timelines (PDF on tax.gov.ae, robots error, tried twice), the Dubai Legislation
+  Portal's text of Executive Council Resolution No. 72 of 2025 and Dubai Courts' page for ratifying contracts and
+  minutes (ServiceCode=G3), both robots errors. Printed with a warning: 3 months for corporate tax deregistration from
+  FTA Decision No. 6 of 2023 (to confirm against Decision No. 12 of 2026), and AED 200 per party from the 2014 notary
+  schedule. Not printed: the VAT deregistration deadline (the FTA's page opened only as a fragment), the late
+  deregistration penalty amounts (the page points to vat-corporate-tax, read on 29 December 2026), the base fee of
+  GDRFA's establishment card cancellation (its page prints only collection commissions) and DET's late renewal fines
+  (the page points to trade-license-renewal). GDRFA's cancellation page lists "A business card" as a document, taken
+  to mean the establishment card: to confirm. Two official lines differ and both are printed: Dubai's procedure gives
+  debtors 45 days after the newspaper notice, Article 324 of the Commercial Companies Law says at least 30 days. The
+  copy of Federal Decree-Law No. 32 of 2021 on the UAE Legislation portal shows no amendment notes: to confirm that
+  Articles 302 to 334 are current. The Invest in Dubai article on the second economic incentive package (KA-12191,
+  30 June 2026) names neither the dates nor the sectors of the late renewal fine waiver. MOHRE's Arabic service pages
+  and u.ae's Arabic recruiting page asked for an approval nobody could give.
+- 2026-12-30 – content/guides-ar/establishment-card-dubai.md – GDRFA Dubai's Arabic pages would not open (robots
+  error: https://www.gdrfad.gov.ae/ar/services/0bae0953-6749-11ea-0320-0050569629e8,
+  https://www.gdrfad.gov.ae/ar/services/1fa970ed-5b9e-11ea-0320-0050569629e8, the Arabic search pages), so GDRFA's
+  Arabic service and fee names in the guide are our own translation and the guide says so. Its English pages opened
+  only as saved copies with no saved date: /en/node/13981 and /en/node/13982 (service details dated 24/09/2025),
+  /en/node/13983, /en/node/13985 (renewal), the data amendment page (18/05/2023) and the cancellation page
+  (08/06/2023). The figures match those the English guide read on 18 December 2026, so that guide was not changed.
+  Still unexplained on GDRFA's pages and printed as they stand: the note "issuance or renewal fee is AED 100 per year"
+  next to the AED 200 line, no validity period, no late fine and no base fee for cancellation. ICP's renewal page
+  (read live in Arabic) prints a late fine of AED 100 a month up to AED 1,000; whether it applies to cards issued by
+  GDRFA Dubai is not stated anywhere we could open. ICP's issuance page (copy saved 27 October 2026) prints guarantee
+  lines (AED 75,000 for a tourism establishment, AED 1,000 system subscription guarantee, AED 20 deposit fee) without
+  saying whom they apply to: not printed. MOHRE's Arabic establishment card pages answered "page not found" and its
+  English page (copy saved 29 December 2026) prints a line "Ta'qeem fees: 406 dirhams" that it does not explain: not
+  printed. That page lists the establishment card of the Federal Authority among its documents, while u.ae puts the
+  MOHRE file first: both are shown. u.ae's Arabic recruiting page did not open; the English page (27 October 2026) was
+  a copy saved on 30 December 2026.
+- 2026-12-30 – note for all runs: in this session pages were read through the "web-fetch" helper, which worked.
+  It opened addresses returned by its own search or named in an earlier report, and refused addresses built by
+  editing another address ("permission request was not answered"). GDRFA Dubai's /en/node/... addresses opened on
+  the bare, www and alsaada hosts while most /en/services/... and all /ar/ addresses gave robots errors.
+  uaelegislation.gov.ae opened reliably and holds the English text of federal laws and Cabinet resolutions.
+
 ## Closed
 
 - 2026-12-24 – content/guides/visa-cancellation-dubai.md – GDRFA Dubai residence cancellation fee.

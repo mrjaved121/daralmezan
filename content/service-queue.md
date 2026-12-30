@@ -37,9 +37,9 @@ The first Arabic guide, visa-cancellation-dubai (إلغاء الإقامة في 
 - [x] 19. emirates-id
 - [x] 20. vat-corporate-tax
 - [x] 21. guide: (Arabic) family-visa-dubai-requirements — keyword: شروط إقامة الزوجة والأبناء في دبي. Also: الإقامة العائلية دبي، كفالة الزوجة، الراتب المطلوب لكفالة العائلة
-- [ ] 22. bank-account-opening
-- [ ] 23. company-liquidation
-- [ ] 24. guide: (Arabic) establishment-card-dubai — keyword: بطاقة المنشأة دبي. Also: تجديد بطاقة المنشأة، رسوم بطاقة المنشأة
+- [x] 22. bank-account-opening
+- [x] 23. company-liquidation
+- [x] 24. guide: (Arabic) establishment-card-dubai — keyword: بطاقة المنشأة دبي. Also: تجديد بطاقة المنشأة، رسوم بطاقة المنشأة
 - [ ] 25. municipality-services
 - [ ] 26. legal-translation
 - [ ] 27. guide: (Arabic) labour-card-dubai — keyword: بطاقة العمل في دبي. Also: تصريح العمل الإمارات، تجديد بطاقة العمل، رسوم تصريح العمل
@@ -88,3 +88,6 @@ Keep the URL, title and `published` date. Add useful new sections, check every f
 19. 2026-12-29 – https://bizzaxiss.com/en/services/emirates-id – 4151 / 3326 words
 20. 2026-12-29 – https://bizzaxiss.com/en/services/vat-corporate-tax – 4652 / 3973 words
 21. 2026-12-29 – https://bizzaxiss.com/ar/guides/family-visa-dubai-requirements – 3596 words
+22. 2026-12-30 – https://bizzaxiss.com/en/services/bank-account-opening – 4540 / 3645 words
+23. 2026-12-30 – https://bizzaxiss.com/en/services/company-liquidation – 5114 / 3999 words
+24. 2026-12-30 – https://bizzaxiss.com/ar/guides/establishment-card-dubai – 3172 words
