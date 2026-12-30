@@ -145,7 +145,7 @@ The employer does every step. The worker signs, gives documents and attends the 
 
 The government's Work Bundle platform joins many of these steps into one application with one payment, covering work permits, residency, Emirates ID, medical exams and contract procedures.
 
-For the immigration side of the same journey, read our guide to the [employment visa in Dubai](/guides/employment-visa-dubai).
+For the immigration side of the same journey, read our guide to the [employment visa in Dubai](/guides/employment-visa-dubai). For the job offer and the contract themselves, see our guide to [labour contract typing in Al Qusais](/guides/labour-contract-typing-al-qusais).
 
 ## Labour card fees in Dubai
 

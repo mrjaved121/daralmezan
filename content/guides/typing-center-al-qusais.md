@@ -79,7 +79,7 @@ Amer centers handle residency work for GDRFA Dubai: entry permits, residence vis
 
 MOHRE says it has approved three kinds of centre to serve workers and employers: business services and guidance centres, domestic workers' services centres, and Tawseel service providers. People still use the old names Tasheel and Tawjeeh for the first group.
 
-MOHRE's list of approved centres shows Tassheel Business Center L.L.C at Towar Center, Al Qusais 2. This is where a company in Al Qusais can file a work permit, a labour contract or a change to its labour file in person. The same services are in the MOHRE app and website.
+MOHRE's list of approved centres shows Tassheel Business Center L.L.C at Towar Center, Al Qusais 2. This is where a company in Al Qusais can file a work permit, a labour contract or a change to its labour file in person. The same services are in the MOHRE app and website. Our guide to [labour contract typing in Al Qusais](/guides/labour-contract-typing-al-qusais) covers the job offer, the contract, the fees and the approved centres.
 
 ### Ejari trustee centres for tenancy contracts
 
