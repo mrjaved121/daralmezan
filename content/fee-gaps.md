@@ -324,6 +324,64 @@ to "Closed".
   editing another address ("permission request was not answered"). GDRFA Dubai's /en/node/... addresses opened on
   the bare, www and alsaada hosts while most /en/services/... and all /ar/ addresses gave robots errors.
   uaelegislation.gov.ae opened reliably and holds the English text of federal laws and Cabinet resolutions.
+- 2026-12-31 – content/services/municipality-services.en.md and .ar.md – Dubai Municipality's service cards would not
+  open (client error): https://hub.dm.gov.ae/link/servicedetails?ServiceCode=3950 (health and safety NOC) and
+  servicecode=3040, 4127, 3560, 3555 and 3854 (construction NOC, building modifications, Montaji, consumer product
+  consignments, advertising content permit). Also not opened: https://portal.dm.gov.ae/ADV/Overview.html (advertisement
+  permits), DM's building permit questions (PDF on dmpmedia.dm.gov.ae), its Food Code, its "Food Related Permits and
+  Approvals Services" PDF, the Foodwatch questions booklet, its news on the single window for building permits, and DET's
+  "additional approvals" list (opened without its text). Missing and not printed: every Municipality fee except the health
+  and safety NOC (printed "Free" and "One working day" in the technical requirements, version 3.0, 4 May 2024), the time
+  and documents of the food layout assessment, the fee of a food permit and of the food transportation permit, the
+  documents and fee of decoration and modification permits, the validity of the health and safety NOC, and the service,
+  fee and Arabic-text rule for an ordinary shopfront signboard (DM's list names only billboard and advertising services).
+  The row for a full restaurant in DM-FSD-GU69 was read only as a summary ("Min.300") and is not printed; that document
+  prints areas in square feet and no version date. DM's pages opened only as saved copies with no saved date, and its
+  Arabic pages were not opened, so the Arabic service names on the page are our own translation. Dubai Health Authority's
+  occupational screening prices come from a 2022 catalogue in which price and label could not be paired with certainty:
+  not printed. Executive Council Resolution No. 65 of 2022 was read as the Protocol Department's news of 9 November 2022
+  (copy saved 23 December 2026), which prints no amounts: to confirm which fees and deposits it waived and whether later
+  changes apply. Ejari is mentioned only as a link to ejari-registration (not re-read today).
+- 2026-12-31 – content/services/legal-translation.en.md and .ar.md – the Ministry of Justice's service pages answered
+  "Request Rejected" (https://www.moj.gov.ae/en/services/services-categories/experts-and-legal-translators/registration-of-legal-translator-a9314f86.aspx,
+  the renewal and "add a language" pages, https://www.moj.gov.ae/en/services/other-services.aspx and the services
+  directory). Missing and not printed: whether the public can look up a translator or translation house in the Ministry's
+  list and where, the Ministry's fees for translators, and its own wording for "legal translation". Dubai Courts' pages
+  (ServiceCode=G4 and H3) gave robots errors and http://www.dubai.ae/en/Lists/Articles/DispForm.aspx?ID=23 a client error,
+  so the page states no Dubai Courts requirement. The Civil Procedure Code was read word for word in Articles 1 to 48 and
+  167 to 210 only (English copy saved 31 December 2026, whose date block reads 1 October 2024); the ministerial resolution
+  on notary instruments in a foreign language (Article 5 of Decree-Law No. 20 of 2022) was not read. The English copy of
+  Decree-Law No. 22 of 2022 says "the local translator shall be excluded from the experience requirement" where the Arabic
+  text exempts the UAE national; the page says UAE nationals. MOFA's Arabic attestation page (read live) prints no fee
+  and says only "المستند الأصلي باللغة العربية أو الإنجليزية (أو مترجم قانونيًّا)". No official page gives an order
+  for attestation and translation, a price or a time for a translation; the page says so. The owner's note in
+  src/data/serviceDetails.ts (is the licensed translator in-house or a partner?) is still open: the page says only that a
+  registered translator does and signs the work.
+- 2026-12-31 – content/guides-ar/labour-card-dubai.md – would not open: MOHRE's Arabic list of services
+  (https://www.mohre.gov.ae/ar/services/government-services.aspx and the old .../ar/our-services/... addresses, "page not
+  found"), its inquiry page (https://ips.mohre.gov.ae/enquiry/index, robots error), its fees page
+  (https://eservices.mohre.gov.ae/NewMolGateway/arabic/feesInfo.aspx, robots error) and the Work Bundle page
+  (https://www.ehs.gov.ae/ar/work-bundle, robots error). Missing and not printed: the steps to check a work permit online
+  in Arabic, the Arabic service page for renewing a work permit (the renewal amounts come from Cabinet Resolution No. 21
+  of 2020, and "60 days before expiry" from MOHRE's English contracts page, read live, which prints the renewal line with
+  no amount), and the Arabic page for the permit of residents on family sponsorship. The Arabic copy of Cabinet
+  Resolution No. 21 of 2020 (https://uaelegislation.gov.ae/ar/legislations/1909/download and .../regulations/671/download)
+  has a damaged text layer: the transfer line showed its amounts in reverse order (3450 / 1200 / 250), so the order was
+  taken from MOHRE's transfer page (copy saved 23 December 2026), and the fees of permits issued inside the country
+  (temporary, part-time, juvenile, training, resident: 50 and 250) are not printed. u.ae's Arabic work permits page (24
+  September 2026, copy saved 30 December 2026) says "12 types" and lists 13 with private tutoring; its Arabic recruiting
+  page (28 September 2026) opened from a copy saved on 13 October 2026 and prints the AED 3,000 bank guarantee, which
+  MOHRE's permit page does not print; u.ae's Arabic insurance page says both "thirty months" and "two years" for the
+  policy, and "AED 3,000 monthly" in one place: the guide prints 30 months and AED 3,000 for each employee. Article 60 of
+  the Labour Law (AED 100,000 to 1,000,000, as amended by Federal Decree-Law No. 9 of 2024) was read in MOHRE's Arabic
+  copy of the law with amendments (saved 30 December 2026). The English guide labour-card-dubai was not changed: its
+  figures match. It prints MOHRE's call centre number; the Arabic guide prints no number.
+- 2026-12-31 – note for all runs: dm.gov.ae opened only for some addresses and only as saved copies
+  (www.dm.gov.ae/dubai-municipality-services/, www.dm.gov.ae/?p=7689 and PDFs under www.dm.gov.ae/wp-content/uploads/),
+  while dmpmedia.dm.gov.ae, hub.dm.gov.ae and portal.dm.gov.ae gave client errors. MOHRE's Arabic service pages open at
+  www.mohre.gov.ae/ar/services/<name>-2022 (live). uaelegislation.gov.ae gives the full Arabic text at
+  /ar/legislations/<id>/download. The owner asked during this run not to be asked for approvals: page approvals are a
+  setting of the scheduled task ("Automatically approve"), not something a run can change.
 
 ## Closed
 

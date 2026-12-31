@@ -40,9 +40,9 @@ The first Arabic guide, visa-cancellation-dubai (إلغاء الإقامة في 
 - [x] 22. bank-account-opening
 - [x] 23. company-liquidation
 - [x] 24. guide: (Arabic) establishment-card-dubai — keyword: بطاقة المنشأة دبي. Also: تجديد بطاقة المنشأة، رسوم بطاقة المنشأة
-- [ ] 25. municipality-services
-- [ ] 26. legal-translation
-- [ ] 27. guide: (Arabic) labour-card-dubai — keyword: بطاقة العمل في دبي. Also: تصريح العمل الإمارات، تجديد بطاقة العمل، رسوم تصريح العمل
+- [x] 25. municipality-services
+- [x] 26. legal-translation
+- [x] 27. guide: (Arabic) labour-card-dubai — keyword: بطاقة العمل في دبي. Also: تصريح العمل الإمارات، تجديد بطاقة العمل، رسوم تصريح العمل
 - [ ] 28. court-notary
 - [ ] 29. accounts-auditing
 - [ ] 30. guide: (Arabic) business-setup-dubai — keyword: تأسيس شركة في دبي. Also: تأسيس شركة في الإمارات، تأسيس الأعمال في الإمارات، تكلفة تأسيس شركة في دبي (Search Console shows these Arabic searches at position 86 to 97; do not repeat the landing page /business-setup-uae)
@@ -91,3 +91,6 @@ Keep the URL, title and `published` date. Add useful new sections, check every f
 22. 2026-12-30 – https://bizzaxiss.com/en/services/bank-account-opening – 4540 / 3645 words
 23. 2026-12-30 – https://bizzaxiss.com/en/services/company-liquidation – 5114 / 3999 words
 24. 2026-12-30 – https://bizzaxiss.com/ar/guides/establishment-card-dubai – 3172 words
+25. 2026-12-31 – https://bizzaxiss.com/en/services/municipality-services – 4414 / 3591 words
+26. 2026-12-31 – https://bizzaxiss.com/en/services/legal-translation – 3933 / 3054 words
+27. 2026-12-31 – https://bizzaxiss.com/ar/guides/labour-card-dubai – 3582 words
