@@ -7,6 +7,7 @@ import { href, pick } from "@/lib/format";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import DesktopNav from "@/components/DesktopNav";
 import LanguageSwitch from "@/components/LanguageSwitch";
+import { guideSlugs } from "@/lib/guides";
 import Logo from "@/components/Logo";
 import MobileMenu from "@/components/MobileMenu";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -52,7 +53,7 @@ export default async function Header({ locale }: { locale: Locale }) {
           <Suspense
             fallback={<span className="inline-block h-11 w-24 rounded-md border border-line" />}
           >
-            <LanguageSwitch locale={locale} />
+            <LanguageSwitch locale={locale} guides={guideSlugs()} />
           </Suspense>
 
           {/* Phones use the fixed bar at the bottom instead. */}

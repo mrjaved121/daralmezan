@@ -9,6 +9,7 @@ import type { Locale } from "@/i18n/routing";
 import { brandName, href, pick } from "@/lib/format";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import LanguageSwitch from "@/components/LanguageSwitch";
+import { guideSlugs } from "@/lib/guides";
 import Logo from "@/components/Logo";
 import SocialLinks from "@/components/SocialLinks";
 
@@ -55,7 +56,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
               ))}
               <li>
                 <Suspense fallback={<span className="inline-block h-11 w-24" />}>
-                  <LanguageSwitch locale={locale} light />
+                  <LanguageSwitch locale={locale} guides={guideSlugs()} light />
                 </Suspense>
               </li>
             </ul>

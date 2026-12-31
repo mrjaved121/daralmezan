@@ -8,17 +8,28 @@ type Props = {
   locale: "en" | "ar";
   /** White outline, for the navy footer. */
   light?: boolean;
+  /** Guide slugs written in each language, so the switch never links to a guide that only redirects. */
+  guides?: { en: string[]; ar: string[] };
 };
 
 /**
  * Switches between English and Arabic and keeps the visitor on the same page.
  * The label is always written in the language you will switch to.
  */
-export default function LanguageSwitch({ locale, light = false }: Props) {
+export default function LanguageSwitch({ locale, light = false, guides }: Props) {
   const pathname = usePathname() || `/${locale}`;
   const other = locale === "en" ? "ar" : "en";
   const rest = pathname.replace(/^\/(en|ar)(?=\/|$)/, "");
-  const target = `/${other}${rest}`;
+  // A guide may exist in one language only, and its address in the other language just
+  // redirects back (Search Console then lists it as "Page with redirect"). In that case
+  // link to the guide list in the other language, or to its home page if it has no guides.
+  let target = `/${other}${rest}`;
+  const guide = rest.match(/^\/guides(?:\/([^/]+))?$/);
+  if (guides && guide) {
+    const otherGuides = guides[other];
+    if (otherGuides.length === 0) target = `/${other}`;
+    else if (guide[1] && !otherGuides.includes(guide[1])) target = `/${other}/guides`;
+  }
 
   return (
     <Link

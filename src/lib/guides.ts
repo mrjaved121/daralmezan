@@ -214,6 +214,14 @@ export function getGuides(locale: string = "en"): Guide[] {
   return cache[key];
 }
 
+/** The guide slugs in each language, for the language switch in the header and footer. */
+export function guideSlugs(): { en: string[]; ar: string[] } {
+  return {
+    en: getGuides("en").map((guide) => guide.slug),
+    ar: getGuides("ar").map((guide) => guide.slug),
+  };
+}
+
 export function getGuide(slug: string, locale: string = "en"): Guide | undefined {
   return getGuides(locale).find((guide) => guide.slug === slug);
 }
