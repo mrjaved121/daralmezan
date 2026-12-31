@@ -213,7 +213,7 @@ DET also says no activity needs a bank guarantee to issue the licence, except th
 
 ## What must a Deira trader do after the licence?
 
-A trading licence is the start. Four things usually follow for a trader.
+A trading licence is the start. Four things usually follow for a trader. The licence itself is renewed every year: see our guide to [trade licence renewal in Deira](/guides/trade-license-renewal-deira).
 
 **Dubai Chamber membership.** Dubai Chambers says mainland and free zone companies with commercial, industrial or professional activities can register as members. A complete application is approved within two hours, online or in the Dubai Chambers app. Its head office is on Baniyas Road, Deira, open Monday to Thursday from 8:00 AM to 4:00 PM and Friday from 8:00 AM to 12:00 PM.
 
