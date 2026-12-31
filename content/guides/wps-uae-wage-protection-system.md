@@ -263,7 +263,7 @@ Whichever you choose, write down who sends the file, by which day, and who check
 
 BizzAxiss is a private business services company in Al Qusais 2, Dubai. It is not a government office and it is not a WPS institution. We prepare and check the monthly salary file, keep the worker list in step with the labour file, remind you before the 1st and help you answer MOHRE's notices. The money stays in your account and moves through your own bank or exchange house. MOHRE decides on alerts, stops and fines, and no office can promise what the ministry will decide.
 
-We work with companies across Dubai from this one office, by WhatsApp or by a visit. Our [WPS and payroll service](/services/wps-payroll) lists the documents we ask for, and WPS is usually handled together with a company's other [PRO services](/services/pro-services). We send the full price in writing before you pay.
+We work with companies across Dubai from this one office, by WhatsApp or by a visit. Our [WPS salary processing page](/wps-salary-processing-dubai) lists the documents we ask for, and WPS is usually handled together with a company's other [PRO services](/services/pro-services). We send the full price in writing before you pay.
 
 <!-- faq -->
 
