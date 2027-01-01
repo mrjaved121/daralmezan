@@ -120,7 +120,7 @@ Union is on both lines, so it is the place to change trains. The other station s
 
 People who search for a typing center near Deira City Centre are usually in Port Saeed, around the mall and the office towers. The station is City Centre Deira (R16) on the Red Line, with Al Garhoud (R15) on one side and Al Rigga (R17) on the other.
 
-This side of Deira has many travel agencies, cargo offices and company offices. The typical jobs are staff visas, labour contracts, Emirates ID renewal and Ejari for an office. None of the official points in this guide is at the mall itself. The MOHRE centres are in Al Muteena and Al Mamzar, the DLD trustee office is in Al Buteen, and the ICP office is in Al Baraha. That is one reason to have the papers checked before you choose where to go.
+This side of Deira has many travel agencies, cargo offices and company offices. The typical jobs are staff visas, labour contracts, Emirates ID renewal and Ejari for an office. None of the official points in this guide is at the mall itself. The MOHRE centres are in Al Muteena and Al Mamzar, the DLD trustee office is in Al Buteen, and the ICP office is in Al Baraha. That is one reason to have the papers checked before you choose where to go. For the company papers of travel and cargo offices on this side, see our guide to [document clearing in Al Rigga and Port Saeed](/guides/document-clearing-al-rigga-port-saeed).
 
 ### Typing center near Al Rigga and Union
 

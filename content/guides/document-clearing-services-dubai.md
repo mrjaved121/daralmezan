@@ -187,7 +187,7 @@ Business Bay is a district of office towers next to Downtown Dubai. Its companie
 
 ### Deira
 
-Deira is Dubai's old trading district. Around Al Rigga, Naif, Al Ras and Port Saeed you find trading companies, shops, cargo offices and travel agencies. Clearing work in Deira is commercial: certificates of origin and invoice attestation, partner and investor visas, trade licence renewals, and Ejari for shops and offices. Deira also has many service centres close together, which is useful when a file needs several counters in one day.
+Deira is Dubai's old trading district. Around Al Rigga, Naif, Al Ras and Port Saeed you find trading companies, shops, cargo offices and travel agencies. Clearing work in Deira is commercial: certificates of origin and invoice attestation, partner and investor visas, trade licence renewals, and Ejari for shops and offices. Deira also has many service centres close together, which is useful when a file needs several counters in one day. Our guide to [document clearing in Al Rigga and Port Saeed](/guides/document-clearing-al-rigga-port-saeed) shows which authority handles which paper for travel and cargo companies there.
 
 ### Al Qusais
 
