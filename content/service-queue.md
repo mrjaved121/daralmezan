@@ -43,9 +43,9 @@ The first Arabic guide, visa-cancellation-dubai (إلغاء الإقامة في 
 - [x] 25. municipality-services
 - [x] 26. legal-translation
 - [x] 27. guide: (Arabic) labour-card-dubai — keyword: بطاقة العمل في دبي. Also: تصريح العمل الإمارات، تجديد بطاقة العمل، رسوم تصريح العمل
-- [ ] 28. court-notary
-- [ ] 29. accounts-auditing
-- [ ] 30. guide: (Arabic) business-setup-dubai — keyword: تأسيس شركة في دبي. Also: تأسيس شركة في الإمارات، تأسيس الأعمال في الإمارات، تكلفة تأسيس شركة في دبي (Search Console shows these Arabic searches at position 86 to 97; do not repeat the landing page /business-setup-uae)
+- [x] 28. court-notary
+- [x] 29. accounts-auditing
+- [x] 30. guide: (Arabic) business-setup-dubai — keyword: تأسيس شركة في دبي. Also: تأسيس شركة في الإمارات، تأسيس الأعمال في الإمارات، تكلفة تأسيس شركة في دبي (Search Console shows these Arabic searches at position 86 to 97; do not repeat the landing page /business-setup-uae)
 - [ ] 31. medical-insurance
 - [ ] 32. guide: (Arabic) pro-services-dubai — keyword: تعقيب المعاملات في دبي. Also: مندوب علاقات حكومية دبي، خدمات رجال الأعمال دبي
 - [ ] 33. guide: (Arabic) document-clearing-services-dubai — keyword: تخليص المعاملات في دبي. Also: مكتب تخليص معاملات دبي، تخليص المستندات
@@ -94,3 +94,6 @@ Keep the URL, title and `published` date. Add useful new sections, check every f
 25. 2026-12-31 – https://bizzaxiss.com/en/services/municipality-services – 4414 / 3591 words
 26. 2026-12-31 – https://bizzaxiss.com/en/services/legal-translation – 3933 / 3054 words
 27. 2026-12-31 – https://bizzaxiss.com/ar/guides/labour-card-dubai – 3582 words
+28. 2027-01-01 – https://bizzaxiss.com/en/services/court-notary – 4449 / 3607 words
+29. 2027-01-01 – https://bizzaxiss.com/en/services/accounts-auditing – 4296 / 3571 words
+30. 2027-01-01 – https://bizzaxiss.com/ar/guides/business-setup-dubai – 3469 words

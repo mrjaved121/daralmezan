@@ -383,6 +383,66 @@ to "Closed".
   /ar/legislations/<id>/download. The owner asked during this run not to be asked for approvals: page approvals are a
   setting of the scheduled task ("Automatically approve"), not something a run can change.
 
+- 2027-01-01 – content/services/court-notary.en.md and .ar.md – would not open (robots error): the text of Executive
+  Council Resolution No. 72 of 2025 amending the notary fee schedule, in HTML and PDF
+  (https://dlp.dubai.gov.ae/Legislation%20Reference/2025/Executive%20Council%20Resolution%20No.%20(72)%20of%202025%20Amending%20Executive%20Council%20Resolution.html
+  and the same address ending in .pdf), Dubai Courts' service pages for powers of attorney, legal notices and contracts
+  (https://www.dc.gov.ae/PublicServices/GessServiceDetails.aspx?lang=en&ServiceCode=G4, G5 and G3), its list of private
+  notary offices (https://www.dc.gov.ae/PublicServices/PrivateNotaryOffices.aspx) and its Arabic notary page
+  (https://dubaicourts.gov.ae/portal/page/portal/dc/notary_public); dubai.ae's four notary service pages gave client
+  errors and the Ministry of Justice's notary pages answered "Request Rejected". Missing: which lines of the 2014 fee
+  schedule Resolution No. 72 of 2025 changed (both files print the 2014 schedule with a warning), Dubai Courts' own
+  documents, fees and times for legal notices and contract ratification, the number and names of private notary
+  offices, and the official Arabic service names (the Arabic file says its names are our translation). Read as saved
+  copies with no saved date, in English: Law No. 4 of 2013, Law No. 26 of 2021, Resolution No. 4 of 2014, Resolution
+  No. 137 of 2022 and Dubai Courts' Smart Electronic Notary page (undated). Two official lines differ and both are
+  printed: that page says the applicant must have completed 21 years, while the Civil Transactions Law (Federal
+  Decree-Law No. 25 of 2025, in force 1 June 2026, copy saved 31 December 2026) sets majority at 18 Gregorian years. The
+  Land Department's page for notarising the cancellation of a power of attorney (saved copy, no date) shows "20 minutes"
+  and no fee amount. The publication dates of the two Dubai laws and the Gazette details of Resolution No. 72 were not
+  read today and are not printed. The existing pages company-amendments, company-liquidation and pro-services quote the
+  same 2014 amounts and were not changed.
+- 2027-01-01 – content/services/accounts-auditing.en.md and .ar.md – the Ministry of Economy and Tourism's page listing
+  the auditing legislation (https://www.moet.gov.ae/en/auditing-accounts-legislations) gave a client error. Missing and
+  not printed: how the public can check that an auditor is registered, the conditions for an auditor's licence (left to
+  the executive regulations of Federal Decree-Law No. 41 of 2023), and the date that law came into force (its Article 40
+  says six months after publication). The Commercial Companies Law (copy saved 1 January 2027) was read in Articles 1 to
+  146, 168 to 272 and 348 to 365 only, so no penalty for failing to keep records or to appoint an auditor is printed, and
+  the copy shows no amendment notes. JAFZA's audit report guide (live, dated 23 May 2024) prints no deadline after the
+  year end and no penalty. DMCC's Company Regulations (live, updated 2 January 2025) were read in Regulations 1 to 35 and
+  72 to 152; its schedule of fines was not read and no DMCC fine is printed. The tax penalties for records not kept were
+  not re-read today and the page points to vat-corporate-tax. The Arabic file uses our own translations for the name of
+  Decree-Law No. 41 of 2023, "المحاسب القانوني" and "الشخص المؤهل في المنطقة الحرة": to confirm on Arabic official pages.
+  For the owner: Decree-Law No. 41 of 2023 regulates the accounting profession as well as auditing, and Article 6 asks for
+  a licence for work or services related to the profession. Both files say only that BizzAxiss keeps the books and that a
+  licensed auditor signs the audit. Please confirm that the company's licence covers bookkeeping, and whether the auditor
+  is a partner firm (the note in src/data/serviceDetails.ts is still open).
+- 2027-01-01 – content/services/vat-corporate-tax.en.md and .ar.md (not changed in this run) – the record-keeping periods
+  that those files say were not readable were read today: 5 years after the tax period (Cabinet Resolution No. 74 of
+  2023, Article 3, English copy saved 31 December 2026) and 7 years for corporate tax (Federal Decree-Law No. 47 of 2022,
+  Article 56, Ministry of Finance copy saved 1 January 2027). To add to those two files at their next review.
+- 2027-01-01 – content/guides-ar/business-setup-dubai.md – would not open or opened without their text: u.ae's Arabic page
+  on full foreign ownership
+  (https://u.ae/ar/information-and-services/business/doing-business-on-the-mainland/full-foreign-ownership-of-commercial-companies,
+  client error), DET's Arabic service pages (request to issue a trade licence, business set-up services, free zone
+  companies, Dubai Unified Licence: heading or one line only), https://www.dubaidet.gov.ae/ar/licences-and-permits/business-licensing
+  ("Loading component") and the Arabic text of Executive Council Resolution No. 11 of 2025 on the Dubai Legislation Portal
+  (robots error). Missing and not printed: the list of strategic-impact activities, the licence fee lines, the eTrader and
+  instant licence fees and times, DET's Arabic legal form names (taken from the Ministry of Economy and Tourism's Arabic
+  page), Emiratisation rules, free zone visa quotas and any JAFZA fee (its Arabic pages print none). Fees and times come
+  from the Invest in Dubai knowledge base in English (KA-09506 of 25 August 2026 and KA-09400 of 18 June 2026, live), and
+  Resolution No. 11 of 2025 and the AED 5,000 permit from the Dubai Media Office's Arabic news (live). The English guide
+  business-setup-dubai was not changed. It prints figures read on 19 December 2026 on pages that did not open today
+  (licence in about 10 minutes, eTrader AED 1,070 plus AED 300, JAFZA offshore AED 10,000); the knowledge base says "same
+  day on average", which the Arabic guide prints. It also does not mention the AED 5,000 mainland operating permit for
+  free zone companies (8 October 2025) or the six-month validity of a trade name booking: to add when that guide is next
+  reviewed. JAFZA's Arabic page on offshore tax is dated 2021; the guide says so and prints no tax claim from it.
+- 2027-01-01 – note for all runs: dlp.dubai.gov.ae opened some addresses as saved copies (2013, 2014, 2021 and 2022
+  texts) and gave robots errors for others (both 2025 resolutions); dc.gov.ae opened only the Smart Electronic Notary page
+  and the services directory. The text of long laws on uaelegislation.gov.ae comes back in parts: ask the page reader to
+  continue from the article where it stopped. Markdown links on this site break at a bracket inside an address, so write
+  %28 and %29 for ( and ) in source links.
+
 ## Closed
 
 - 2026-12-24 – content/guides/visa-cancellation-dubai.md – GDRFA Dubai residence cancellation fee.
