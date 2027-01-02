@@ -46,9 +46,9 @@ The first Arabic guide, visa-cancellation-dubai (إلغاء الإقامة في 
 - [x] 28. court-notary
 - [x] 29. accounts-auditing
 - [x] 30. guide: (Arabic) business-setup-dubai — keyword: تأسيس شركة في دبي. Also: تأسيس شركة في الإمارات، تأسيس الأعمال في الإمارات، تكلفة تأسيس شركة في دبي (Search Console shows these Arabic searches at position 86 to 97; do not repeat the landing page /business-setup-uae)
-- [ ] 31. medical-insurance
-- [ ] 32. guide: (Arabic) pro-services-dubai — keyword: تعقيب المعاملات في دبي. Also: مندوب علاقات حكومية دبي، خدمات رجال الأعمال دبي
-- [ ] 33. guide: (Arabic) document-clearing-services-dubai — keyword: تخليص المعاملات في دبي. Also: مكتب تخليص معاملات دبي، تخليص المستندات
+- [x] 31. medical-insurance
+- [x] 32. guide: (Arabic) pro-services-dubai — keyword: تعقيب المعاملات في دبي. Also: مندوب علاقات حكومية دبي، خدمات رجال الأعمال دبي
+- [x] 33. guide: (Arabic) document-clearing-services-dubai — keyword: تخليص المعاملات في دبي. Also: مكتب تخليص معاملات دبي، تخليص المستندات
 - [ ] 34. guide: (Arabic) small-business-ideas-in-dubai — keyword: أفكار مشاريع صغيرة في دبي. Also: مشروع صغير في دبي، رخصة مشروع منزلي دبي
 
 ### Guides to extend to 3,000 words or more
@@ -97,3 +97,6 @@ Keep the URL, title and `published` date. Add useful new sections, check every f
 28. 2027-01-01 – https://bizzaxiss.com/en/services/court-notary – 4449 / 3607 words
 29. 2027-01-01 – https://bizzaxiss.com/en/services/accounts-auditing – 4296 / 3571 words
 30. 2027-01-01 – https://bizzaxiss.com/ar/guides/business-setup-dubai – 3469 words
+31. 2027-01-02 – https://bizzaxiss.com/en/services/medical-insurance – 4916 / 4021 words
+32. 2027-01-02 – https://bizzaxiss.com/ar/guides/pro-services-dubai – 3460 words
+33. 2027-01-02 – https://bizzaxiss.com/ar/guides/document-clearing-services-dubai – 3228 words

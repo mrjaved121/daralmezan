@@ -443,6 +443,71 @@ to "Closed".
   continue from the article where it stopped. Markdown links on this site break at a bracket inside an address, so write
   %28 and %29 for ( and ) in source links.
 
+- 2027-01-02 – content/services/medical-insurance.en.md and .ar.md – would not open (robots error): the implementing bylaw
+  of Dubai's health insurance law, Administrative Resolution No. 78 of 2022
+  (https://dlp.dubai.gov.ae/Legislation%20Reference/2022/Administrative%20Resolution%20No.%20%2878%29%20of%202022%20Issuing%20the%20Implementing%20Bylaw%20of%20Law%20No.%20%2811%29%20of%202013.html
+  and its Arabic copy), Executive Council Resolution No. 7 of 2016 on health insurance fees and fines (Arabic copy on
+  dlp.dubai.gov.ae) and the text of Cabinet Resolution No. 75 of 2022 amending the medical examination system
+  (uaephl.mohap.gov.ae and mohap.gov.ae). DHA's news of 4 February 2018 on linking insurance to residence applications and
+  Dubai Health's page for the Al Nahda centre gave client errors, and https://dha.gov.ae/en/faqs opened without its text.
+  Missing and not printed: the fine for each uninsured person or month, the annual limit, co-payments and premium range
+  of the Essential Benefits Plan, the enrolment deadline for new employees and newborns, and what Resolution No. 75 of
+  2022 changed. The pages print the range of Article 23 (AED 500 to AED 150,000) and the tests of Cabinet Resolution
+  No. 7 of 2008 as the UAE Legislation portal shows them (its English copy keeps Article 7, which the Arabic copy marks as
+  repealed by Resolution No. 5 of 2016; Article 10 repealed by Resolution No. 4 of 2025; the record says "Amendments: 3").
+  Two official lines differ and both are printed: u.ae's page on health conditions (9 November 2026) says Dubai does not
+  screen for tuberculosis by chest X-ray and lists food handlers among the groups tested for hepatitis B and syphilis,
+  while Dubai Health's steps list a chest X-ray and the resolution lists health facility workers and no food handlers.
+  Dubai Health says 25 centres in the text of two pages, 21 in one page description, and dubai.ae says 23. iSAHD's list
+  of 20 participating insurers prints an "index rate" of 643 to 826 with no unit: printed as it stands, not as a price.
+  u.ae's insurance page (27 October 2025) describes the federal basic package of AED 320 and says the system is mandatory
+  in Abu Dhabi and Dubai and will extend to the other five emirates: the pages say a Dubai visa follows Dubai's law, to
+  confirm. Dubai Health's pages were read in English (its Arabic pages gave client errors; the 2022 Arabic service guide
+  on u.ae still prints AED 250 and AED 300 for the two standard packages, where the current list prints AED 270 and
+  AED 320), so the Arabic service names in the Arabic file are our own. Most pages opened from saved copies (Dubai Health
+  service page 27 October 2026, price list 1 January 2027, Al Muhaisnah centre 17 October 2026, u.ae 1 and 2 January 2027).
+  For the owner: the short text in src/data/serviceDetails.ts says "we arrange an insurance plan" and still carries the
+  note "confirm you arrange insurance plans and through which provider". Both files say that the policy is issued by an
+  insurance company, that cover is bought from insurers or intermediaries permitted by DHA, and that BizzAxiss is not an
+  insurer. Please confirm through which permitted insurer or broker the offers come.
+- 2027-01-02 – content/guides-ar/pro-services-dubai.md – would not open: MOHRE's Arabic pages
+  (https://www.mohre.gov.ae/ar/our-services/issuance-of-a-public-relations-officer-card-pro-2022.aspx,
+  .../ar/services/employer-services.aspx, .../ar/services/government-services.aspx, the Tasheel and Tawjeeh pages and the
+  Arabic list of approved centres, all robots errors), u.ae's Arabic pages on recruiting, on MOHRE's service centres and
+  on where to apply for a visa (client errors), GDRFA Dubai's "Establishments Support Services" and its cancellation of
+  the representative's card (robots errors), and Dubai Courts' Arabic notary pages (robots errors). The guide therefore
+  takes MOHRE's Arabic service names from the titles shown in the search listing ("اصدار بطاقة مسؤول علاقات حكومية
+  (المندوب)", "اصدار سجل منشأة", "اصدار تصريح عمل جديد - خارج الدولة") and reads the conditions in English; it prints no
+  notary fee, no district of an approved centre and no wage protection figure (it links to the wage protection guide).
+  GDRFA's copies of the establishment card and representative's card pages (details dated 10/10/2023 and 12/08/2024)
+  print the Amer charge of AED 100 and collection commissions of AED 20, AED 15 and AED 50 but no issuance line (earlier
+  copies showed AED 50 for companies only). u.ae's recruiting page (27 October 2026, English) prints the bank guarantee of
+  AED 3,000 that MOHRE's permit page does not print: the guide says so. The Arabic name «باقة العمل» for Work Bundle was
+  not read on an Arabic page today. The English guide pro-services-dubai was not changed: it prints no figure that
+  differs, but it puts the GDRFA establishment card before the MOHRE file, while u.ae puts the MOHRE file first, and it
+  does not mention the signatory rule or the two PRO cards: to add when that guide is extended (queue item 38).
+- 2027-01-02 – content/guides-ar/document-clearing-services-dubai.md – MOFA's Arabic pages opened only from saved copies
+  (https://www.mofa.gov.ae/services/attestation, 21 October 2026; https://www.mofa.gov.ae/faqs, 8 October 2026, first half
+  word for word). The copy of the service page prints 2 hours for a digital document, 1 to 3 working days by courier
+  inside the UAE and about 7 working days outside, while the "Open" line of 26 December 2026 above records 3 to 5 and 3 to
+  7 working days from a live reading: the guide prints no number of days and says the system shows the time with the
+  courier. The courier prices (AED 40 in 3 working days, AED 150 express) are not printed for the same reason. Would not
+  open: the Land Department's Arabic Ejari page (client error; fees read on the English page, saved copy with no date:
+  177.75 and 220, where 100 + 10 + 10 + 95 + 5% VAT gives 219.75), u.ae's Arabic page on where to apply for a visa, and
+  Dubai Courts' notary pages (robots errors), so the guide prints no notary fee and no Ministry of Justice rule on
+  translators. ICP's 2024 Arabic services guide (PDF) was read only in its first part, so no identity card fee is printed.
+  Two official lines differ and both are printed: GDRFA's renewal page says a 60-day grace period after cancellation,
+  u.ae's Arabic pages say one to six months by category and six months for family members. GDRFA's family entry visa
+  page (12/08/2024) lists a sponsored partner's share of "48 thousand dirhams" and sons "up to 25": not printed beyond
+  u.ae's "under 25". The English guide document-clearing-services-dubai was not changed: its figures match.
+- 2027-01-02 – note for all runs: the "web-fetch" helper opened only addresses that a web search in the same session had
+  returned; an address copied from a repository file was refused ("permission request was not answered"). Search first
+  with the domain filter, then open. Working today: uaelegislation.gov.ae/en and /ar .../legislations/<id>/download (full
+  text), dlp.dubai.gov.ae for the 2013 law in both languages, isahd.ae (live), app.invest.dubai.ae/kb (live),
+  mohre.gov.ae/en/services/<name>-2022 (saved copies), gdrfad.gov.ae/en/services/<id> on the bare, www and alsaada hosts
+  (saved copies, one robots error each for some ids), dubailand.gov.ae/en (saved copy), u.ae/ar for most pages. Robots
+  errors all day: mohre.gov.ae/ar, dc.gov.ae, and the 2016, 2022 and 2025 resolutions on dlp.dubai.gov.ae.
+
 ## Closed
 
 - 2026-12-24 – content/guides/visa-cancellation-dubai.md – GDRFA Dubai residence cancellation fee.
