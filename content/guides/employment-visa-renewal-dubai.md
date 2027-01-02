@@ -166,7 +166,7 @@ Read five notes before you add these up.
 - **Worker protection insurance.** The UAE Government portal says an employer can buy an insurance policy for each worker in place of the AED 3,000 bank guarantee, at AED 137.50 for a skilled worker and AED 180 for a low-skilled worker. The page speaks of both a 30-month and a two-year policy and does not say plainly that a new one is bought at every renewal. MOHRE's system shows what is due.
 - **Health insurance has no official price.** The insurer sets the premium.
 
-For an employer with ten staff, the category matters more than any other line: the gap between AED 250 and AED 3,450 a permit is AED 32,000 every two years.
+For an employer with ten staff, the category matters more than any other line: the gap between AED 250 and AED 3,450 a permit is AED 32,000 every two years. For a large site workforce, see our guide to [PRO services for contracting companies in Dubai](/guides/pro-services-contracting-companies-dubai).
 
 ## Government fees and service fees: what should a quote show?
 

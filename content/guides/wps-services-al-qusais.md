@@ -289,7 +289,7 @@ RTA announced route 62A on 27 August 2025 as a route between Al Qusais Industria
 
 ## WPS help in Al Qusais, Deira and Business Bay
 
-BizzAxiss is a private business services company in Al Qusais 2, Dubai. We are not a government office, and we are not a bank or an exchange house. We prepare and check the monthly salary file for companies in Al Qusais Industrial Area and across Dubai, including Deira and Business Bay. MOHRE decides every case on its side.
+BizzAxiss is a private business services company in Al Qusais 2, Dubai. We are not a government office, and we are not a bank or an exchange house. We prepare and check the monthly salary file for companies in Al Qusais Industrial Area and across Dubai, including Deira and Business Bay. MOHRE decides every case on its side. For work permits, visas and the Dubai Municipality papers of a contracting firm, see our guide to [PRO services for contracting companies in Dubai](/guides/pro-services-contracting-companies-dubai).
 
 How we work:
 
